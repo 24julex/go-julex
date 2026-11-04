@@ -15,8 +15,18 @@ import './styles/index.css';
 (() => {
   try {
     const m = /^([a-z0-9]+)\.go\.julex\.shop$/.exec(window.location.hostname);
-    if (m && m[1] !== 'go' && window.location.pathname === '/') {
-      window.history.replaceState({}, '', `/store/${m[1]}`);
+    if (m && m[1] !== 'go') {
+      // Platform-only routes (admin console, super-admin portal, signup) make
+      // no sense on a merchant's storefront host — and auth tokens live on the
+      // platform origin's localStorage. Send them to the platform host instead
+      // of rendering the marketing landing under the store's URL.
+      if (/^\/(admin|super-admin|signup|onboarding|plans|pricing|login)(\/|$)/.test(window.location.pathname)) {
+        window.location.replace(`https://go.julex.shop${window.location.pathname}${window.location.search}`);
+        return;
+      }
+      if (window.location.pathname === '/') {
+        window.history.replaceState({}, '', `/store/${m[1]}`);
+      }
     }
   } catch (e) {}
 })();
