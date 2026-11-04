@@ -66,6 +66,16 @@ const ProtectedAdminRoute = ({ children }) => {
   return children;
 };
 
+// /admin/login for someone who is already signed in (e.g. they clicked the
+// landing CTA again): skip the login modal and go straight to their console.
+const AdminLoginRoute = () => {
+  const { currentUser } = useAuth();
+  if (currentUser) {
+    return <Navigate to={currentUser.role === 'SUPER_ADMIN' ? '/super-admin' : '/admin'} replace />;
+  }
+  return <PlatformLandingPage initialAuth="signin" />;
+};
+
 // The product catalog exists ONLY inside a store (its subdomain or the
 // /store/:subdomain route). The merchants-only platform home has none.
 const CatalogRouteGate = () => {
@@ -130,7 +140,7 @@ export const App = () => {
           <Route path="/onboarding" element={<StoreOnboardingPage />} />
 
           {/* Admin / Merchant Console Authentication (same home page, Sign In tab open) */}
-          <Route path="/admin/login" element={<PlatformLandingPage initialAuth="signin" />} />
+          <Route path="/admin/login" element={<AdminLoginRoute />} />
 
           {/* Protected Merchant Console Portal (All 8 Core Modules) */}
           <Route
