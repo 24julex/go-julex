@@ -746,12 +746,12 @@ export const PlatformLandingPage = ({ initialAuth = null }) => {
                           <Mat className="text-[14px]">arrow_back</Mat><Mat className="text-[14px]">arrow_forward</Mat><Mat className="text-[14px]">replay</Mat>
                         </div>
                       </div>
-                      <div className="flex items-center justify-center gap-2 bg-[#140F0A] px-4 py-1.5 rounded-xl text-center flex-1 max-w-md mx-3 border border-amber-900/40">
-                        <Mat className="text-[14px] text-emerald-400">lock</Mat>
+                      <div className="flex items-center justify-center gap-2 bg-[#140F0A] px-2 sm:px-4 py-1.5 rounded-xl text-center flex-1 min-w-0 max-w-md mx-2 sm:mx-3 border border-amber-900/40">
+                        <Mat className="text-[14px] text-emerald-400 shrink-0">lock</Mat>
                         <span className="font-mono text-xs font-bold text-white tracking-wide truncate">https://{browserUrl}</span>
-                        <span className="bg-[#D88914] text-white text-[9px] font-black px-1.5 py-0.5 rounded">0% COMM</span>
+                        <span className="hidden sm:inline-block bg-[#D88914] text-white text-[9px] font-black px-1.5 py-0.5 rounded">0% COMM</span>
                       </div>
-                      <div className="flex items-center gap-2 text-[#CBB499]">
+                      <div className="hidden sm:flex items-center gap-2 text-[#CBB499]">
                         <Mat className="text-[16px]">share</Mat><Mat className="text-[16px]">bookmark</Mat><Mat className="text-[16px] text-emerald-400">verified</Mat>
                       </div>
                     </div>
