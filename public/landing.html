@@ -1342,4 +1342,22 @@
     }
   }
 </script>
+<script>
+  // Signed-in visitors see a Dashboard button instead of "Start Store Today".
+  // Session lives in localStorage on the go.julex.shop origin (same as the SPA).
+  (function () {
+    try {
+      var token = localStorage.getItem('gojulex_jwt_token') || localStorage.getItem('chronos_jwt_token');
+      if (!token) return;
+      var role = null;
+      try { var u = JSON.parse(localStorage.getItem('gojulex_auth_user') || 'null'); role = u && u.role; } catch (e) {}
+      var target = role === 'SUPER_ADMIN' ? '/super-admin' : '/admin';
+      document.querySelectorAll('a[href="/admin/login"]').forEach(function (a) {
+        a.setAttribute('href', target);
+        var label = a.querySelector('span:not(.material-symbols-outlined)');
+        if (label) label.textContent = 'Go to Dashboard';
+      });
+    } catch (e) { /* never break the page over the CTA */ }
+  })();
+</script>
 </body></html>
