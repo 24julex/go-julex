@@ -8,6 +8,16 @@ export const AdminLayout = ({ children }) => {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState('');
+  const [sidebarHidden, setSidebarHidden] = useState(() => {
+    try { return localStorage.getItem('gojulex_sidebar_hidden') === '1'; } catch { return false; }
+  });
+
+  const toggleSidebar = () => {
+    setSidebarHidden((prev) => {
+      try { localStorage.setItem('gojulex_sidebar_hidden', prev ? '0' : '1'); } catch { /* private mode */ }
+      return !prev;
+    });
+  };
 
   return (
     <div className="amber-shell relative flex h-screen w-screen overflow-hidden font-sans antialiased" style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}>
@@ -20,10 +30,12 @@ export const AdminLayout = ({ children }) => {
       {/* Product Add / Edit Modal */}
       <ProductModal isOpen={isAddModalOpen} onClose={() => setIsAddModalOpen(false)} />
 
-      {/* Left Sidebar */}
-      <div className="hidden lg:flex flex-col h-full w-64 shrink-0 z-20 backdrop-blur-xl" style={{ backgroundColor: 'var(--bg-sidebar)', borderRight: '1px solid var(--border-subtle)' }}>
-        <SidebarNav onOpenAddProduct={() => setIsAddModalOpen(true)} />
-      </div>
+      {/* Left Sidebar (togglable from the header; choice persists) */}
+      {!sidebarHidden && (
+        <div className="hidden lg:flex flex-col h-full w-64 shrink-0 z-20 backdrop-blur-xl" style={{ backgroundColor: 'var(--bg-sidebar)', borderRight: '1px solid var(--border-subtle)' }}>
+          <SidebarNav onOpenAddProduct={() => setIsAddModalOpen(true)} />
+        </div>
+      )}
 
       {/* Mobile Drawer Sidebar */}
       {mobileNavOpen && (
@@ -45,6 +57,8 @@ export const AdminLayout = ({ children }) => {
       <div className="relative flex-1 flex flex-col h-full min-w-0 overflow-hidden">
         <TopHeader
           onToggleMobileNav={() => setMobileNavOpen(!mobileNavOpen)}
+          sidebarHidden={sidebarHidden}
+          onToggleSidebar={toggleSidebar}
           searchQuery={globalSearch}
           setSearchQuery={setGlobalSearch}
         />

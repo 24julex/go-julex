@@ -6,6 +6,8 @@ import {
   ExternalLink,
   ShieldCheck,
   Menu,
+  ChevronsLeft,
+  ChevronsRight,
   Sparkles,
   Store,
   KeyRound,
@@ -23,7 +25,7 @@ import { useMerchantAdmin } from '../../context/MerchantAdminContext';
 import { useAuth } from '../../context/AuthContext';
 import { ThemeSwitcher } from '../common/ThemeSwitcher';
 
-export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) => {
+export const TopHeader = ({ onToggleMobileNav, sidebarHidden, onToggleSidebar, searchQuery, setSearchQuery }) => {
   const { demoStores, currentStore, switchStore, showToast } = useMerchantAdmin();
   const { currentUser, logout, isSuperAdmin, impersonatedTenant, stopImpersonation } = useAuth();
   const [storeDropdownOpen, setStoreDropdownOpen] = useState(false);
@@ -59,8 +61,18 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
       className="h-16 shrink-0 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-4 select-none z-10 transition-colors duration-200"
       style={{ backgroundColor: 'var(--bg-nav)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-primary)' }}
     >
-      {/* Left: Mobile Toggle & Store Switcher */}
+      {/* Left: Sidebar Toggle (desktop), Mobile Toggle & Store Switcher */}
       <div className="flex items-center gap-3">
+        {/* Desktop sidebar hide/show */}
+        <button
+          onClick={onToggleSidebar}
+          className="hidden lg:flex p-2 rounded-xl transition cursor-pointer"
+          style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-card)', color: 'var(--text-primary)' }}
+          title={sidebarHidden ? 'Show sidebar' : 'Hide sidebar'}
+        >
+          {sidebarHidden ? <ChevronsRight className="w-5 h-5" /> : <ChevronsLeft className="w-5 h-5" />}
+        </button>
+
         <button
           onClick={onToggleMobileNav}
           className="lg:hidden p-2 rounded-xl transition cursor-pointer"
