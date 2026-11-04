@@ -58,7 +58,7 @@ export const MerchantAdminProvider = ({ children }) => {
         categoryLabel: imp.category || 'Bespoke D2C Store',
         ownerName: imp.ownerName || imp.admin?.name || 'Store Owner',
         ownerEmail: imp.ownerEmail || imp.admin?.email || '',
-        ownerAvatar: imp.admin?.avatar || imp.logoUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+        ownerAvatar: imp.admin?.avatar || imp.logoUrl || '/avatars/1534528741775-53994a69daeb.jpg',
         planTier: imp.planTier || 'FREE',
         planName: imp.planName || 'Go Julex Plan',
         status: (imp.status || 'draft').toLowerCase(),
@@ -192,7 +192,7 @@ export const MerchantAdminProvider = ({ children }) => {
       role: 'Store Owner',
       status: 'Active',
       is2FA: currentStore.is2FAEnabled ?? true,
-      avatar: currentStore.ownerAvatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'
+      avatar: currentStore.ownerAvatar || '/avatars/1534528741775-53994a69daeb.jpg'
     }
   ]);
 

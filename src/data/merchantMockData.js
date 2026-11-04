@@ -15,7 +15,7 @@ export const CURRENT_MERCHANT_STORE = {
   currency: 'INR',
   ownerName: 'Super Admin',
   ownerEmail: 'admin@gojulex.com',
-  ownerAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+  ownerAvatar: '/avatars/1534528741775-53994a69daeb.jpg',
   is2FAEnabled: true,
   establishedYear: 2018,
   city: 'Jaipur, Rajasthan'

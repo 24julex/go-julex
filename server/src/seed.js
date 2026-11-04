@@ -362,7 +362,7 @@ export async function seedDatabase() {
       name: 'Eleanor Vance (Master Super Admin)',
       role: 'SUPER_ADMIN',
       twoFactorEnabled: true,
-      avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+      avatarUrl: '/avatars/1534528741775-53994a69daeb.jpg',
       phone: '+91 98200 11223'
     }
   });
@@ -432,7 +432,7 @@ export async function seedDatabase() {
         role: tData.owner.role,
         tenantId: tenant.id,
         phone: tData.owner.phone,
-        avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80'
+        avatarUrl: '/avatars/1507003211169-0a1dd7228f2d.jpg'
       }
     });
 
@@ -483,7 +483,7 @@ export async function seedDatabase() {
       role: 'MERCHANT_OWNER',
       tenantId: 'store_ramstshirt',
       twoFactorEnabled: false,
-      avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+      avatarUrl: '/avatars/1534528741775-53994a69daeb.jpg',
       phone: '+91 98765 43210'
     }
   });

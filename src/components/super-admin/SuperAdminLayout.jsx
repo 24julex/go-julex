@@ -291,7 +291,7 @@ export const SuperAdminLayout = () => {
                 style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-card)' }}
               >
                 <img
-                  src={(activeAdmin?.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&auto=format&fit=crop&q=80')}
+                  src={(activeAdmin?.avatarUrl || '/avatars/1535713875002-d1d0cf377fde.jpg')}
                   alt={(activeAdmin?.name || 'Master Super Admin')}
                   className="w-7 h-7 rounded-xl object-cover"
                 />
