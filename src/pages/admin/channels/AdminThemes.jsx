@@ -284,7 +284,7 @@ export const AdminThemes = () => {
               </button>
 
               {actionsOpen && (
-                <div className="absolute right-0 mt-2 w-44 rounded-2xl border shadow-xl p-1.5 z-20 space-y-1 text-xs" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', color: 'var(--text-primary)' }}>
+                <div className="absolute right-0 top-full mt-2 w-44 rounded-2xl border shadow-xl p-1.5 z-20 space-y-1 text-xs" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', color: 'var(--text-primary)' }}>
                   <button
                     onClick={() => {
                       setActionsOpen(false);

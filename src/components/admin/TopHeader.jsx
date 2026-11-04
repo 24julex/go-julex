@@ -132,7 +132,7 @@ export const TopHeader = ({ onToggleMobileNav, sidebarHidden, onToggleSidebar, s
           {/* Store Switcher Popup (Super Admin Only) */}
           {isSuperAdmin && storeDropdownOpen && (
             <div
-              className="absolute left-0 mt-2 w-72 rounded-3xl shadow-2xl p-2 z-50 animate-fade-in space-y-1"
+              className="absolute left-0 top-full mt-2 w-72 rounded-3xl shadow-2xl p-2 z-50 animate-fade-in space-y-1"
               style={{ backgroundColor: 'var(--bg-dropdown)', border: '1px solid var(--border-card)', boxShadow: 'var(--shadow-card)' }}
             >
               <div className="px-3 py-2 border-b flex items-center justify-between" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -266,7 +266,7 @@ export const TopHeader = ({ onToggleMobileNav, sidebarHidden, onToggleSidebar, s
 
           {profileDropdownOpen && (
             <div
-              className="absolute right-0 mt-2 w-56 rounded-3xl shadow-2xl p-2 z-50 animate-fade-in space-y-1 text-xs"
+              className="absolute right-0 top-full mt-2 w-56 rounded-3xl shadow-2xl p-2 z-50 animate-fade-in space-y-1 text-xs"
               style={{ backgroundColor: 'var(--bg-dropdown)', border: '1px solid var(--border-card)', color: 'var(--text-primary)', boxShadow: 'var(--shadow-card)' }}
             >
               <div className="px-3 py-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>

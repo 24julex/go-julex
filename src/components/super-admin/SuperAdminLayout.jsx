@@ -305,7 +305,7 @@ export const SuperAdminLayout = () => {
               {profileDropdownOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setProfileDropdownOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-56 rounded-3xl p-2 z-20 text-xs space-y-1 animate-fade-in" style={{ backgroundColor: 'var(--bg-dropdown)', border: '1px solid var(--border-card)', color: 'var(--text-primary)', boxShadow: 'var(--shadow-card)' }}>
+                  <div className="absolute right-0 top-full mt-2 w-56 rounded-3xl p-2 z-20 text-xs space-y-1 animate-fade-in" style={{ backgroundColor: 'var(--bg-dropdown)', border: '1px solid var(--border-card)', color: 'var(--text-primary)', boxShadow: 'var(--shadow-card)' }}>
                     <div className="px-3 py-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                       <p className="font-bold" style={{ color: 'var(--text-primary)' }}>{(activeAdmin?.name || 'Super Admin')}</p>
                       <p className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>{(activeAdmin?.email || 'admin@gojulex.com')}</p>
