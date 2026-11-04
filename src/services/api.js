@@ -129,6 +129,12 @@ export const api = {
     updatePlan: (id, payload) => request(`/plans/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(payload) }),
     deletePlan: (id) => request(`/plans/${encodeURIComponent(id)}`, { method: 'DELETE' })
   },
+  // Plan billing (Razorpay). The tenant is always taken from the session on the server.
+  payments: {
+    config: () => request('/payments/config'),
+    createOrder: (planId) => request('/payments/create-order', { method: 'POST', body: JSON.stringify({ planId }) }),
+    verify: (payload) => request('/payments/verify', { method: 'POST', body: JSON.stringify(payload) })
+  },
   storeStatus: {
     get: () => request('/store/status'),
     saveProfile: (payload) => request('/store/profile', { method: 'PUT', body: JSON.stringify(payload) }),
@@ -140,7 +146,16 @@ export const api = {
   storeSubscribe: (subdomain, email) => request('/store/subscribe', { method: 'POST', body: JSON.stringify({ subdomain, email }) }),
   domains: {
     checkSlug: (slug) => request(`/domains/check?slug=${encodeURIComponent(slug)}`),
-    setSubdomain: (payload) => request('/domains/subdomain', { method: 'PUT', body: JSON.stringify(payload) })
+    // Public (no login): is this store handle free? Used by the landing claim bar.
+    checkHandle: (slug) => request(`/handles/check?slug=${encodeURIComponent(slug)}`),
+    setSubdomain: (payload) => request('/domains/subdomain', { method: 'PUT', body: JSON.stringify(payload) }),
+    // Custom domain (tenant comes from the signed-in session, never from the client)
+    customStatus: () => request('/domains/custom/status'),
+    addCustom: (domain) => request('/domains/custom', { method: 'POST', body: JSON.stringify({ domain }) }),
+    verifyCustom: () => request('/domains/custom/verify', { method: 'POST', body: JSON.stringify({}) }),
+    removeCustom: () => request('/domains/custom', { method: 'DELETE' }),
+    // Public: which store does this (verified custom) hostname serve? -> { success, data: { slug } }
+    resolveHost: (host) => request(`/domains/resolve?host=${encodeURIComponent(host)}`)
   },
   themes: {
     getOverrides: () => request('/themes'),
@@ -314,12 +329,9 @@ export const api = {
     delete: (id) =>
       request(`/coupons/${encodeURIComponent(id)}`, {
         method: 'DELETE'
-      }),
-    validate: (code, cartTotal) =>
-      request('/coupons/validate', {
-        method: 'POST',
-        body: JSON.stringify({ code, cartTotal })
       })
+    // (validate(code, cartTotal, subdomain) is defined above; a duplicate key
+    // here used to silently drop the subdomain, which the server now requires)
   },
 
   // Admin endpoints

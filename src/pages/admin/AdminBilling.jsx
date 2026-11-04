@@ -1,19 +1,29 @@
 import React, { useState, useEffect } from 'react';
-import { api } from '../../services/api';
-import { CheckCircle2, CreditCard, Clock, AlertTriangle } from 'lucide-react';
+import { api } from '@/services/api';
+import { payForPlan, periodLabel, formatPrice, NOT_ENABLED_MESSAGE } from '@/services/planCheckout';
+import { useAuth } from '@/context/AuthContext';
+import { CheckCircle2, CreditCard, AlertTriangle, Loader2, ShieldCheck } from 'lucide-react';
 
 // ============================================================================
 // BILLING — merchant dashboard page. Shows the REAL plan catalogue from the
-// database. The merchant picks a plan; the payment step honestly reports
-// "gateway being configured". Publishing is gated until billing is complete.
+// database. Paying opens Razorpay Checkout (script loaded only on click); the
+// server activates the plan only after the payment signature is verified. If
+// online payment is not configured we say so honestly instead of faking success.
 // ============================================================================
 export const AdminBilling = () => {
+  const auth = useAuth();
+  const user = auth?.currentUser;
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState(null);
-  const [selected, setSelected] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('');
+  const [payingId, setPayingId] = useState(null);
+  const [notice, setNotice] = useState(null); // { tone: 'success' | 'info' | 'error', text }
+
+  const refreshStatus = async () => {
+    const st = await api.storeStatus.get().catch(() => null);
+    if (st?.success) setStatus(st.data);
+    return st;
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -26,39 +36,38 @@ export const AdminBilling = () => {
     }).finally(() => setLoading(false));
   }, []);
 
-  const choosePlan = async (plan) => {
-    setBusy(true); setMessage('');
+  const buy = async (plan) => {
+    if (payingId) return;
+    setPayingId(plan.id); setNotice(null);
     try {
-      const res = await api.plans.select(plan.id);
-      if (res?.success) {
-        setSelected(plan);
-        setMessage(res.message || 'Plan selected.');
-        // refresh status
-        const st = await api.storeStatus.get().catch(() => null);
-        if (st?.success) setStatus(st.data);
+      const result = await payForPlan(plan, { prefill: user ? { name: user.name, email: user.email } : undefined });
+      if (result.status === 'success') {
+        await refreshStatus();
+        setNotice({ tone: 'success', text: `${plan.name} is now active. You can publish your store from the theme builder.` });
+      } else if (result.status === 'unconfigured') {
+        // Record the choice so support can activate the right plan
+        api.plans.select(plan.id).then(refreshStatus).catch(() => {});
+        setNotice({ tone: 'info', text: result.message || NOT_ENABLED_MESSAGE });
+      } else {
+        setNotice({ tone: result.status === 'cancelled' ? 'info' : 'error', text: result.message });
       }
-    } catch (e) {
-      setMessage('Could not select plan.');
-    } finally { setBusy(false); }
-  };
-
-  const periodLabel = (p) => {
-    if (p.billingPeriod === 'FREE') return '';
-    if (p.billingPeriod === 'SIX_MONTH') return '/ 6 months';
-    if (p.billingPeriod === 'ONE_YEAR') return '/ year';
-    if (p.billingPeriod === 'TWO_YEAR') return '/ 2 years';
-    return '';
+    } finally { setPayingId(null); }
   };
 
   const sub = status?.subscription;
+  const noticeStyle = {
+    success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    info: 'border-[#F2D9A6] bg-[#FFF9ED] text-[#8C5202]',
+    error: 'border-red-200 bg-red-50 text-red-800'
+  };
 
   return (
     <div className="space-y-6 pb-16 text-[#0F172A]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#E7D9B5] pb-4">
+      <div className="flex items-center justify-between border-b border-[#F2D9A6] pb-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold font-serif flex items-center gap-2.5">
-            <CreditCard className="w-6 h-6 text-[#8A6200]" /> Billing & Plans
+            <CreditCard className="w-6 h-6 text-[#B87309]" /> Billing & Plans
           </h1>
           <p className="text-xs text-[#374151] mt-1">
             Choose a Go Julex plan to publish your store live. You can build and explore everything for free — payment is only needed to go live.
@@ -81,7 +90,7 @@ export const AdminBilling = () => {
           </div>
           <p className="text-xs opacity-80">
             {status.canPublish
-              ? 'You have an active plan. Publish your store from the theme builder when you\'re ready.'
+              ? `You have an active plan${sub?.plan?.name ? ` (${sub.plan.name})` : ''}${sub?.expiresAt ? ` valid until ${new Date(sub.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}. Publish your store from the theme builder when you're ready.`
               : sub?.plan?.name
                 ? `Plan selected: ${sub.plan.name} — payment pending. Your store setup is saved; publishing unlocks once payment is completed.`
                 : 'No plan selected yet. Pick a plan below to get started.'}
@@ -89,59 +98,57 @@ export const AdminBilling = () => {
         </div>
       )}
 
+      {notice && (
+        <div className={'p-3 rounded-xl border text-xs font-bold ' + noticeStyle[notice.tone]} role="status">{notice.text}</div>
+      )}
+
       {/* Plans grid */}
       {loading && <p className="text-xs text-stone-500">Loading plans…</p>}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {!loading && plans.map((plan) => {
           const isCurrent = sub?.status === 'ACTIVE' && sub?.plan?.id === plan.id;
+          const isFree = Number(plan.priceINR) === 0 || !plan.allowsPublish;
+          const isPaying = payingId === plan.id;
           return (
             <div
               key={plan.id}
-              className={'p-5 rounded-3xl border-2 space-y-3 flex flex-col ' + (isCurrent ? 'border-[#D4A017] bg-[#FFFDF5]' : 'border-[#E7D9B5] bg-white')}
+              className={'p-5 rounded-3xl space-y-3 flex flex-col ' + (isCurrent ? 'lp-glass-card-popular' : 'lp-glass-card')}
             >
               {plan.badge && (
-                <span className="inline-block px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-[#FFFDF5] text-[#6B4D00]">{plan.badge}</span>
+                <span className="inline-block self-start px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-[#FFF9ED] text-[#8C5202] border border-[#F2D9A6]">{plan.badge}</span>
               )}
               <h3 className="font-serif font-black text-sm">{plan.name}</h3>
-              <p className="font-mono font-black text-xl text-[#8A6200]">
-                {plan.priceINR === 0 ? 'Free' : `₹${plan.priceINR.toLocaleString('en-IN')}`}
-                <span className="text-[10px] text-stone-500 font-sans font-bold">{periodLabel(plan)}</span>
+              <p className="font-mono font-black text-xl text-[#B87309]">
+                {formatPrice(plan)}
+                <span className="text-[10px] text-stone-500 font-sans font-bold"> {periodLabel(plan.billingPeriod)}</span>
               </p>
               <p className="text-[11px] text-[#374151] leading-snug">{plan.description}</p>
               <ul className="text-[10.5px] text-[#475569] space-y-0.5 flex-1">
-                {plan.features.slice(0, 4).map((f, i) => <li key={i}>✓ {f}</li>)}
+                {plan.features.slice(0, 5).map((f, i) => <li key={i}>✓ {f}</li>)}
               </ul>
-              <button
-                onClick={() => choosePlan(plan)}
-                disabled={busy || isCurrent}
-                className={'w-full py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ' + (isCurrent ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-[#8A6200] hover:bg-[#6B4D00] text-white disabled:opacity-50')}
-              >
-                {isCurrent ? 'Active Plan' : plan.priceINR === 0 ? 'Select (Preview Only)' : 'Choose Plan'}
-              </button>
+              {isFree ? (
+                <p className="text-[10px] font-bold text-stone-500 text-center py-2.5">Build &amp; preview — publishing needs a paid plan</p>
+              ) : (
+                <button
+                  onClick={() => buy(plan)}
+                  disabled={Boolean(payingId)}
+                  className={'w-full py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60 ' + (isCurrent ? 'bg-white text-[#8C5202] border border-[#D88914] hover:bg-[#FFF3CE]' : 'lp-gold-btn text-white')}
+                >
+                  {isPaying
+                    ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Opening payment…</>
+                    : isCurrent
+                      ? 'Renew plan'
+                      : <><ShieldCheck className="w-3.5 h-3.5" /> Pay {formatPrice(plan)} &amp; activate</>}
+                </button>
+              )}
             </div>
           );
         })}
       </div>
 
-      {/* Payment step */}
-      {selected && (
-        <div className="p-5 rounded-2xl border border-[#F5C842] bg-[#FFFDF5] space-y-3">
-          <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-amber-600" />
-            <p className="font-bold text-sm">Payment for {selected.name} ({selected.priceINR === 0 ? 'Free' : `₹${selected.priceINR.toLocaleString('en-IN')}`})</p>
-          </div>
-          <p className="text-xs text-[#374151] leading-relaxed">
-            Your plan choice has been saved. <strong>Payment gateway is currently being configured.</strong>
-            You can continue building your store — publishing becomes available once payment processing is enabled.
-            Nothing has been charged.
-          </p>
-          <div className="flex gap-2">
-            <button onClick={() => setSelected(null)} className="px-4 py-2 rounded-xl bg-[#8A6200] hover:bg-[#6B4D00] text-white text-xs font-bold transition cursor-pointer">Continue Building</button>
-          </div>
-        </div>
-      )}
-
-      {message && <p className="text-xs font-bold text-[#8A6200]">{message}</p>}
+      <p className="text-[10.5px] text-stone-500">
+        Payments are processed securely by Razorpay (UPI, cards, netbanking). Your plan activates only after the payment is verified. Need help? WhatsApp 99404 15353.
+      </p>
     </div>
   );
 };

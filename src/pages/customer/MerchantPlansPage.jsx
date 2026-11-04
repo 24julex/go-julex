@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { api } from '../../services/api';
+import { Link, useNavigate } from 'react-router-dom';
+import { api } from '@/services/api';
+import { useAuth } from '@/context/AuthContext';
 import {
   ShieldCheck,
   Zap,
@@ -20,7 +21,8 @@ import {
 export const MerchantPlansPage = () => {
   const [monthlyRevenue, setMonthlyRevenue] = useState(250000);
   const [selectedPlanId, setSelectedPlanId] = useState(null);
-  const [subscribedPlan, setSubscribedPlan] = useState(null);
+  const navigate = useNavigate();
+  const auth = useAuth();
   // Real plans from the database — the same records the Super Admin manages
   const [plans, setPlans] = useState([]);
 
@@ -33,7 +35,7 @@ export const MerchantPlansPage = () => {
             name: p.name,
             tagline: p.description || '',
             priceINR: Number(p.priceINR || 0),
-            billingCycle: p.billingPeriod === 'SIX_MONTH' ? '6 months' : p.billingPeriod === 'ONE_YEAR' ? 'year' : 'forever',
+            billingCycle: p.billingPeriod === 'MONTHLY' ? 'month' : p.billingPeriod === 'SIX_MONTH' ? '6 months' : p.billingPeriod === 'ONE_YEAR' ? 'year' : p.billingPeriod === 'TWO_YEAR' ? '2 years' : 'forever',
             billingPeriod: p.billingPeriod,
             isPopular: p.isPopular,
             features: [
@@ -61,13 +63,20 @@ export const MerchantPlansPage = () => {
 
   const selectedPlan = plans.find((p) => p.id === selectedPlanId) || plans[0];
   const gojulexAnnualCost = selectedPlan
-    ? (selectedPlan.billingPeriod === 'SIX_MONTH' ? selectedPlan.priceINR * 2 : selectedPlan.priceINR)
+    ? (selectedPlan.billingPeriod === 'MONTHLY' ? selectedPlan.priceINR * 12
+      : selectedPlan.billingPeriod === 'SIX_MONTH' ? selectedPlan.priceINR * 2
+      : selectedPlan.billingPeriod === 'TWO_YEAR' ? selectedPlan.priceINR / 2
+      : selectedPlan.priceINR)
     : 0;
   const netAnnualSavings = Math.max(0, legacyAnnualCut - gojulexAnnualCost);
 
+  // Payment happens inside the merchant console (Billing), where the store and
+  // session are known. Signed-in merchants go straight there; everyone else signs
+  // in / creates a store first.
   const handleSelectPlan = (plan) => {
-    setSubscribedPlan(plan);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setSelectedPlanId(plan.id);
+    if (auth?.isMerchant && !auth?.isSuperAdmin) navigate('/admin/billing');
+    else navigate('/admin/login');
   };
 
   return (
@@ -178,11 +187,11 @@ export const MerchantPlansPage = () => {
               </div>
 
               <button
-                onClick={() => handleSelectPlan(plan)}
+                onClick={(e) => { e.stopPropagation(); handleSelectPlan(plan); }}
                 className="mt-8 w-full py-3.5 rounded-2xl font-bold text-xs shadow-md transition text-black cursor-pointer"
                 style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
               >
-                Choose {plan.name}
+                {auth?.isMerchant && !auth?.isSuperAdmin ? `Pay & activate ${plan.name}` : `Get started with ${plan.name}`}
               </button>
             </div>
           );

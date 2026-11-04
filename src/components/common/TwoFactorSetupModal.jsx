@@ -12,7 +12,7 @@ import { useAuth } from '../../context/AuthContext';
 // new state immediately.
 // ============================================================================
 export const TwoFactorSetupModal = ({ open, onClose }) => {
-  const { currentUser, refreshSession } = useAuth();
+  const { currentUser, refreshSession, adoptFreshToken } = useAuth();
   const alreadyEnabled = Boolean(currentUser?.twoFactorEnabled);
 
   const [secret, setSecret] = useState(null);
@@ -57,6 +57,7 @@ export const TwoFactorSetupModal = ({ open, onClose }) => {
         : await api.auth.enable2fa(clean);
       if (res?.success) {
         setDone(res.message || 'Two-factor authentication updated.');
+        adoptFreshToken(res.token); // enabling/disabling 2FA revokes older sessions; keep this one
         await refreshSession();
         setTimeout(handleClose, 1400);
       } else {

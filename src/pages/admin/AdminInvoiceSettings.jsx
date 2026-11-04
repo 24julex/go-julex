@@ -374,7 +374,7 @@ export const AdminInvoiceSettings = () => {
 
         <div className="ml-auto hidden md:flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
           <span>Saved Format:</span>
-          <strong className="px-2.5 py-0.5 rounded-full border text-xs" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', borderColor: 'rgba(212,160,23,0.25)' }}>
+          <strong className="px-2.5 py-0.5 rounded-full border text-xs" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', borderColor: 'rgba(216,137,20,0.25)' }}>
             {availableTemplates.find((t) => t.id === savedTemplateId)?.name || 'Not saved'}
           </strong>
         </div>

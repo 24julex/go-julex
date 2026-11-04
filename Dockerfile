@@ -3,6 +3,8 @@ FROM node:20-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
+# puppeteer (an unused dev dependency) would otherwise download a ~170 MB Chromium during the build
+ENV PUPPETEER_SKIP_DOWNLOAD=1
 RUN npm ci
 
 COPY . .

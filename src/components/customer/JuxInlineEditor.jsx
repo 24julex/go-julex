@@ -685,7 +685,7 @@ export const JuxInlineEditor = ({ storeId, subdomain, getSections, getStyles }) 
         };
         return;
       }
-      const cur = selRef.current;
+      let cur = selRef.current;
       const floatEl = e.target.closest?.('[data-jx-float]');
       // Added text/image boxes drag DIRECTLY — no Move button needed.
       if (floatEl) {

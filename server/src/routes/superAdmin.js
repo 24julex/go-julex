@@ -80,7 +80,8 @@ router.get('/tenants/:id', requireSuperAdmin, async (req, res) => {
     const tenant = await prisma.tenant.findUnique({
       where: { id: req.params.id },
       include: {
-        users: true,
+        // never ship password hashes / TOTP secrets / OTP hashes to the browser
+        users: { select: { id: true, name: true, email: true, role: true, avatarUrl: true, phone: true, twoFactorEnabled: true, createdAt: true } },
         invoiceConfig: { include: { template: true } },
         auditLogs: { orderBy: { createdAt: 'desc' }, take: 20 },
         _count: { select: { orders: true, products: true } }
@@ -155,7 +156,14 @@ router.post('/tenants', requireSuperAdmin, async (req, res) => {
       return res.status(400).json({ success: false, message: 'A user with this email already exists.' });
     }
 
-    const passwordHash = await bcrypt.hash(ownerPassword || 'merchant123', 10);
+    // No shared default password: if none is supplied, generate a random one and
+    // return it once in the response (`initialPassword`) for the super admin to hand over.
+    const { randomBytes } = await import('node:crypto');
+    const initialPassword = ownerPassword ? String(ownerPassword) : randomBytes(9).toString('base64url');
+    if (initialPassword.length < 8 || Buffer.byteLength(initialPassword) > 72) {
+      return res.status(400).json({ success: false, message: 'Owner password must be 8-72 characters.' });
+    }
+    const passwordHash = await bcrypt.hash(initialPassword, 10);
 
     const tenant = await prisma.tenant.create({
       data: {
@@ -177,7 +185,7 @@ router.post('/tenants', requireSuperAdmin, async (req, res) => {
           }
         }
       },
-      include: { users: true }
+      include: { users: { select: { id: true, name: true, email: true, role: true, avatarUrl: true, createdAt: true } } }
     });
 
     await prisma.auditLog.create({
@@ -196,7 +204,8 @@ router.post('/tenants', requireSuperAdmin, async (req, res) => {
     return res.status(201).json({
       success: true,
       message: `Merchant store "${tenant.name}" provisioned successfully.`,
-      data: tenant
+      data: tenant,
+      ...(ownerPassword ? {} : { initialPassword })
     });
   } catch (error) {
     console.error('Provision tenant error:', error);

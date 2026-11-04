@@ -35,31 +35,31 @@ html.dark {
   --scrollbar-thumb-hover: #D4A017;
 }
 
-/* LIGHT THEME */
+/* LIGHT THEME — Luminous Amber (matches the platform landing redesign) */
 html.light {
-  --bg-page: #FAFAF5;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F5F5F0;
+  --bg-page: #FFF9ED;
+  --bg-surface: rgba(255,255,255,0.86);
+  --bg-subtle: #FDF3E1;
   --bg-input: #FFFFFF;
-  --bg-nav: rgba(255,255,255,0.97);
-  --bg-sidebar: #FFFFFF;
+  --bg-nav: rgba(255,255,255,0.78);
+  --bg-sidebar: rgba(255,255,255,0.72);
   --bg-dropdown: #FFFFFF;
-  --border-subtle: #E8E8E0;
-  --border-card: #EBEBEB;
-  --border-input: #D0D0C8;
-  --text-primary: #0D0D0D;
-  --text-secondary: #4A4A4A;
-  --text-muted: #888888;
-  --accent: #C89B00;
-  --accent-light: #D4A017;
-  --accent-dark: #A87A00;
-  --accent-pink: #D4A017;
-  --accent-pink-to: #F5C842;
-  --shadow-card: 0 2px 16px rgba(0,0,0,0.06);
-  --shadow-nav: 0 2px 12px rgba(0,0,0,0.08);
-  --scrollbar-track: #F5F5F0;
-  --scrollbar-thumb: #CCCCCC;
-  --scrollbar-thumb-hover: #C89B00;
+  --border-subtle: rgba(216,137,20,0.18);
+  --border-card: rgba(216,137,20,0.22);
+  --border-input: rgba(216,137,20,0.32);
+  --text-primary: #1F1608;
+  --text-secondary: #5C4524;
+  --text-muted: #8C7654;
+  --accent: #B87309;
+  --accent-light: #D88914;
+  --accent-dark: #8C5202;
+  --accent-pink: #D88914;
+  --accent-pink-to: #F5A623;
+  --shadow-card: 0 20px 45px -20px rgba(216,137,20,0.22), 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-nav: 0 10px 30px -12px rgba(216,137,20,0.25);
+  --scrollbar-track: #FDF3E1;
+  --scrollbar-thumb: #E5C98F;
+  --scrollbar-thumb-hover: #D88914;
 }
 
 /* ==========================================================================
@@ -340,37 +340,39 @@ html.dark:not(.jx-storefront) [class*="rounded"][class*="shadow"] {
 
 html.light:not(.jx-storefront) body,
 html.light:not(.jx-storefront) #root {
-  background-color: #FAFAF5 !important;
-  color: #0D0D0D !important;
+  background-color: #FFF9ED !important;
+  color: #1F1608 !important;
 }
 
 html.light:not(.jx-storefront) .min-h-screen {
-  background-color: #FAFAF5 !important;
+  background-color: #FFF9ED !important;
 }
 
 html.light:not(.jx-storefront) header {
-  background-color: rgba(255,255,255,0.97) !important;
-  border-color: #E8E8E0 !important;
-  color: #0D0D0D !important;
+  background-color: rgba(255,255,255,0.78) !important;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-color: rgba(216,137,20,0.20) !important;
+  color: #1F1608 !important;
 }
 
 html.light:not(.jx-storefront) aside {
-  background-color: #FFFFFF !important;
-  border-color: #E8E8E0 !important;
-  color: #0D0D0D !important;
+  background-color: rgba(255,255,255,0.72) !important;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-color: rgba(216,137,20,0.20) !important;
+  color: #1F1608 !important;
 }
 
 html.light:not(.jx-storefront) footer {
-  background-color: #F5F5F0 !important;
-  border-color: #E8E8E0 !important;
-  color: #4A4A4A !important;
+  background-color: #FDF3E1 !important;
+  border-color: rgba(216,137,20,0.20) !important;
+  color: #5C4524 !important;
 }
 
 html.light:not(.jx-storefront) .glass-panel,
 html.light:not(.jx-storefront) .card-base,
 html.light:not(.jx-storefront) .card-white {
   background-color: #FFFFFF !important;
-  border-color: #EBEBEB !important;
+  border-color: rgba(216,137,20,0.22) !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.06) !important;
 }
 
@@ -380,7 +382,7 @@ html.light:not(.jx-storefront) [class*="bg-\[#0C0D12\]"],
 html.light:not(.jx-storefront) [class*="bg-\[#07080A\]"],
 html.light:not(.jx-storefront) [class*="bg-\[#111111\]"],
 html.light:not(.jx-storefront) [class*="bg-\[#1C1C1C\]"] {
-  background-color: #F5F5F0 !important;
+  background-color: #FDF3E1 !important;
 }
 
 html.light:not(.jx-storefront) .bg-white {
@@ -389,12 +391,12 @@ html.light:not(.jx-storefront) .bg-white {
 
 html.light:not(.jx-storefront) .bg-gray-50,
 html.light:not(.jx-storefront) .bg-slate-50 {
-  background-color: #F5F5F0 !important;
+  background-color: #FDF3E1 !important;
 }
 
 html.light:not(.jx-storefront) .bg-gray-100,
 html.light:not(.jx-storefront) .bg-slate-100 {
-  background-color: #EBEBEB !important;
+  background-color: rgba(216,137,20,0.22) !important;
 }
 
 /* Former blush/rose bg → light surface */
@@ -405,11 +407,11 @@ html.light:not(.jx-storefront) [class*="bg-\[#FFFDF5\]"] {
 /* Text overrides */
 html.light:not(.jx-storefront) h1, html.light:not(.jx-storefront) h2, html.light:not(.jx-storefront) h3,
 html.light:not(.jx-storefront) h4, html.light:not(.jx-storefront) h5, html.light:not(.jx-storefront) h6 {
-  color: #0D0D0D !important;
+  color: #1F1608 !important;
 }
 
 html.light:not(.jx-storefront) .text-white {
-  color: #0D0D0D !important;
+  color: #1F1608 !important;
 }
 
 /* Dark gold action buttons keep readable white labels on the light canvas. */
@@ -421,27 +423,27 @@ html.light:not(.jx-storefront) [class*="bg-[#A87A00]"].text-white {
 
 html.light:not(.jx-storefront) .text-slate-100,
 html.light:not(.jx-storefront) .text-slate-200 {
-  color: #0D0D0D !important;
+  color: #1F1608 !important;
 }
 
 html.light:not(.jx-storefront) .text-slate-300 {
-  color: #4A4A4A !important;
+  color: #5C4524 !important;
 }
 
 html.light:not(.jx-storefront) .text-slate-400 {
-  color: #888888 !important;
+  color: #8C7654 !important;
 }
 
 html.light:not(.jx-storefront) .text-gray-900,
 html.light:not(.jx-storefront) .text-slate-900,
 html.light:not(.jx-storefront) [class*="text-\[#0F172A\]"] {
-  color: #0D0D0D !important;
+  color: #1F1608 !important;
 }
 
 html.light:not(.jx-storefront) .text-gray-700,
 html.light:not(.jx-storefront) .text-slate-700,
 html.light:not(.jx-storefront) [class*="text-\[#374151\]"] {
-  color: #4A4A4A !important;
+  color: #5C4524 !important;
 }
 
 /* Former rose accent → gold */
@@ -450,7 +452,7 @@ html.light:not(.jx-storefront) [class*="text-\[#8A6200\]"],
 html.light:not(.jx-storefront) [class*="text-\[#A87A00\]"],
 html.light:not(.jx-storefront) [class*="text-rose-700"],
 html.light:not(.jx-storefront) [class*="text-rose-800"] {
-  color: #C89B00 !important;
+  color: #B87309 !important;
 }
 
 /* Borders */
@@ -458,7 +460,7 @@ html.light:not(.jx-storefront) [class*="border-\[#E7D9B5\]"],
 html.light:not(.jx-storefront) [class*="border-\[#DCC78B\]"],
 html.light:not(.jx-storefront) [class*="border-rose-"],
 html.light:not(.jx-storefront) [class*="border-red-200"] {
-  border-color: #E8E8E0 !important;
+  border-color: rgba(216,137,20,0.20) !important;
 }
 
 /* Inputs */
@@ -466,35 +468,35 @@ html.light:not(.jx-storefront) input,
 html.light:not(.jx-storefront) select,
 html.light:not(.jx-storefront) textarea {
   background-color: #FFFFFF !important;
-  color: #0D0D0D !important;
-  border-color: #D0D0C8 !important;
+  color: #1F1608 !important;
+  border-color: rgba(216,137,20,0.32) !important;
 }
 
 html.light:not(.jx-storefront) input::placeholder,
 html.light:not(.jx-storefront) textarea::placeholder {
-  color: #888888 !important;
+  color: #8C7654 !important;
 }
 
 html.light:not(.jx-storefront) input:focus,
 html.light:not(.jx-storefront) select:focus,
 html.light:not(.jx-storefront) textarea:focus {
-  border-color: #D4A017 !important;
-  box-shadow: 0 0 0 2px rgba(212,160,23,0.20) !important;
+  border-color: #D88914 !important;
+  box-shadow: 0 0 0 2px rgba(216,137,20,0.18) !important;
 }
 
 /* Tables */
 html.light:not(.jx-storefront) thead tr {
-  background-color: #F5F5F0 !important;
-  color: #4A4A4A !important;
+  background-color: #FDF3E1 !important;
+  color: #5C4524 !important;
 }
 
 html.light:not(.jx-storefront) tr:hover {
-  background-color: #FAF9F2 !important;
+  background-color: #FFF6E3 !important;
 }
 
 /* Gold gradient text in light mode keeps gold */
 html.light:not(.jx-storefront) .gold-gradient-text {
-  background: linear-gradient(135deg, #A87A00 0%, #C89B00 50%, #D4A017 100%) !important;
+  background: linear-gradient(135deg, #A87A00 0%, #B87309 50%, #D88914 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
@@ -824,3 +826,99 @@ html[data-jx-mode="dark"] .border-black\/5 { border-color: rgba(255,255,255,0.12
   box-shadow: 0 4px 12px rgba(216,137,20,.35); outline: 2px solid rgba(216,137,20,.35);
 }
 .lp-mat { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 1; }
+
+/* ------------------------------------------------------------------
+   Landing isolation: the global light/dark theme layer above re-colours
+   .text-white, headings, inputs, header and footer app-wide. The
+   Luminous Amber landing is a fixed light design, so restore its own
+   colours inside .lp-root (doubled class beats both theme layers).
+   ------------------------------------------------------------------ */
+html:not(.jx-storefront) .lp-root.lp-root header,
+html:not(.jx-storefront) .lp-root.lp-root footer {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: inherit !important;
+}
+html:not(.jx-storefront) .lp-root.lp-root h1,
+html:not(.jx-storefront) .lp-root.lp-root h2,
+html:not(.jx-storefront) .lp-root.lp-root h3 { color: #1F1608 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-white { color: #FFFFFF !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-slate-100 { color: #F1F5F9 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-slate-200 { color: #E2E8F0 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-slate-300 { color: #CBD5E1 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-slate-400 { color: #94A3B8 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-slate-500 { color: #64748B !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-slate-600 { color: #475569 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-slate-700 { color: #334155 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-slate-800 { color: #1E293B !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-slate-900 { color: #0F172A !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-rose-700 { color: #BE123C !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-rose-800 { color: #9F1239 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-rose-900 { color: #881337 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .text-rose-950 { color: #4C0519 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .border-rose-200 { border-color: #FECDD3 !important; }
+html:not(.jx-storefront) .lp-root.lp-root .border-rose-300 { border-color: #FDA4AF !important; }
+html:not(.jx-storefront) .lp-root.lp-root .bg-slate-50\/60 { background-color: rgba(248, 250, 252, 0.6) !important; }
+html:not(.jx-storefront) .lp-root.lp-root .bg-slate-100 { background-color: #F1F5F9 !important; }
+html:not(.jx-storefront) .lp-root.lp-root input:not(.lp-field) {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #111827 !important;
+}
+html:not(.jx-storefront) .lp-root.lp-root input:not(.lp-field)::placeholder { color: #A68F74 !important; }
+html:not(.jx-storefront) .lp-root.lp-root input.lp-field {
+  background-color: #FFFFFF !important;
+  border: 1px solid rgba(216, 137, 20, 0.3) !important;
+  color: #0F172A !important;
+}
+html:not(.jx-storefront) .lp-root.lp-root input.lp-field:focus {
+  border-color: #D88914 !important;
+  box-shadow: 0 0 0 4px rgba(216, 137, 20, 0.15) !important;
+}
+
+
+/* ------------------------------------------------------------------
+   Luminous Amber app shell (merchant console + platform pages, light)
+   ------------------------------------------------------------------ */
+html.light:not(.jx-storefront) .font-serif {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+  letter-spacing: -0.01em;
+}
+/* Gold CTA keeps white label even though the light theme darkens .text-white */
+html:not(.jx-storefront) .lp-gold-btn.lp-gold-btn,
+html:not(.jx-storefront) .lp-gold-btn.lp-gold-btn * { color: #FFFFFF !important; }
+.amber-shell {
+  background-image: linear-gradient(to bottom, #FFF9ED, #FDF3E1 55%, #FAF0DD);
+}
+.amber-orb { position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none; }
+html.dark .amber-shell { background-image: none; }
+html.dark .amber-orb { display: none; }
+
+/* Respect reduced-motion for the landing's floating chips and pulses */
+@media (prefers-reduced-motion: reduce) {
+  .lp-float-chip, .lp-float-chip-rev { animation: none !important; }
+  .lp-root .animate-ping, .lp-root .animate-pulse, .lp-root .animate-spin { animation: none !important; }
+}
+
+/* Console cards: translucent glass on the amber shell (light theme) */
+html.light .amber-shell .bg-white { background-color: rgba(255, 255, 255, 0.86) !important; }
+html.light .amber-shell [class*="rounded-2xl"].bg-white,
+html.light .amber-shell [class*="rounded-3xl"].bg-white {
+  border-color: var(--border-card);
+  box-shadow: var(--shadow-card);
+}
+html.light .amber-shell .card-base,
+html.light .amber-shell .glass-panel {
+  background: rgba(255, 255, 255, 0.86) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+
+/* Range sliders (e.g. the ROI calculator on /plans) must not inherit the forced text-input look */
+html:not(.jx-storefront) input[type="range"] {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  accent-color: #D88914;
+}

@@ -1,0 +1,31 @@
+# Automatic HTTPS with Caddy (adds to docker-compose.yml):
+#
+#   docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+#
+# Requires in .env:  APP_DOMAIN, ACME_EMAIL, and WEB_BIND=127.0.0.1 WEB_PORT=8081
+# (so nginx no longer wants ports 80/443). See DEPLOY.md.
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: julex-caddy
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    environment:
+      - APP_DOMAIN=${APP_DOMAIN:?Set APP_DOMAIN (e.g. go.julex.shop) in .env}
+      - ACME_EMAIL=${ACME_EMAIL:?Set ACME_EMAIL in .env (Let's Encrypt contact)}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

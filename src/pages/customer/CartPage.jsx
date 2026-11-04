@@ -20,8 +20,12 @@ import {
   CheckCircle2,
   Store,
   ChevronRight,
-  Zap
+  Zap,
+  MessageCircle
 } from 'lucide-react';
+import { FOCUS_RING } from '../../components/common/amberUi';
+import { AmberFocusStyles } from '../../components/common/AmberFocusStyles';
+import { useStoreWhatsapp } from '../../components/customer/whatsappOrder';
 
 export const CartPage = () => {
   const {
@@ -60,6 +64,12 @@ export const CartPage = () => {
       .catch(() => {});
     return () => { cancelled = true; };
   }, [cleanSub]);
+
+  // WhatsApp 1-tap ordering is offered only when the merchant saved a WhatsApp number.
+  const waNumber = useStoreWhatsapp(cleanSub);
+  // The real order needs the customer's details, so WhatsApp ordering continues in
+  // checkout (channel=whatsapp), which creates the order and opens the wa.me message.
+  const goWhatsappCheckout = () => navigate(`/store/${cleanSub}/checkout?channel=whatsapp`);
 
   const {
     originalSubtotal,
@@ -144,7 +154,8 @@ export const CartPage = () => {
 
     if (cartItems.length === 0) {
       return (
-        <div className="min-h-screen" style={{ backgroundColor: BOTAN.bg, color: BOTAN.olive, fontFamily: BOTAN_SANS }}>
+        <div className="min-h-screen jx-a11y" style={{ backgroundColor: BOTAN.bg, color: BOTAN.olive, fontFamily: BOTAN_SANS }}>
+          <AmberFocusStyles />
           <StorefrontModeToggle accent={BOTAN.olive} />
           {botanGlassNav}
           <div className="max-w-xl mx-auto px-4 py-24 text-center">
@@ -160,8 +171,9 @@ export const CartPage = () => {
     }
 
     return (
-      <div className="min-h-screen" style={{ backgroundColor: BOTAN.bg, color: BOTAN.olive, fontFamily: BOTAN_SANS }}>
-        <StorefrontModeToggle accent={BOTAN.olive} />
+      <div className="min-h-screen jx-a11y" style={{ backgroundColor: BOTAN.bg, color: BOTAN.olive, fontFamily: BOTAN_SANS }}>
+        <AmberFocusStyles />
+          <StorefrontModeToggle accent={BOTAN.olive} />
         {botanGlassNav}
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
           <span className="text-xs uppercase tracking-[0.3em] font-semibold block mb-3" style={{ color: 'rgba(40,70,39,0.7)' }}>Your Selection</span>
@@ -185,11 +197,11 @@ export const CartPage = () => {
                     {item.variant && <p className="text-[11px] font-light" style={{ color: 'rgba(40,70,39,0.7)' }}>{item.variant}</p>}
                     <div className="flex items-center justify-between pt-2">
                       <div className="flex items-center rounded-full border" style={{ borderColor: 'rgba(40,70,39,0.4)' }}>
-                        <button onClick={() => updateQuantity(item.cartItemId || item.id, Math.max(1, (item.quantity || 1) - 1))} className="px-3.5 py-2 cursor-pointer">−</button>
+                        <button type="button" aria-label={`Decrease quantity of ${item.name}`} onClick={() => updateQuantity(item.cartItemId || item.id, Math.max(1, (item.quantity || 1) - 1))} className="px-3.5 py-2 cursor-pointer">−</button>
                         <span className="px-2 text-xs font-semibold">{item.quantity || 1}</span>
-                        <button onClick={() => updateQuantity(item.cartItemId || item.id, (item.quantity || 1) + 1)} className="px-3.5 py-2 cursor-pointer">+</button>
+                        <button type="button" aria-label={`Increase quantity of ${item.name}`} onClick={() => updateQuantity(item.cartItemId || item.id, (item.quantity || 1) + 1)} className="px-3.5 py-2 cursor-pointer">+</button>
                       </div>
-                      <button onClick={() => removeFromCart(item.cartItemId || item.id)} className="p-2 rounded-full hover:opacity-60 transition cursor-pointer" style={{ color: 'rgba(40,70,39,0.6)' }} aria-label="Remove item" title="Remove">
+                      <button onClick={() => removeFromCart(item.cartItemId || item.id)} className="p-2 rounded-full hover:opacity-60 transition cursor-pointer" style={{ color: 'rgba(40,70,39,0.6)' }} aria-label={`Remove ${item.name} from bag`} title="Remove">
                         <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                       </button>
                     </div>
@@ -213,15 +225,20 @@ export const CartPage = () => {
               </div>
 
               <form onSubmit={handleApplyPromo} className="flex gap-2">
-                <input value={promoInput} onChange={(e) => setPromoInput(e.target.value)} placeholder="Promo code" className="flex-1 rounded-full px-5 py-3 text-xs focus:outline-none focus:ring-1" style={{ backgroundColor: BOTAN.bg, border: `1px solid ${BOTAN.sand}`, color: BOTAN.olive }} />
-                <button type="submit" className="px-5 py-3 rounded-full text-[10px] uppercase tracking-widest font-medium cursor-pointer" style={{ backgroundColor: BOTAN.olive, color: BOTAN.bg }}>Apply</button>
+                <input value={promoInput} onChange={(e) => setPromoInput(e.target.value)} placeholder="Promo code" aria-label="Promo code" className="flex-1 rounded-full px-5 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-[#D88914]" style={{ backgroundColor: BOTAN.bg, border: `1px solid ${BOTAN.sand}`, color: BOTAN.olive }} />
+                <button type="submit" className="px-5 py-3 rounded-full text-[11px] uppercase tracking-widest font-medium cursor-pointer" style={{ backgroundColor: BOTAN.olive, color: BOTAN.bg }}>Apply</button>
               </form>
               {promoError && <p className="text-[11px]" style={{ color: '#B3261E' }}>{promoError}</p>}
 
               <button onClick={() => navigate(`/store/${cleanSub}/checkout`)} className="w-full px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-[0.2em] shadow-md transition hover:opacity-90 cursor-pointer" style={{ backgroundColor: BOTAN.olive, color: BOTAN.bg }}>
                 Proceed to Checkout
               </button>
-              <p className="text-[10px] text-center font-light" style={{ color: 'rgba(40,70,39,0.6)' }}>Cash on delivery · 0% platform fee · direct from the atelier</p>
+              {waNumber && (
+                <button type="button" onClick={goWhatsappCheckout} className="w-full px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-[0.2em] border-2 transition hover:opacity-90 cursor-pointer flex items-center justify-center gap-2" style={{ borderColor: BOTAN.olive, color: BOTAN.olive }}>
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" /> Order via WhatsApp
+                </button>
+              )}
+              <p className="text-[11px] text-center font-light" style={{ color: 'rgba(40,70,39,0.6)' }}>Cash on delivery · 0% platform fee · direct from the atelier</p>
             </div>
           </div>
         </div>
@@ -231,27 +248,27 @@ export const CartPage = () => {
 
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-[80vh] bg-[var(--bg-page,#FFFDF5)] flex items-center justify-center p-4" style={themeVars}>
-        <div className="max-w-md w-full bg-white rounded-3xl border border-[var(--border,#E7D9B5)] p-8 text-center space-y-6 shadow-sm">
-          <div className="w-20 h-20 rounded-3xl bg-[var(--bg-page,#FFFDF5)] text-[color:var(--accent,#8A6200)] mx-auto flex items-center justify-center border border-[var(--border,#DCC78B)]">
+      <div className="min-h-[80vh] jx-a11y bg-[var(--bg-page,#FFF9ED)] flex items-center justify-center p-4" style={themeVars}>
+        <div className="max-w-md w-full bg-white rounded-3xl border border-[var(--border,#F0DDB0)] p-8 text-center space-y-6 shadow-sm">
+          <div className="w-20 h-20 rounded-3xl bg-[var(--bg-page,#FFF9ED)] text-[color:var(--accent,#B87309)] mx-auto flex items-center justify-center border border-[var(--border,#E8C77E)]">
             <ShoppingBag className="w-10 h-10 stroke-[2]" />
           </div>
           <div className="space-y-2">
-            <h2 className="font-serif text-2xl font-bold text-[color:var(--heading,#0F172A)]">Your Shopping Bag is Empty</h2>
-            <p className="text-xs text-[color:var(--text,#475569)] max-w-sm mx-auto leading-relaxed">
+            <h2 className="font-serif text-2xl font-bold text-[color:var(--heading,#1F1608)]">Your Shopping Bag is Empty</h2>
+            <p className="text-xs text-[color:var(--text,#5C4524)] max-w-sm mx-auto leading-relaxed">
               You haven't added any products to your bag yet. Click below to return to the store and add a piece.
             </p>
           </div>
           <div className="pt-2 space-y-2.5">
             <button
               onClick={() => window.history.back()}
-              className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-[var(--accent,#8A6200)] hover:bg-[var(--accent-dark,#6B4D00)] text-white font-bold text-xs shadow-md shadow-rose-900/20 transition transform active:scale-98 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-[var(--accent,#B87309)] hover:bg-[var(--accent-dark,#8C5202)] text-white font-bold text-xs shadow-md shadow-[#D88914]/30 transition transform active:scale-98 cursor-pointer"
             >
               <span>← Return to Storefront & Browse Products</span>
             </button>
             <Link
               to={cleanSub ? `/store/${cleanSub}/catalog` : '/catalog'}
-              className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-6 rounded-2xl bg-white border border-[var(--border,#E7D9B5)] hover:bg-[var(--bg-page,#FFFDF5)] text-[color:var(--heading,#6B4D00)] font-semibold text-xs transition"
+              className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-6 rounded-2xl bg-white border border-[var(--border,#F0DDB0)] hover:bg-[var(--bg-page,#FFF9ED)] text-[color:var(--heading,#8C5202)] font-semibold text-xs transition"
             >
               <span>{cleanSub ? "Browse This Store's Curations" : 'Explore All Stores Catalog'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -263,26 +280,28 @@ export const CartPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page,#FFFDF5)] text-[color:var(--heading,#0F172A)] py-8 sm:py-12" style={themeVars}>
-      <StorefrontModeToggle accent="#D4A017" />
+    <div className="min-h-screen jx-a11y bg-[var(--bg-page,#FFF9ED)] text-[color:var(--heading,#1F1608)] py-8 sm:py-12" style={themeVars}>
+      <AmberFocusStyles />
+          <StorefrontModeToggle accent="#D4A017" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header */}
-        <div className="p-6 rounded-3xl bg-white border border-[var(--border,#E7D9B5)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+        <div className="p-6 rounded-3xl bg-white border border-[var(--border,#F0DDB0)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[color:var(--accent,#8A6200)]">
-              <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-page,#FFFDF5)] border border-[var(--border,#DCC78B)]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[color:var(--accent,#B87309)]">
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-page,#FFF9ED)] border border-[var(--border,#E8C77E)]">
                 0% COMMISSION · DIRECT FROM THE MAKER
               </span>
             </div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[color:var(--heading,#0F172A)] mt-1.5 tracking-tight">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[color:var(--heading,#1F1608)] mt-1.5 tracking-tight">
               Review Your Shopping Bag ({itemCount} {itemCount === 1 ? 'item' : 'items'})
             </h1>
-            <p className="text-xs text-[color:var(--text,#475569)] mt-0.5">
+            <p className="text-xs text-[color:var(--text,#5C4524)] mt-0.5">
               100% direct-to-maker purchase • 0% marketplace commission cuts applied.
             </p>
           </div>
 
           <button
+            type="button"
             onClick={clearCart}
             className="text-xs text-rose-600 hover:text-rose-700 font-semibold flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-rose-50 border border-transparent hover:border-rose-200 transition"
           >
@@ -305,30 +324,30 @@ export const CartPage = () => {
               return (
                 <div
                   key={item.id}
-                  className="p-5 rounded-3xl bg-white border border-[var(--border,#E7D9B5)] shadow-xs hover:border-[var(--border,#DCC78B)] transition flex flex-col sm:flex-row items-center justify-between gap-5"
+                  className="p-5 rounded-3xl bg-white border border-[var(--border,#F0DDB0)] shadow-xs hover:border-[var(--border,#E8C77E)] transition flex flex-col sm:flex-row items-center justify-between gap-5"
                 >
                   {/* Image and Basic Info */}
                   <div className="flex items-center gap-4 w-full sm:w-auto min-w-0">
                     <img
                       src={itemImg}
                       alt={item.name}
-                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-[var(--border,#E7D9B5)] bg-stone-50 shrink-0"
+                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-[var(--border,#F0DDB0)] bg-stone-50 shrink-0"
                     />
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--bg-page,#FFFDF5)] text-[color:var(--heading,#6B4D00)] border border-[var(--border,#DCC78B)]">
+                        <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--bg-page,#FFF9ED)] text-[color:var(--heading,#8C5202)] border border-[var(--border,#E8C77E)]">
                           {item.brand || 'Bespoke D2C'}
                         </span>
                       </div>
-                      <h3 className="font-bold text-sm sm:text-base text-[color:var(--heading,#0F172A)] truncate">
+                      <h3 className="font-bold text-sm sm:text-base text-[color:var(--heading,#1F1608)] truncate">
                         {item.name}
                       </h3>
-                      <p className="text-xs text-[color:var(--text,#475569)] font-mono">
+                      <p className="text-xs text-[color:var(--text,#5C4524)] font-mono">
                         Item ID: {String(item.id).slice(-8)}
                       </p>
 
                       {hasItemDiscount && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold border border-rose-200">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-bold border border-rose-200">
                           <Percent className="w-2.5 h-2.5" /> Save {item.discountPercent || Math.round(((originalPrice - itemPrice)/originalPrice)*100)}%
                         </span>
                       )}
@@ -336,22 +355,26 @@ export const CartPage = () => {
                   </div>
 
                   {/* Quantity Controls and Price */}
-                  <div className="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto border-t sm:border-t-0 border-[var(--border,#E7D9B5)] pt-3 sm:pt-0 shrink-0">
+                  <div className="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto border-t sm:border-t-0 border-[var(--border,#F0DDB0)] pt-3 sm:pt-0 shrink-0">
                     {/* Quantity Stepper */}
-                    <div className="flex items-center bg-white border border-[var(--border,#E7D9B5)] rounded-xl overflow-hidden shadow-2xs">
+                    <div className="flex items-center bg-white border border-[var(--border,#F0DDB0)] rounded-xl overflow-hidden shadow-2xs">
                       <button
+                        type="button"
+                        aria-label={`Decrease quantity of ${item.name}`}
                         onClick={() => updateQuantity(item.id, (item.quantity || 1) - 1)}
-                        className="text-[color:var(--text,#475569)] hover:text-[color:var(--heading,#0F172A)] hover:bg-[var(--bg-page,#FFFDF5)] px-2.5 py-1 font-bold text-xs transition"
+                        className="text-[color:var(--text,#5C4524)] hover:text-[color:var(--heading,#1F1608)] hover:bg-[var(--bg-page,#FFF9ED)] px-2.5 py-1 font-bold text-xs transition"
                       >
                         -
                       </button>
-                      <span className="text-xs font-bold font-mono text-[color:var(--heading,#0F172A)] px-3">
+                      <span className="text-xs font-bold font-mono text-[color:var(--heading,#1F1608)] px-3">
                         {item.quantity || 1}
                       </span>
                       <button
+                        type="button"
+                        aria-label={`Increase quantity of ${item.name}`}
                         onClick={() => updateQuantity(item.id, (item.quantity || 1) + 1)}
                         disabled={item.stock !== undefined && (item.quantity || 1) >= item.stock}
-                        className="text-[color:var(--text,#475569)] hover:text-[color:var(--heading,#0F172A)] hover:bg-[var(--bg-page,#FFFDF5)] px-2.5 py-1 font-bold text-xs disabled:opacity-30 transition"
+                        className="text-[color:var(--text,#5C4524)] hover:text-[color:var(--heading,#1F1608)] hover:bg-[var(--bg-page,#FFF9ED)] px-2.5 py-1 font-bold text-xs disabled:opacity-30 transition"
                       >
                         +
                       </button>
@@ -359,7 +382,7 @@ export const CartPage = () => {
 
                     {/* Price */}
                     <div className="text-right min-w-[100px]">
-                      <div className="font-bold text-base text-[color:var(--heading,#0F172A)] font-mono">
+                      <div className="font-bold text-base text-[color:var(--heading,#1F1608)] font-mono">
                         ₹{itemTotal.toLocaleString('en-IN')}
                       </div>
                       {hasItemDiscount && (
@@ -371,9 +394,11 @@ export const CartPage = () => {
 
                     {/* Remove Button */}
                     <button
+                      type="button"
                       onClick={() => removeFromCart(item.id)}
-                      className="p-2 rounded-xl hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition"
+                      className="p-2.5 rounded-xl hover:bg-rose-50 text-slate-500 hover:text-rose-600 transition"
                       title="Remove item"
+                      aria-label={`Remove ${item.name} from bag`}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -385,7 +410,7 @@ export const CartPage = () => {
             <div className="pt-2 flex items-center justify-between">
               <Link
                 to="/catalog"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[color:var(--accent,#8A6200)] hover:text-[color:var(--heading,#6B4D00)] transition"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[color:var(--accent,#B87309)] hover:text-[color:var(--heading,#8C5202)] transition"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Continue Shopping & Browse Catalog</span>
@@ -407,10 +432,10 @@ export const CartPage = () => {
             </div>
 
             {/* Promo Code Box */}
-            <div className="p-5 rounded-3xl bg-white border border-[var(--border,#E7D9B5)] space-y-4 shadow-xs">
+            <div className="p-5 rounded-3xl bg-white border border-[var(--border,#F0DDB0)] space-y-4 shadow-xs">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-bold text-[color:var(--heading,#0F172A)] uppercase tracking-wider flex items-center gap-1.5">
-                  <Tag className="w-4 h-4 text-[color:var(--accent,#8A6200)]" /> Store Promo Code
+                <h4 className="text-xs font-bold text-[color:var(--heading,#1F1608)] uppercase tracking-wider flex items-center gap-1.5">
+                  <Tag className="w-4 h-4 text-[color:var(--accent,#B87309)]" /> Store Promo Code
                 </h4>
               </div>
 
@@ -422,9 +447,11 @@ export const CartPage = () => {
                       <span>{appliedPromo.code}</span>
                     </div>
                     <button
+                      type="button"
                       onClick={removePromoCode}
-                      className="text-slate-400 hover:text-rose-600 p-1 text-xs transition"
+                      className="text-slate-500 hover:text-rose-600 p-1.5 text-xs transition"
                       title="Remove coupon"
+                      aria-label="Remove coupon"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -439,11 +466,12 @@ export const CartPage = () => {
                       value={promoInput}
                       onChange={(e) => setPromoInput(e.target.value)}
                       placeholder="Coupon code (e.g. WELCOME10)"
-                      className="flex-grow px-3 py-2 text-xs bg-white border border-[var(--border,#E7D9B5)] rounded-xl text-[color:var(--heading,#0F172A)] uppercase tracking-wider font-mono font-bold focus:outline-none focus:border-[#A87A00] focus:ring-2 focus:ring-rose-100"
+                      aria-label="Coupon code"
+                      className="flex-grow px-3 py-2 text-xs bg-white border border-[var(--border,#F0DDB0)] rounded-xl text-[color:var(--heading,#1F1608)] uppercase tracking-wider font-mono font-bold focus:outline-none focus:border-[#A87A00] focus:ring-2 focus:ring-[#D88914]/25"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-[var(--accent,#8A6200)] hover:bg-[var(--accent-dark,#6B4D00)] text-white text-xs font-bold rounded-xl shadow-xs transition"
+                      className="px-4 py-2 bg-[var(--accent,#B87309)] hover:bg-[var(--accent-dark,#8C5202)] text-white text-xs font-bold rounded-xl shadow-xs transition"
                     >
                       Apply
                     </button>
@@ -454,9 +482,9 @@ export const CartPage = () => {
 
               {/* Available Coupons */}
               {availableCoupons.length > 0 && (
-                <div className="pt-3 border-t border-[var(--border,#E7D9B5)] space-y-2">
-                  <p className="text-[10px] font-bold text-[color:var(--text,#475569)] uppercase tracking-wider flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-[color:var(--accent,#8A6200)]" /> Available Coupons:
+                <div className="pt-3 border-t border-[var(--border,#F0DDB0)] space-y-2">
+                  <p className="text-[11px] font-bold text-[color:var(--text,#5C4524)] uppercase tracking-wider flex items-center gap-1">
+                    <Sparkles className="w-3 h-3 text-[color:var(--accent,#B87309)]" /> Available Coupons:
                   </p>
                   <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
                     {availableCoupons.map((c) => {
@@ -465,18 +493,21 @@ export const CartPage = () => {
                       return (
                         <div
                           key={c.id || c.code}
+                          role="button"
+                          tabIndex={0}
                           onClick={() => handleQuickApply(c.code)}
+                          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleQuickApply(c.code); } }}
                           className={`p-2.5 rounded-xl border transition cursor-pointer flex items-center justify-between text-xs ${
                             isCurrentApplied
-                              ? 'bg-[var(--bg-page,#FFFDF5)] border-[#8A6200] text-[color:var(--heading,#6B4D00)]'
-                              : 'bg-[var(--bg-page,#FFFDF5)] border-[var(--border,#E7D9B5)] hover:border-[#A87A00] text-[color:var(--heading,#0F172A)]'
+                              ? 'bg-[var(--bg-page,#FFF9ED)] border-[#8A6200] text-[color:var(--heading,#8C5202)]'
+                              : 'bg-[var(--bg-page,#FFF9ED)] border-[var(--border,#F0DDB0)] hover:border-[#A87A00] text-[color:var(--heading,#1F1608)]'
                           }`}
                         >
                           <div>
-                            <span className="font-mono font-bold text-[color:var(--accent,#8A6200)] text-[11px] block">{c.code}</span>
-                            <p className="text-[10px] text-[color:var(--text,#475569)]">{c.description || `${c.discountValue}% off`}</p>
+                            <span className="font-mono font-bold text-[color:var(--accent,#B87309)] text-[11px] block">{c.code}</span>
+                            <p className="text-[11px] text-[color:var(--text,#5C4524)]">{c.description || `${c.discountValue}% off`}</p>
                           </div>
-                          <span className="text-[10px] px-2 py-0.5 rounded-lg bg-[#FFE4E6] text-[color:var(--heading,#6B4D00)] font-bold">
+                          <span className="text-[11px] px-2 py-0.5 rounded-lg bg-[#FDF0CF] text-[color:var(--heading,#8C5202)] font-bold">
                             {isCurrentApplied ? 'Applied' : 'Tap to Apply'}
                           </span>
                         </div>
@@ -488,13 +519,13 @@ export const CartPage = () => {
             </div>
 
             {/* Order Summary & Checkout */}
-            <div className="p-6 rounded-3xl bg-white border border-[var(--border,#E7D9B5)] space-y-4 shadow-xs">
-              <h3 className="font-serif text-lg font-bold text-[color:var(--heading,#0F172A)]">Order Summary</h3>
+            <div className="p-6 rounded-3xl bg-white border border-[var(--border,#F0DDB0)] space-y-4 shadow-xs">
+              <h3 className="font-serif text-lg font-bold text-[color:var(--heading,#1F1608)]">Order Summary</h3>
 
               <div className="space-y-2.5 text-xs">
-                <div className="flex items-center justify-between text-[color:var(--text,#475569)]">
+                <div className="flex items-center justify-between text-[color:var(--text,#5C4524)]">
                   <span>Original Subtotal</span>
-                  <span className="font-mono font-bold text-[color:var(--heading,#0F172A)]">₹{originalSubtotal.toLocaleString('en-IN')}</span>
+                  <span className="font-mono font-bold text-[color:var(--heading,#1F1608)]">₹{originalSubtotal.toLocaleString('en-IN')}</span>
                 </div>
 
                 {productSavings > 0 && (
@@ -511,28 +542,42 @@ export const CartPage = () => {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-[color:var(--text,#475569)]">
+                <div className="flex items-center justify-between text-[color:var(--text,#5C4524)]">
                   <span>Delivery Charges</span>
                   <span className="text-emerald-700 font-bold">FREE Express Delivery</span>
                 </div>
 
-                <div className="flex items-center justify-between text-sm font-bold text-[color:var(--heading,#0F172A)] pt-3 border-t border-[var(--border,#E7D9B5)]">
+                <div className="flex items-center justify-between text-sm font-bold text-[color:var(--heading,#1F1608)] pt-3 border-t border-[var(--border,#F0DDB0)]">
                   <span>Total Amount</span>
-                  <span className="font-mono text-xl text-[color:var(--accent,#8A6200)] font-black">₹{finalAmount.toLocaleString('en-IN')}</span>
+                  <span className="font-mono text-xl text-[color:var(--accent,#B87309)] font-black">₹{finalAmount.toLocaleString('en-IN')}</span>
                 </div>
               </div>
 
               <div className="pt-2">
                 <button
                   onClick={() => navigate('/checkout')}
-                  className="w-full py-4 px-6 rounded-2xl bg-[var(--accent,#8A6200)] hover:bg-[var(--accent-dark,#6B4D00)] text-white font-bold text-sm shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 transition transform active:scale-98"
+                  className="w-full py-4 px-6 rounded-2xl bg-[var(--accent,#B87309)] hover:bg-[var(--accent-dark,#8C5202)] text-white font-bold text-sm shadow-md shadow-[#D88914]/30 flex items-center justify-center gap-2 transition transform active:scale-98"
                 >
                   <span>Proceed to 1-Click Checkout</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
+                {waNumber && (
+                  <div className="mt-3 space-y-1.5">
+                    <button
+                      type="button"
+                      onClick={goWhatsappCheckout}
+                      className="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 font-bold text-sm shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
+                      style={{ color: '#FFFFFF' }}
+                    >
+                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                      <span>Order via WhatsApp</span>
+                    </button>
+                    <p className="text-[11px] text-center text-[color:var(--text,#5C4524)]">Place a cash-on-delivery order and send it to the store on WhatsApp in one go.</p>
+                  </div>
+                )}
               </div>
 
-              <div className="pt-2 flex items-center justify-center gap-3 text-[11px] text-[color:var(--text,#475569)]">
+              <div className="pt-2 flex items-center justify-center gap-3 text-[11px] text-[color:var(--text,#5C4524)]">
                 <span>🔒 256-Bit SSL Encrypted</span>
                 <span>•</span>
                 <span>⚡ Instant Confirmation</span>

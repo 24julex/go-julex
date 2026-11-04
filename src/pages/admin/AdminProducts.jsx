@@ -103,7 +103,7 @@ export const AdminProducts = () => {
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight font-serif flex items-center gap-2.5" style={{ color: 'var(--text-primary)' }}>
               <Layers className="w-6 h-6" style={{ color: 'var(--accent)' }} /> Products & Inventory
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
               {filteredProducts.length} {filteredProducts.length === 1 ? 'Product' : 'Products'}
             </span>
           </div>
@@ -129,7 +129,7 @@ export const AdminProducts = () => {
           <Link
             to="/admin/products/new"
             className="flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs shadow-xs transition transform active:scale-95 whitespace-nowrap text-black cursor-pointer"
-            style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+            style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}
           >
             <Plus className="w-4 h-4 stroke-[3]" /> Add New Product
           </Link>
@@ -151,7 +151,7 @@ export const AdminProducts = () => {
                 stockStatusFilter === tab.id ? 'text-black' : ''
               }`}
               style={stockStatusFilter === tab.id ? {
-                background: 'linear-gradient(135deg, #D4A017, #F5C842)',
+                background: 'linear-gradient(135deg, #D88914, #F5A623)',
               } : {
                 backgroundColor: 'var(--bg-subtle)',
                 border: '1px solid var(--border-card)',

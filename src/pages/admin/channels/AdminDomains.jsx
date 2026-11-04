@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Globe,
@@ -11,7 +11,6 @@ import {
   Trash2,
   RefreshCw,
   AlertCircle,
-  X,
   Server,
   Lock,
   Store,
@@ -28,6 +27,324 @@ const makeSlug = (name) => String(name || '')
   .replace(/&/g, 'and')
   .replace(/[^a-z0-9]+/g, '')
   .slice(0, 40);
+
+// ---------------------------------------------------------------------------
+// Custom domain (DNS-verified). All state comes from the API; the tenant is the
+// signed-in store - nothing here can address another merchant's domain.
+// ---------------------------------------------------------------------------
+const AUTO_CHECK_MS = 60 * 1000;          // keeps well under the server's per-store verify limit
+const AUTO_CHECK_MAX = 15;                // stop auto-checking after ~15 minutes
+const fmtTime = (iso) => { try { return iso ? new Date(iso).toLocaleString() : null; } catch (e) { return null; } };
+
+const StatusPill = ({ data }) => {
+  const base = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap';
+  if (!data?.domain) return <span className={base + ' bg-[#FFF9ED] text-[#8C7654] border-[#F2D9A6]'}>Not connected</span>;
+  if (data.verified) return <span className={base + ' bg-[#EAF5EC] text-[#2D6A4F] border-emerald-200'}>DNS verified</span>;
+  if (data.status === 'FAILED') return <span className={base + ' bg-red-50 text-[#9B1C1C] border-rose-200'}>Verification failed</span>;
+  return <span className={base + ' bg-[#FFF3CE] text-[#8C5202] border-[#F2D9A6]'}>Waiting for DNS</span>;
+};
+
+const CheckRow = ({ ok, label, detail }) => (
+  <div className="flex items-start gap-2 text-[11px]">
+    {ok ? <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-px" /> : <AlertCircle className="w-4 h-4 text-[#B87309] shrink-0 mt-px" />}
+    <div>
+      <span className="font-bold text-[#1F1608]">{label}</span>
+      {detail && <span className="text-[#5C4524]"> — {detail}</span>}
+    </div>
+  </div>
+);
+
+const CustomDomainCard = ({ showToast, anchorRef }) => {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [input, setInput] = useState('');
+  const [adding, setAdding] = useState(false);
+  const [verifying, setVerifying] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const [confirmRemove, setConfirmRemove] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [notice, setNotice] = useState(null); // { tone: 'ok'|'warn'|'err', text }
+  const [copiedKey, setCopiedKey] = useState('');
+  const [autoChecks, setAutoChecks] = useState(0);
+  const [retryAt, setRetryAt] = useState(0);
+  const busyRef = useRef(false);
+
+  const load = useCallback(async () => {
+    const res = await api.domains.customStatus();
+    if (res?.success) { setData(res.data); setLoadError(''); }
+    else setLoadError(res?.message || 'Could not load custom domain settings.');
+    setLoading(false);
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const copy = async (text, key) => {
+    try { await navigator.clipboard.writeText(text); } catch (e) { /* clipboard may be blocked */ }
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey((k) => (k === key ? '' : k)), 1800);
+  };
+
+  const handleAdd = async (e) => {
+    e.preventDefault();
+    setFormError('');
+    const value = input.trim();
+    if (!value) { setFormError('Enter the domain you own, for example shop.mybrand.com.'); return; }
+    setAdding(true);
+    try {
+      const res = await api.domains.addCustom(value);
+      if (res?.success) { setData(res.data); setInput(''); setAutoChecks(0); setNotice({ tone: 'ok', text: res.message }); }
+      else setFormError(res?.message || 'Could not add that domain.');
+    } finally { setAdding(false); }
+  };
+
+  const runVerify = useCallback(async ({ auto = false } = {}) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setVerifying(true);
+    try {
+      const res = await api.domains.verifyCustom();
+      if (res?.success) {
+        setData(res.data);
+        if (!auto || res.data?.verified) setNotice({ tone: res.data?.verified && res.data?.routingOk ? 'ok' : 'warn', text: res.message });
+        if (res.data?.verified && res.data?.routingOk) setAutoChecks(AUTO_CHECK_MAX);
+      } else if (res?.retryAfter) {
+        setRetryAt(Date.now() + res.retryAfter * 1000);
+        setNotice({ tone: 'warn', text: res.message });
+      } else {
+        setNotice({ tone: 'err', text: res?.message || 'Verification could not be completed.' });
+        if (res?.code === 'PLAN_UPGRADE_REQUIRED') load();
+      }
+    } finally { busyRef.current = false; setVerifying(false); }
+  }, [load]);
+
+  // Live status: re-check DNS once a minute while the domain is unverified or not yet routed.
+  const needsWatching = Boolean(data?.domain) && data?.planAllowsCustomDomain && (!data.verified || !data.routingOk);
+  useEffect(() => {
+    if (!needsWatching || autoChecks >= AUTO_CHECK_MAX) return undefined;
+    const id = setInterval(() => {
+      if (document.visibilityState !== 'visible' || Date.now() < retryAt) return;
+      setAutoChecks((n) => n + 1);
+      runVerify({ auto: true });
+    }, AUTO_CHECK_MS);
+    return () => clearInterval(id);
+  }, [needsWatching, autoChecks, retryAt, runVerify]);
+
+  const handleRemove = async () => {
+    setRemoving(true);
+    try {
+      const res = await api.domains.removeCustom();
+      if (res?.success) {
+        setNotice({ tone: 'ok', text: res.message });
+        setConfirmRemove(false);
+        setAutoChecks(0);
+        await load();
+        if (showToast) showToast('Custom domain disconnected.', 'info');
+      } else setNotice({ tone: 'err', text: res?.message || 'Could not remove the domain.' });
+    } finally { setRemoving(false); }
+  };
+
+  const noticeStyle = {
+    ok: 'bg-[#EAF5EC] text-[#2D6A4F] border-emerald-200',
+    warn: 'bg-[#FFF3CE] text-[#8C5202] border-[#F2D9A6]',
+    err: 'bg-red-50 text-[#9B1C1C] border-rose-200'
+  };
+  const check = data?.check;
+  const hasDomain = Boolean(data?.domain);
+  const gated = Boolean(data) && !data.planAllowsCustomDomain;
+
+  return (
+    <div ref={anchorRef} id="custom-domain" className="lp-glass-card rounded-3xl p-6 space-y-5 scroll-mt-6">
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-[#FFF9ED] border border-[#F2D9A6] flex items-center justify-center text-[#B87309]">
+            <Globe className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="font-bold text-sm text-[#1F1608] font-serif">Custom Domain</h3>
+            <p className="text-xs text-[#5C4524]">Use your own domain after proving you own it with a DNS record.</p>
+          </div>
+        </div>
+        {data && <StatusPill data={data} />}
+      </div>
+
+      {loading && <p className="text-xs text-[#8C7654]">Loading…</p>}
+      {!loading && loadError && (
+        <div className="p-3 rounded-xl border text-xs font-bold bg-red-50 text-[#9B1C1C] border-rose-200" role="alert">
+          {loadError} <button type="button" onClick={load} className="underline ml-1 cursor-pointer">Retry</button>
+        </div>
+      )}
+
+      {notice && (
+        <div className={'p-3 rounded-xl border text-xs font-semibold ' + noticeStyle[notice.tone]} role="status">{notice.text}</div>
+      )}
+
+      {/* Plan gate */}
+      {gated && !hasDomain && (
+        <div className="p-4 rounded-2xl bg-[#FFF9ED] border border-[#F2D9A6] space-y-3">
+          <div className="flex items-start gap-2.5">
+            <Lock className="w-4 h-4 text-[#B87309] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#5C4524]">{data.planMessage}</p>
+          </div>
+          <Link to="/admin/billing" className="lp-gold-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold text-white">
+            View plans
+          </Link>
+        </div>
+      )}
+
+      {/* Add form */}
+      {data && !hasDomain && !gated && (
+        <form onSubmit={handleAdd} className="space-y-2.5" noValidate>
+          <label htmlFor="custom-domain-input" className="text-xs font-extrabold uppercase tracking-wider text-[#735A36] block">Your domain</label>
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="custom-domain-input"
+              type="text"
+              inputMode="url"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              value={input}
+              onChange={(e) => { setInput(e.target.value); setFormError(''); }}
+              placeholder="shop.mybrand.com"
+              aria-invalid={Boolean(formError)}
+              aria-describedby={formError ? 'custom-domain-error' : undefined}
+              className="flex-1 px-3.5 py-2.5 bg-white border border-[#D88914]/30 rounded-xl text-[#1F1608] font-mono text-sm focus:outline-none focus:border-[#D88914] focus:ring-4 focus:ring-[#D88914]/15"
+            />
+            <button type="submit" disabled={adding} className="lp-gold-btn px-5 py-2.5 rounded-xl text-white font-extrabold text-xs flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer">
+              {adding ? <><RefreshCw className="w-3.5 h-3.5 animate-spin" /> Adding…</> : <><Plus className="w-3.5 h-3.5" /> Add domain</>}
+            </button>
+          </div>
+          {formError && <p id="custom-domain-error" className="text-[11px] font-bold text-[#9B1C1C]" role="alert">{formError}</p>}
+          <p className="text-[11px] text-[#8C7654]">Enter just the domain (no https:// or path). You will then add the DNS records shown below at your domain registrar.</p>
+        </form>
+      )}
+
+      {/* Connected domain */}
+      {hasDomain && (
+        <div className="space-y-4">
+          <div className="p-4 rounded-2xl bg-white/80 border border-[#F2D9A6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-mono font-bold text-sm text-[#1F1608] break-all">{data.domain}</p>
+              <p className="text-[11px] text-[#8C7654] mt-0.5">
+                {data.verified ? `Verified ${fmtTime(data.verifiedAt) || ''}` : `Added ${fmtTime(data.addedAt) || ''}`}
+                {data.lastCheckedAt ? ` · last check ${fmtTime(data.lastCheckedAt)}` : ''}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              {!confirmRemove ? (
+                <button type="button" onClick={() => setConfirmRemove(true)} className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 hover:bg-rose-100 text-[#9B1C1C] border border-rose-200 text-xs font-bold cursor-pointer" aria-label={`Remove ${data.domain}`}>
+                  <Trash2 className="w-3.5 h-3.5" /> Remove
+                </button>
+              ) : (
+                <>
+                  <button type="button" onClick={handleRemove} disabled={removing} className="px-3 py-2 rounded-xl bg-[#9B1C1C] hover:bg-[#7F1717] text-white text-xs font-bold disabled:opacity-60 cursor-pointer">
+                    {removing ? 'Removing…' : 'Yes, disconnect'}
+                  </button>
+                  <button type="button" onClick={() => setConfirmRemove(false)} className="px-3 py-2 rounded-xl bg-white border border-[#F2D9A6] text-[#8C5202] text-xs font-bold cursor-pointer">Cancel</button>
+                </>
+              )}
+            </div>
+          </div>
+
+          {gated && (
+            <div className="p-3 rounded-xl border text-xs font-semibold bg-[#FFF3CE] text-[#8C5202] border-[#F2D9A6]">{data.planMessage} Your domain will not be served or re-verified until then.</div>
+          )}
+
+          {/* DNS records */}
+          <div className="space-y-2">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#735A36]">DNS records to add at your registrar</h4>
+            <div className="overflow-x-auto rounded-2xl border border-[#F2D9A6] bg-white/80">
+              <table className="w-full text-[11px] min-w-[560px]">
+                <thead>
+                  <tr className="text-left text-[#8C7654] bg-[#FFF9ED]">
+                    <th className="px-3 py-2 font-bold">Type</th>
+                    <th className="px-3 py-2 font-bold">Name / Host</th>
+                    <th className="px-3 py-2 font-bold">Value / Points to</th>
+                    <th className="px-3 py-2 font-bold">Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.records.map((r) => (
+                    <tr key={r.key} className="border-t border-[#F2D9A6]/70 align-top">
+                      <td className="px-3 py-2.5 font-mono font-black text-[#B87309]">{r.type}</td>
+                      <td className="px-3 py-2.5">
+                        <div className="flex items-center gap-1.5">
+                          <code className="font-mono text-[#1F1608] break-all">{r.name}</code>
+                          <button type="button" onClick={() => copy(r.name, `${r.key}-name`)} className="p-1 rounded-lg hover:bg-[#FFF3CE] text-[#8C7654] cursor-pointer shrink-0" aria-label={`Copy ${r.type} record name`}>
+                            {copiedKey === `${r.key}-name` ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                          </button>
+                        </div>
+                      </td>
+                      <td className="px-3 py-2.5">
+                        <div className="flex items-center gap-1.5">
+                          <code className="font-mono text-[#1F1608] break-all">{r.value}</code>
+                          <button type="button" onClick={() => copy(r.value, `${r.key}-value`)} className="p-1 rounded-lg hover:bg-[#FFF3CE] text-[#8C7654] cursor-pointer shrink-0" aria-label={`Copy ${r.type} record value`}>
+                            {copiedKey === `${r.key}-value` ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                          </button>
+                        </div>
+                      </td>
+                      <td className="px-3 py-2.5 text-[#5C4524] max-w-[220px]">
+                        <span className="font-bold text-[#1F1608]">{r.purpose === 'ownership' ? 'Ownership' : 'Routing'}</span>
+                        {r.alternativeTo ? ' (CNAME or A)' : ''}
+                        <span className="block text-[10px] text-[#8C7654] mt-0.5">{r.help}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[10.5px] text-[#8C7654]">
+              Some registrars add your domain automatically; if so, enter only the part before it (for example <code className="font-mono">_gojulex-verify</code>). DNS changes can take from a few minutes up to 48 hours.
+            </p>
+          </div>
+
+          {/* Check results */}
+          <div className="p-4 rounded-2xl bg-[#FFF9ED] border border-[#F2D9A6] space-y-2.5">
+            <CheckRow
+              ok={data.verified}
+              label={data.verified ? 'Ownership verified' : 'Ownership not verified yet'}
+              detail={data.verified ? 'the TXT record matched your verification token' : (data.lastError || 'add the TXT record above, then click “Verify now”')}
+            />
+            <CheckRow
+              ok={data.routingOk}
+              label={data.routingOk ? 'Routing points to Go Julex' : 'Routing not pointed at Go Julex yet'}
+              detail={data.routingOk
+                ? (check?.routing?.via ? `via ${check.routing.via} record` : 'CNAME / A record detected')
+                : `add the CNAME to ${data.edgeHostname}${data.edgeIp ? ` (or an A record to ${data.edgeIp})` : ''}`}
+            />
+            {data.tls && <CheckRow ok={false} label="HTTPS" detail={data.tls.message} />}
+          </div>
+
+          {/* Actions */}
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => runVerify()}
+              disabled={verifying || gated || Date.now() < retryAt}
+              className="lp-gold-btn px-5 py-2.5 rounded-xl text-white font-extrabold text-xs flex items-center gap-2 disabled:opacity-60 cursor-pointer"
+            >
+              {verifying
+                ? <><RefreshCw className="w-3.5 h-3.5 animate-spin" /> Checking DNS…</>
+                : <><ShieldCheck className="w-3.5 h-3.5" /> {data.verified ? 'Re-check DNS' : 'Verify now'}</>}
+            </button>
+            {needsWatching && (
+              <span className="text-[11px] text-[#8C7654]" aria-live="polite">
+                {autoChecks >= AUTO_CHECK_MAX
+                  ? 'Auto-check paused. Click Verify now after you update DNS.'
+                  : `Checking automatically every minute (${autoChecks}/${AUTO_CHECK_MAX}).`}
+              </span>
+            )}
+            {data.verified && data.routingOk && data.tls?.autoConfigured && data.url && (
+              <a href={data.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#F2D9A6] text-[#8C5202] text-xs font-bold hover:bg-[#FFF3CE]">
+                <ExternalLink className="w-3.5 h-3.5" /> Open {data.domain}
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const AdminDomains = () => {
   const { currentStore, updateStoreProfile, showToast } = useMerchantAdmin();
@@ -59,22 +376,13 @@ export const AdminDomains = () => {
   const draftSlug = makeSlug(storeName);
 
   const [copiedSubdomain, setCopiedSubdomain] = useState(false);
-  const [copiedCustomDomain, setCopiedCustomDomain] = useState(false);
-  const [isConnectModalOpen, setIsConnectModalOpen] = useState(false);
-  const [customDomainInput, setCustomDomainInput] = useState('');
-  const [isVerifying, setIsVerifying] = useState(false);
 
-  const [customDomain, setCustomDomain] = useState(currentStore.customDomain || '');
+  const customDomainRef = useRef(null);
 
-  const handleCopy = (text, type) => {
-    navigator.clipboard.writeText(text);
-    if (type === 'sub') {
-      setCopiedSubdomain(true);
-      setTimeout(() => setCopiedSubdomain(false), 2000);
-    } else {
-      setCopiedCustomDomain(true);
-      setTimeout(() => setCopiedCustomDomain(false), 2000);
-    }
+  const handleCopy = (text) => {
+    try { navigator.clipboard.writeText(text); } catch (e) { /* clipboard may be blocked */ }
+    setCopiedSubdomain(true);
+    setTimeout(() => setCopiedSubdomain(false), 2000);
     showToast('Domain URL copied to clipboard!', 'info');
   };
 
@@ -117,14 +425,6 @@ export const AdminDomains = () => {
     }
   };
 
-  const handleVerifyDns = () => {
-    showToast('Custom domain connection is not available yet. Your Go Julex subdomain remains active.', 'info');
-  };
-
-  const handleRemoveCustomDomain = () => {
-    showToast('Custom domain management is not available yet.', 'info');
-  };
-
   const cleanSubdomainUrl = activeSlug || 'mystore';
   const liveSubdomainUrl = `https://${cleanSubdomainUrl}.go.julex.shop`;
 
@@ -138,11 +438,11 @@ export const AdminDomains = () => {
               <Globe className="w-6 h-6 text-[#8A6200]" /> Store Identity & Domain Engine
             </h1>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFFDF5] text-[#6B4D00] border border-[#DCC78B]">
-              🟢 Edge CDN Active
+              Subdomain active
             </span>
           </div>
           <p className="text-xs text-[#374151] mt-1">
-            Customize your unique store brand name, personalize your Go Julex subdomain, and connect custom apex domains with free Cloudflare SSL.
+            Customize your store brand name, personalize your Go Julex subdomain, and connect your own domain once DNS ownership is verified.
           </p>
         </div>
 
@@ -156,10 +456,10 @@ export const AdminDomains = () => {
             <ExternalLink className="w-3.5 h-3.5" /> View Live Storefront
           </Link>
           <button
-            onClick={() => setIsConnectModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs shadow-xs transition transform active:scale-95 whitespace-nowrap"
+            onClick={() => customDomainRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="lp-gold-btn flex items-center gap-2 px-4 py-2 rounded-2xl text-white font-bold text-xs whitespace-nowrap cursor-pointer"
           >
-            <Plus className="w-4 h-4 stroke-[3]" /> Connect Custom Domain
+            <Globe className="w-4 h-4" /> Custom Domain
           </button>
         </div>
       </div>
@@ -246,7 +546,7 @@ export const AdminDomains = () => {
           </div>
 
           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EAF5EC] text-[#2D6A4F] border border-emerald-200">
-            🟢 Active & SSL Secured
+            🟢 Active
           </span>
         </div>
 
@@ -288,147 +588,8 @@ export const AdminDomains = () => {
         </div>
       </div>
 
-      {/* 4. Branded Custom Domain Card */}
-      <div className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-4 shadow-xs">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFFDF5] border border-[#DCC78B] flex items-center justify-center text-[#8A6200]">
-              <Globe className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-bold text-sm text-[#0F172A] font-serif">Primary Custom Domain</h3>
-              <p className="text-xs text-[#374151]">Custom domain setup is awaiting DNS and certificate integration.</p>
-            </div>
-          </div>
-
-          {customDomain ? (
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EAF5EC] text-[#2D6A4F] border border-emerald-200">
-              Saved · verification pending
-            </span>
-          ) : (
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-[#374151]">
-              Not Connected
-            </span>
-          )}
-        </div>
-
-        {customDomain ? (
-          <div className="p-4 rounded-2xl bg-white border border-[#E7D9B5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="space-y-1 text-xs">
-              <div className="flex items-center gap-2">
-                <Lock className="w-4 h-4 text-emerald-600" />
-                <span className="font-mono text-[#0F172A] font-bold text-sm">
-                  https://{customDomain}
-                </span>
-              </div>
-              <p className="text-[10px] text-[#374151]">
-                DNS: <code className="text-[#8A6200] font-semibold">CNAME → domains.gojulex.com</code> • SSL: Cloudflare Universal
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-              <button
-                onClick={() => handleCopy(`https://${customDomain}`, 'custom')}
-                className="p-2 rounded-xl bg-white hover:bg-[#FFF3CE] border border-[#E7D9B5] text-[#6B4D00] transition"
-                title="Copy Domain"
-              >
-                {copiedCustomDomain ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 text-slate-400" />
-                )}
-              </button>
-
-              <button
-                onClick={handleRemoveCustomDomain}
-                className="p-2 rounded-xl bg-red-50 hover:bg-rose-100 text-[#9B1C1C] border border-rose-200 transition"
-                title="Disconnect Domain"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="p-8 text-center rounded-3xl bg-white border border-dashed border-[#E7D9B5] space-y-3">
-            <Globe className="w-8 h-8 text-[#8A6200] mx-auto opacity-70" />
-            <div className="space-y-1">
-              <p className="font-bold text-[#0F172A] text-xs">No Custom Domain Connected Yet</p>
-              <p className="text-[11px] text-[#374151] max-w-sm mx-auto">
-                Connect your existing GoDaddy, Namecheap, or Google Domains domain to build trust and brand identity.
-              </p>
-            </div>
-            <button
-              onClick={() => setIsConnectModalOpen(true)}
-              className="px-4 py-2 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs shadow-xs transition"
-            >
-              + Connect Existing Domain
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* 5. Connect Existing Domain Modal */}
-      {isConnectModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg bg-white border border-[#E7D9B5] rounded-3xl p-6 space-y-5 shadow-2xl text-xs text-[#0F172A] animate-fade-in">
-            <div className="flex items-center justify-between border-b border-[#E7D9B5] pb-3">
-              <div>
-                <h3 className="font-bold text-sm text-[#0F172A] font-serif">Connect Custom Domain</h3>
-                <p className="text-[11px] text-[#374151]">Point your DNS records to Go Julex CDN</p>
-              </div>
-              <button onClick={() => setIsConnectModalOpen(false)}>
-                <X className="w-4 h-4 text-slate-400 hover:text-slate-600" />
-              </button>
-            </div>
-
-            {/* Step 1: Input Domain */}
-            <div className="space-y-1.5">
-              <label className="font-semibold text-[#0F172A]">
-                Step 1: Enter your domain or subdomain name
-              </label>
-              <input
-                type="text"
-                value={customDomainInput}
-                onChange={(e) => setCustomDomainInput(e.target.value)}
-                placeholder="e.g. mystudio.in or shop.mybrand.com"
-                className="w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] font-mono text-xs focus:outline-none focus:border-[#A87A00]"
-              />
-            </div>
-
-            {/* Domain activation requires real DNS and certificate provisioning. */}
-            <div className="p-4 rounded-2xl bg-[#FFFDF5] border border-[#DCC78B] space-y-2.5">
-              <span className="font-bold text-[#6B4D00] block">Custom domains are coming soon</span>
-              <p className="text-xs text-[#475569]">DNS verification and SSL provisioning are not connected yet. Do not change your registrar records. Continue using your Go Julex subdomain.</p>
-            </div>
-
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setIsConnectModalOpen(false)}
-                className="px-4 py-2 rounded-2xl bg-white border border-[#E7D9B5] text-[#6B4D00] hover:bg-[#FFF3CE] transition font-semibold"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                disabled
-                onClick={handleVerifyDns}
-                className="flex items-center gap-2 px-5 py-2 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold transition shadow-xs disabled:opacity-40"
-              >
-                {isVerifying ? (
-                  <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" /> Verifying DNS...
-                  </>
-                ) : (
-                  <>
-                    <ShieldCheck className="w-3.5 h-3.5" /> Connection unavailable
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* 4. Custom domain: DNS-verified */}
+      <CustomDomainCard showToast={showToast} anchorRef={customDomainRef} />
     </div>
   );
 };

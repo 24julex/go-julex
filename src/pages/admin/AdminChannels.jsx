@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Globe,
@@ -10,11 +10,27 @@ import {
   Check
 } from 'lucide-react';
 import { useMerchantAdmin } from '../../context/MerchantAdminContext';
+import { api } from '../../services/api';
 
 export const AdminChannels = () => {
   const { currentStore, showToast } = useMerchantAdmin();
   const [copiedLink, setCopiedLink] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
+
+  // Real custom-domain state (DNS-verified). An unverified/legacy customDomain value is never shown as live.
+  const [domainInfo, setDomainInfo] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    api.domains.customStatus().then((res) => { if (!cancelled && res?.success) setDomainInfo(res.data); }).catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+  const customLive = Boolean(domainInfo?.verified && domainInfo?.routingOk && domainInfo?.tls?.autoConfigured);
+  const liveHost = customLive ? domainInfo.domain : currentStore.subdomain;
+  const domainLine = !domainInfo?.domain
+    ? 'No custom domain connected (using your Go Julex subdomain)'
+    : domainInfo.verified
+      ? `${domainInfo.domain}: DNS verified${domainInfo.routingOk ? ', pointed at Go Julex' : ', routing not set up yet'}; ${domainInfo.tls?.autoConfigured ? 'HTTPS is issued automatically' : 'HTTPS needs certificate setup on the host'}`
+      : `${domainInfo.domain}: waiting for DNS verification`;
 
   const handleCopy = (text) => {
     navigator.clipboard.writeText(text);
@@ -66,7 +82,7 @@ export const AdminChannels = () => {
         <div className="p-6 rounded-3xl border space-y-4 shadow-xs" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl flex items-center justify-center" style={{ backgroundColor: 'rgba(212,160,23,0.15)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.30)' }}>
+              <div className="w-10 h-10 rounded-2xl flex items-center justify-center" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.30)' }}>
                 <Globe className="w-5 h-5" />
               </div>
               <div>
@@ -81,10 +97,10 @@ export const AdminChannels = () => {
 
           <div className="p-3.5 rounded-2xl border flex items-center justify-between text-xs" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-card)' }}>
             <span className="font-mono font-semibold truncate" style={{ color: 'var(--accent)' }}>
-              https://{currentStore.customDomain || currentStore.subdomain}
+              https://{liveHost}
             </span>
             <button
-              onClick={() => handleCopy(`https://${currentStore.customDomain || currentStore.subdomain}`)}
+              onClick={() => handleCopy(`https://${liveHost}`)}
               className="p-1 rounded-xl transition shrink-0 ml-2 cursor-pointer"
               style={{ color: 'var(--text-muted)' }}
             >
@@ -94,8 +110,8 @@ export const AdminChannels = () => {
 
           <div className="space-y-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Free Automated Cloudflare SSL Certificate</span>
+              <Globe className="w-3.5 h-3.5" style={{ color: customLive ? '#10b981' : 'var(--accent)' }} />
+              <span>{domainLine}</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -111,7 +127,7 @@ export const AdminChannels = () => {
             <Link
               to="/admin/channels/online-store/themes"
               className="flex-1 py-2 px-3 rounded-2xl font-bold text-center text-xs transition text-black"
-              style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+              style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}
             >
               🎨 Themes & Builder
             </Link>
@@ -120,7 +136,7 @@ export const AdminChannels = () => {
               className="flex-1 py-2 px-3 rounded-2xl font-semibold text-center text-xs transition"
               style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-card)', color: 'var(--text-primary)' }}
             >
-              🔗 Domains & SSL
+              🔗 Domains
             </Link>
           </div>
         </div>

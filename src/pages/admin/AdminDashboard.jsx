@@ -89,7 +89,7 @@ export const AdminDashboard = () => {
       >
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
               0% PLATFORM FEE SAAS
             </span>
             <span className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>• {currentStore?.categoryLabel || 'Retail Store'}</span>
@@ -100,7 +100,7 @@ export const AdminDashboard = () => {
                 <p className="text-sm font-black text-amber-900">Your store is not live yet.</p>
                 <p className="text-xs text-amber-800">Complete your Go Julex plan purchase to publish your store. Payment processing is currently being configured — you can keep building meanwhile.</p>
                 <div className="flex gap-2">
-                  <button onClick={() => setPlansOpen(true)} className="px-3 py-1.5 rounded-xl bg-[#8A6200] hover:bg-[#6B4D00] text-white text-[11px] font-bold transition cursor-pointer">View Plans</button>
+                  <button onClick={() => setPlansOpen(true)} className="px-3 py-1.5 rounded-xl bg-[#B87309] hover:bg-[#8C5202] text-white text-[11px] font-bold transition cursor-pointer">View Plans</button>
                   <span className="px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-amber-900 text-[11px] font-bold">Status: {storeAuth.storeStatus || 'DRAFT'}</span>
                 </div>
               </div>
@@ -144,7 +144,7 @@ export const AdminDashboard = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold shadow-xs transition text-black cursor-pointer"
-            style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+            style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}
           >
             <span>Live Storefront</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -424,7 +424,7 @@ export const AdminDashboard = () => {
           <div className="w-full h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
             <div
               className="h-full rounded-full transition-all duration-500"
-              style={{ width: `${progressPercent}%`, background: 'linear-gradient(90deg, #D4A017 0%, #F5C842 100%)' }}
+              style={{ width: `${progressPercent}%`, background: 'linear-gradient(90deg, #D88914 0%, #F5A623 100%)' }}
             />
           </div>
 

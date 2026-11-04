@@ -208,6 +208,11 @@ router.get('/discounts', requireAdmin, async (req, res) => {
 
 // POST /api/admin/reset — Reset Database to Factory Defaults (super admin only)
 router.post('/reset', requireSuperAdmin, async (req, res) => {
+  // Wipes every tenant and re-seeds the demo accounts (with their well-known
+  // passwords). Never available on a production deployment unless explicitly enabled.
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DB_RESET !== '1') {
+    return res.status(403).json({ success: false, message: 'Database reset is disabled in production.' });
+  }
   try {
     await prisma.review.deleteMany();
     await prisma.orderItem.deleteMany();

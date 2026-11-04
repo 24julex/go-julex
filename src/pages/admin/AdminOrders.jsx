@@ -104,7 +104,7 @@ export const AdminOrders = () => {
             <h1 className="text-xl sm:text-2xl font-bold font-serif tracking-tight flex items-center gap-2.5" style={{ color: 'var(--text-primary)' }}>
               <ShoppingBag className="w-6 h-6" style={{ color: 'var(--accent)' }} /> Orders & Invoicing
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
               {filteredOrders.length} {filteredOrders.length === 1 ? 'Order' : 'Orders'}
             </span>
           </div>
@@ -135,7 +135,7 @@ export const AdminOrders = () => {
                 statusFilter === tab ? 'text-black' : ''
               }`}
               style={statusFilter === tab ? {
-                background: 'linear-gradient(135deg, #D4A017, #F5C842)',
+                background: 'linear-gradient(135deg, #D88914, #F5A623)',
               } : {
                 backgroundColor: 'var(--bg-subtle)',
                 color: 'var(--text-primary)',

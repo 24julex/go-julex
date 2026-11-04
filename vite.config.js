@@ -7,11 +7,12 @@ const projectDir = path.resolve();
 export default defineConfig({
   root: projectDir,
   plugins: [react()],
-  // Minifiers (esbuild AND terser) create a false TDZ with the current module
-  // graph ("Cannot access 'j'/'g' before initialization"). Unminified builds
-  // load perfectly — deploy readable code until the root cause is fixed.
+  // Minified (esbuild) builds are verified working with route-level code
+  // splitting in App.jsx (landing, storefront, admin, theme builder and
+  // super-admin all load without the old "before initialization" TDZ error).
   build: {
-    minify: false,
+    minify: 'esbuild',
+    chunkSizeWarningLimit: 900,
   },
 
   resolve: {

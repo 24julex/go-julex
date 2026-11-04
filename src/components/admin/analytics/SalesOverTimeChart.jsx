@@ -16,7 +16,7 @@ const CustomTooltip = ({ active, payload, label }) => {
       <div className="p-4 rounded-3xl border shadow-2xl text-xs space-y-2.5 min-w-[240px]" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', color: 'var(--text-primary)' }}>
         <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: 'var(--border-subtle)' }}>
           <span className="font-bold">{label}</span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', borderColor: 'rgba(212,160,23,0.25)' }}>
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', borderColor: 'rgba(216,137,20,0.25)' }}>
             {data.ordersCount} Orders Placed
           </span>
         </div>
@@ -78,7 +78,7 @@ export const SalesOverTimeChart = ({ orders = [], datePreset = 'Last 30 Days' })
             <h3 className="font-serif text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
               Collected Sales Over Time
             </h3>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold border" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', borderColor: 'rgba(212,160,23,0.25)' }}>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold border" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', borderColor: 'rgba(216,137,20,0.25)' }}>
               Recorded orders
             </span>
           </div>
@@ -126,7 +126,7 @@ export const SalesOverTimeChart = ({ orders = [], datePreset = 'Last 30 Days' })
       </div>
 
       {orders.length === 0 && (
-        <div className="p-4 rounded-2xl border text-center text-xs" style={{ backgroundColor: 'rgba(212,160,23,0.10)', borderColor: 'rgba(212,160,23,0.25)', color: 'var(--text-primary)' }}>
+        <div className="p-4 rounded-2xl border text-center text-xs" style={{ backgroundColor: 'rgba(216,137,20,0.10)', borderColor: 'rgba(216,137,20,0.25)', color: 'var(--text-primary)' }}>
           ✨ No customer orders placed yet. Share your store link with customers to track live sales here!
         </div>
       )}

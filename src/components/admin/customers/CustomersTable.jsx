@@ -86,7 +86,7 @@ export const CustomersTable = ({ customers, onSelectCustomer }) => {
                       style={{ borderColor: 'var(--border-card)' }}
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-2xl font-bold flex items-center justify-center text-xs shrink-0" style={{ backgroundColor: 'rgba(212,160,23,0.15)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.30)' }}>
+                    <div className="w-10 h-10 rounded-2xl font-bold flex items-center justify-center text-xs shrink-0" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.30)' }}>
                       {getInitials(cust.name)}
                     </div>
                   )}

@@ -94,7 +94,7 @@ export const AdminSettings = () => {
     rd.readAsDataURL(file);
   };
 
-  const inputCls = 'w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:border-[#8A6200]';
+  const inputCls = 'w-full px-3.5 py-2.5 bg-white border border-[#F2D9A6] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:border-[#B87309]';
 
   if (loading) {
     return (
@@ -108,9 +108,9 @@ export const AdminSettings = () => {
   return (
     <div className="space-y-6 pb-16 text-[#0F172A]">
       {/* Header */}
-      <div className="border-b border-[#E7D9B5] pb-4">
+      <div className="border-b border-[#F2D9A6] pb-4">
         <h1 className="text-xl sm:text-2xl font-bold font-serif flex items-center gap-2.5">
-          <Settings className="w-6 h-6 text-[#8A6200]" /> Settings
+          <Settings className="w-6 h-6 text-[#B87309]" /> Settings
         </h1>
         <p className="text-xs text-[#374151] mt-1">
           Changes save to the database and sync across Dashboard, Domains, and your live store.
@@ -137,7 +137,7 @@ export const AdminSettings = () => {
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={'px-4 py-2 rounded-2xl font-bold text-xs transition flex items-center gap-1.5 cursor-pointer ' +
-              (activeTab === tab.id ? 'bg-[#8A6200] text-white' : 'bg-white border border-[#E7D9B5] text-[#6B4D00]')}
+              (activeTab === tab.id ? 'bg-[#B87309] text-white' : 'bg-white border border-[#F2D9A6] text-[#8C5202]')}
           >
             <tab.icon className="w-3.5 h-3.5" /> {tab.label}
           </button>
@@ -145,9 +145,9 @@ export const AdminSettings = () => {
       </div>
 
       {activeTab === 'general' && (
-        <form onSubmit={handleSaveProfile} className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-5 shadow-sm">
+        <form onSubmit={handleSaveProfile} className="p-6 rounded-3xl bg-white border border-[#F2D9A6] space-y-5 shadow-sm">
           <h3 className="font-bold text-sm flex items-center gap-2">
-            <Building className="w-4 h-4 text-[#8A6200]" /> Store Identity
+            <Building className="w-4 h-4 text-[#B87309]" /> Store Identity
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -178,42 +178,42 @@ export const AdminSettings = () => {
           </div>
 
           {/* Branding */}
-          <div className="pt-4 border-t border-[#E7D9B5]">
+          <div className="pt-4 border-t border-[#F2D9A6]">
             <h3 className="font-bold text-sm flex items-center gap-2 mb-3">
-              <Upload className="w-4 h-4 text-[#8A6200]" /> Store Branding
+              <Upload className="w-4 h-4 text-[#B87309]" /> Store Branding
             </h3>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-bold block mb-1">Store Logo</label>
-                {storeProfile.logoUrl && <img src={storeProfile.logoUrl} alt="logo" className="h-16 w-16 rounded-2xl object-cover mb-2 border border-[#E7D9B5]" />}
+                {storeProfile.logoUrl && <img src={storeProfile.logoUrl} alt="logo" className="h-16 w-16 rounded-2xl object-cover mb-2 border border-[#F2D9A6]" />}
                 <div className="flex gap-2">
-                  <label className="px-3 py-1.5 rounded-xl bg-[#FFFDF5] border border-[#DCC78B] text-[#6B4D00] text-xs font-bold cursor-pointer">
+                  <label className="px-3 py-1.5 rounded-xl bg-[#FFF9ED] border border-[#EBC888] text-[#8C5202] text-xs font-bold cursor-pointer">
                     {storeProfile.logoUrl ? 'Replace' : 'Upload'}
                     <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f, (url) => setStoreProfile({...storeProfile, logoUrl: url})); }} />
                   </label>
-                  {storeProfile.logoUrl && <button type="button" onClick={() => setStoreProfile({...storeProfile, logoUrl: ''})} className="text-xs text-stone-500 hover:text-[#6B4D00]">Remove</button>}
+                  {storeProfile.logoUrl && <button type="button" onClick={() => setStoreProfile({...storeProfile, logoUrl: ''})} className="text-xs text-stone-500 hover:text-[#8C5202]">Remove</button>}
                 </div>
               </div>
               <div>
                 <label className="text-xs font-bold block mb-1">Profile Picture</label>
-                {storeProfile.profileImageUrl && <img src={storeProfile.profileImageUrl} alt="profile" className="h-16 w-16 rounded-full object-cover mb-2 border border-[#E7D9B5]" />}
+                {storeProfile.profileImageUrl && <img src={storeProfile.profileImageUrl} alt="profile" className="h-16 w-16 rounded-full object-cover mb-2 border border-[#F2D9A6]" />}
                 <div className="flex gap-2">
-                  <label className="px-3 py-1.5 rounded-xl bg-[#FFFDF5] border border-[#DCC78B] text-[#6B4D00] text-xs font-bold cursor-pointer">
+                  <label className="px-3 py-1.5 rounded-xl bg-[#FFF9ED] border border-[#EBC888] text-[#8C5202] text-xs font-bold cursor-pointer">
                     {storeProfile.profileImageUrl ? 'Replace' : 'Upload'}
                     <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f, (url) => setStoreProfile({...storeProfile, profileImageUrl: url})); }} />
                   </label>
-                  {storeProfile.profileImageUrl && <button type="button" onClick={() => setStoreProfile({...storeProfile, profileImageUrl: ''})} className="text-xs text-stone-500 hover:text-[#6B4D00]">Remove</button>}
+                  {storeProfile.profileImageUrl && <button type="button" onClick={() => setStoreProfile({...storeProfile, profileImageUrl: ''})} className="text-xs text-stone-500 hover:text-[#8C5202]">Remove</button>}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Domain info (read-only) */}
-          <div className="pt-4 border-t border-[#E7D9B5]">
+          <div className="pt-4 border-t border-[#F2D9A6]">
             <h3 className="font-bold text-sm flex items-center gap-2 mb-2">
-              <Mail className="w-4 h-4 text-[#8A6200]" /> Store Domain
+              <Mail className="w-4 h-4 text-[#B87309]" /> Store Domain
             </h3>
-            <div className="p-3 rounded-xl bg-[#FFF9F6] border border-[#E7D9B5] text-xs font-mono">
+            <div className="p-3 rounded-xl bg-[#FFF9F6] border border-[#F2D9A6] text-xs font-mono">
               https://{String(currentStore?.subdomain || '').replace(/\.gojulex\.com$/, '').replace(/\.go\.julex\.shop$/, '')}.go.julex.shop
             </div>
             <p className="text-[10px] text-stone-500 mt-1">Manage your domain from Online Store → Domains.</p>
@@ -222,7 +222,7 @@ export const AdminSettings = () => {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs transition disabled:opacity-60 cursor-pointer flex items-center gap-2"
+            className="px-6 py-2.5 rounded-2xl bg-[#B87309] hover:bg-[#8C5202] text-white font-bold text-xs transition disabled:opacity-60 cursor-pointer flex items-center gap-2"
           >
             <Save className="w-4 h-4" /> {saving ? 'Saving…' : 'Save Changes'}
           </button>
@@ -230,20 +230,20 @@ export const AdminSettings = () => {
       )}
 
       {activeTab === 'plan' && (
-        <div className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-4 shadow-sm">
+        <div className="p-6 rounded-3xl bg-white border border-[#F2D9A6] space-y-4 shadow-sm">
           <h3 className="font-bold text-sm flex items-center gap-2">
-            <CreditCard className="w-4 h-4 text-[#8A6200]" /> Plan & Billing
+            <CreditCard className="w-4 h-4 text-[#B87309]" /> Plan & Billing
           </h3>
           <PlanInfoCard />
         </div>
       )}
 
       {activeTab === 'security' && (
-        <div className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-4 shadow-sm">
+        <div className="p-6 rounded-3xl bg-white border border-[#F2D9A6] space-y-4 shadow-sm">
           <h3 className="font-bold text-sm flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#8A6200]" /> Account Security
+            <ShieldCheck className="w-4 h-4 text-[#B87309]" /> Account Security
           </h3>
-          <div className="p-3 rounded-xl bg-[#FFF9F6] border border-[#E7D9B5] text-xs space-y-1">
+          <div className="p-3 rounded-xl bg-[#FFF9F6] border border-[#F2D9A6] text-xs space-y-1">
             <p><strong>Account:</strong> {currentUser?.email || 'Unknown'}</p>
             <p><strong>Role:</strong> {currentUser?.role || 'Unknown'}</p>
             <p className="flex items-center gap-1.5">
@@ -255,10 +255,10 @@ export const AdminSettings = () => {
           </div>
 
           {/* Real TOTP two-factor — setup + disable both via the modal */}
-          <div className="p-4 rounded-2xl border border-[#E7D9B5] space-y-3" style={{ backgroundColor: currentUser?.twoFactorEnabled ? '#F0FDF4' : '#FFF9F6' }}>
+          <div className="p-4 rounded-2xl border border-[#F2D9A6] space-y-3" style={{ backgroundColor: currentUser?.twoFactorEnabled ? '#F0FDF4' : '#FFF9F6' }}>
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(212,160,23,0.12)', border: '1px solid rgba(212,160,23,0.3)' }}>
-                <KeyRound className="w-4 h-4 text-[#8A6200]" />
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(216,137,20,0.12)', border: '1px solid rgba(216,137,20,0.3)' }}>
+                <KeyRound className="w-4 h-4 text-[#B87309]" />
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-slate-800">Authenticator App (TOTP)</p>
@@ -272,15 +272,17 @@ export const AdminSettings = () => {
             <button
               onClick={() => setTwoFactorOpen(true)}
               className="w-full py-2.5 rounded-xl font-black text-xs text-black transition cursor-pointer"
-              style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+              style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}
             >
               {currentUser?.twoFactorEnabled ? 'Turn Off 2FA' : 'Enable 2FA'}
             </button>
           </div>
 
+          <ChangePasswordCard />
+
           <button
             onClick={() => { logout(); window.location.href = '/'; }}
-            className="px-4 py-2 rounded-xl bg-[#8A6200] hover:bg-[#6B4D00] text-white text-xs font-bold cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#B87309] hover:bg-[#8C5202] text-white text-xs font-bold cursor-pointer"
           >
             Log Out
           </button>
@@ -329,6 +331,51 @@ export const AdminSettings = () => {
         }}
       />
     </div>
+  );
+};
+
+// Change password. The server signs every other session out and hands back a
+// fresh token, which must be adopted here or this device would be signed out too.
+const ChangePasswordCard = () => {
+  const { adoptFreshToken } = useAuth();
+  const [current, setCurrent] = useState('');
+  const [next, setNext] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null); // { ok, text }
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setMsg(null);
+    if (next.length < 8) { setMsg({ ok: false, text: 'New password must be at least 8 characters.' }); return; }
+    if (next !== confirm) { setMsg({ ok: false, text: 'The new passwords do not match.' }); return; }
+    setBusy(true);
+    try {
+      const res = await api.auth.changePassword(current, next);
+      if (res?.success) {
+        adoptFreshToken(res.token);
+        setCurrent(''); setNext(''); setConfirm('');
+        setMsg({ ok: true, text: 'Password changed. You were signed out on all other devices.' });
+      } else {
+        setMsg({ ok: false, text: res?.message || 'Could not change the password.' });
+      }
+    } catch {
+      setMsg({ ok: false, text: 'Could not reach the server. Please try again.' });
+    } finally { setBusy(false); }
+  };
+
+  const field = 'w-full px-3 py-2 rounded-xl border border-[#F2D9A6] bg-white text-xs focus:outline-none focus:border-[#D88914]';
+  return (
+    <form onSubmit={submit} className="p-4 rounded-2xl border border-[#F2D9A6] space-y-3" style={{ backgroundColor: '#FFF9F6' }}>
+      <p className="text-xs font-bold text-slate-800 flex items-center gap-2"><Lock className="w-4 h-4 text-[#B87309]" /> Change Password</p>
+      <input type="password" autoComplete="current-password" required placeholder="Current password" value={current} onChange={(e) => setCurrent(e.target.value)} className={field} />
+      <input type="password" autoComplete="new-password" required placeholder="New password (8+ characters)" value={next} onChange={(e) => setNext(e.target.value)} className={field} />
+      <input type="password" autoComplete="new-password" required placeholder="Confirm new password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={field} />
+      {msg && <p className={`text-[11px] font-semibold ${msg.ok ? 'text-emerald-700' : 'text-rose-700'}`} role="status">{msg.text}</p>}
+      <button type="submit" disabled={busy} className="w-full py-2.5 rounded-xl font-black text-xs text-black transition cursor-pointer disabled:opacity-60" style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}>
+        {busy ? 'Updating…' : 'Update Password'}
+      </button>
+    </form>
   );
 };
 

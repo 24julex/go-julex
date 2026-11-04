@@ -19,6 +19,7 @@ import {
   FileText,
   ShieldCheck
 } from 'lucide-react';
+import { AmberFocusStyles } from '../common/AmberFocusStyles';
 
 export const StoreCustomerAuthModal = ({
   isOpen,
@@ -223,25 +224,27 @@ export const StoreCustomerAuthModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-fade-in text-[#0F172A]">
-      <div className="fixed inset-0" onClick={onClose} />
+    <div className="jx-a11y fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-fade-in text-[#0F172A]" role="dialog" aria-modal="true" aria-label={`${storeName} customer account`}>
+      <AmberFocusStyles />
+      <div className="fixed inset-0" aria-hidden="true" onClick={onClose} />
 
       <div className="relative w-full max-w-md bg-white border border-[#E7D9B5] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 z-10">
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl bg-[#FFFDF5] hover:bg-slate-100 text-[#475569] hover:text-[#0F172A] border border-[#E7D9B5] transition cursor-pointer"
+          aria-label="Close account dialog"
+          className="absolute top-5 right-5 p-2.5 rounded-xl bg-[#FFFDF5] hover:bg-slate-100 text-[#475569] hover:text-[#0F172A] border border-[#E7D9B5] transition cursor-pointer"
         >
-          <X className="w-4 h-4" />
+          <X className="w-4 h-4" aria-hidden="true" />
         </button>
 
         {/* Top Store Branding */}
         <div className="text-center space-y-1">
-          <span className="text-[10px] uppercase tracking-widest text-[#6B4D00] font-bold block bg-[#FFFDF5] px-3 py-1 rounded-full border border-[#DCC78B] w-fit mx-auto">
+          <span className="text-[11px] uppercase tracking-widest text-[#6B4D00] font-bold block bg-[#FFFDF5] px-3 py-1 rounded-full border border-[#DCC78B] w-fit mx-auto">
             {storeName} Customer Account
           </span>
-          <h2 className="font-serif text-2xl font-bold text-[#0F172A] pt-1">
+          <h2 className="text-2xl font-bold text-[#1F1608] pt-1" style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}>
             {customerUser ? `Hello, ${customerUser.name}` : (authMode === 'signin' ? 'Sign In to Your Account' : 'Create Customer Account')}
           </h2>
           <p className="text-xs text-[#475569]">
@@ -310,7 +313,7 @@ export const StoreCustomerAuthModal = ({
                 <span className="flex items-center gap-1.5">
                   <ShoppingBag className="w-4 h-4 text-[#8A6200]" /> Your Order History ({customerOrders.length})
                 </span>
-                <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                <span className="text-[11px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                   ● Real-Time Sync
                 </span>
               </div>
@@ -355,7 +358,7 @@ export const StoreCustomerAuthModal = ({
                             <span className="font-mono font-bold text-[#8A6200] text-sm block">
                               {ord.id}
                             </span>
-                            <span className="text-[10px] text-slate-500">
+                            <span className="text-[11px] text-slate-500">
                               {new Date(ord.createdAt || ord.date || Date.now()).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                             </span>
                           </div>
@@ -364,7 +367,7 @@ export const StoreCustomerAuthModal = ({
                             <span className="font-mono font-bold text-[#0F172A] text-sm block">
                               ₹{Number(ord.totalAmountINR || ord.totalAmount || 0).toLocaleString('en-IN')}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase">
+                            <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase">
                               ● {statusStr.replace('_', ' ')}
                             </span>
                           </div>
@@ -381,7 +384,7 @@ export const StoreCustomerAuthModal = ({
                           </button>
 
                           {ord.trackingNumber && (
-                            <span className="text-[10px] font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                            <span className="text-[11px] font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
                               TRK: {ord.trackingNumber}
                             </span>
                           )}
@@ -400,7 +403,7 @@ export const StoreCustomerAuthModal = ({
                                       )}
                                       <div>
                                         <p className="font-bold text-[#0F172A] line-clamp-1">{it.name || it.productName}</p>
-                                        <p className="text-[10px] text-slate-500">Qty: {it.quantity || 1}</p>
+                                        <p className="text-[11px] text-slate-500">Qty: {it.quantity || 1}</p>
                                       </div>
                                     </div>
                                     <span className="font-mono font-bold text-[#0F172A]">
@@ -414,7 +417,7 @@ export const StoreCustomerAuthModal = ({
                             )}
 
                             {/* Shipping Address & Carrier */}
-                            <div className="p-2 rounded-xl bg-amber-500/5 border border-amber-500/20 text-[10px] space-y-1 text-slate-700">
+                            <div className="p-2 rounded-xl bg-amber-500/5 border border-amber-500/20 text-[11px] space-y-1 text-slate-700">
                               {ord.shippingAddress && (
                                 <p className="flex items-start gap-1">
                                   <MapPin className="w-3 h-3 text-amber-600 shrink-0 mt-0.5" />
@@ -438,7 +441,7 @@ export const StoreCustomerAuthModal = ({
 
             <button
               onClick={onClose}
-              className="w-full py-3 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs shadow-md transition cursor-pointer"
+              className="w-full py-3 rounded-2xl lp-gold-btn text-white font-bold text-xs shadow-md transition cursor-pointer"
             >
               Continue Browsing Storefront →
             </button>
@@ -447,35 +450,35 @@ export const StoreCustomerAuthModal = ({
           /* 2. SIGN IN FORM */
           <form onSubmit={handleSignIn} className="space-y-3.5 text-left">
             <div>
-              <label className="text-xs font-semibold text-[#475569] block mb-1">
+              <label htmlFor="sa-1" className="text-xs font-semibold text-[#475569] block mb-1">
                 Email Address
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  type="email"
+                  id="sa-1" type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. customer@example.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-rose-100"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-[#D88914]/25"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#475569] block mb-1">
+              <label htmlFor="sa-2" className="text-xs font-semibold text-[#475569] block mb-1">
                 Password
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  type="password"
+                  id="sa-2" type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-rose-100"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-[#D88914]/25"
                 />
               </div>
             </div>
@@ -483,7 +486,7 @@ export const StoreCustomerAuthModal = ({
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs shadow-lg shadow-rose-900/20 transition transform active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+              className="w-full py-3.5 rounded-xl lp-gold-btn text-white font-bold text-xs shadow-lg shadow-[#D88914]/30 transition transform active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -500,68 +503,68 @@ export const StoreCustomerAuthModal = ({
           /* 3. SIGN UP FORM */
           <form onSubmit={handleSignUp} className="space-y-3 text-left">
             <div>
-              <label className="text-xs font-semibold text-[#475569] block mb-1">
+              <label htmlFor="sa-3" className="text-xs font-semibold text-[#475569] block mb-1">
                 Your Full Name *
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  type="text"
+                  id="sa-3" type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name"
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-rose-100"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-[#D88914]/25"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#475569] block mb-1">
+              <label htmlFor="sa-4" className="text-xs font-semibold text-[#475569] block mb-1">
                 Email Address *
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  type="email"
+                  id="sa-4" type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. customer@example.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-rose-100"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-[#D88914]/25"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#475569] block mb-1">
+              <label htmlFor="sa-5" className="text-xs font-semibold text-[#475569] block mb-1">
                 Phone Number (For Tracking SMS)
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  type="text"
+                  id="sa-5" type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-rose-100"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-[#D88914]/25"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#475569] block mb-1">
+              <label htmlFor="sa-6" className="text-xs font-semibold text-[#475569] block mb-1">
                 Create Password *
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  type="password"
+                  id="sa-6" type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-rose-100"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#8A6200] focus:ring-2 focus:ring-[#D88914]/25"
                 />
               </div>
             </div>
@@ -569,7 +572,7 @@ export const StoreCustomerAuthModal = ({
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs shadow-lg shadow-rose-900/20 transition transform active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+              className="w-full py-3.5 rounded-xl lp-gold-btn text-white font-bold text-xs shadow-lg shadow-[#D88914]/30 transition transform active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
             >
               {loading ? (
                 <>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { formatCurrency, calculateDiscount } from '../../utils/formatters';
 import { Heart, ShoppingBag } from 'lucide-react';
+import { FOCUS_RING } from '../common/amberUi';
 
 export const WatchCard = ({ product, storeSubdomain }) => {
   const { addToCart, toggleWishlist, isInWishlist, showToast } = useCart();
@@ -33,11 +34,12 @@ export const WatchCard = ({ product, storeSubdomain }) => {
   return (
     <Link
       to={detailUrl}
-      className="group rounded-2xl border p-4 transition-all duration-300 flex flex-col justify-between hover:shadow-xl relative cursor-pointer"
+      className={`group rounded-2xl border p-4 transition-all duration-300 flex flex-col justify-between hover:shadow-xl hover:-translate-y-0.5 relative cursor-pointer ${FOCUS_RING}`}
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-card)',
-        color: 'var(--text-primary)'
+        color: 'var(--text-primary)',
+        boxShadow: 'var(--shadow-card)'
       }}
     >
       <div>
@@ -53,14 +55,14 @@ export const WatchCard = ({ product, storeSubdomain }) => {
           <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
             {product.discountPercent > 0 && (
               <span
-                className="px-2 py-0.5 rounded-md text-[10px] font-bold text-black shadow-md font-mono"
-                style={{ backgroundColor: 'var(--accent)' }}
+                className="px-2 py-0.5 rounded-md text-[11px] font-bold shadow-md font-mono"
+                style={{ backgroundColor: 'var(--accent)', color: '#FFFFFF' }}
               >
                 {product.discountPercent}% OFF
               </span>
             )}
             {product.isNewArrival && (
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500 text-white shadow-md">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-600 text-white shadow-md">
                 New
               </span>
             )}
@@ -70,17 +72,19 @@ export const WatchCard = ({ product, storeSubdomain }) => {
           <button
             type="button"
             onClick={handleWishlistToggle}
-            className="absolute top-2.5 right-2.5 p-2 rounded-xl backdrop-blur-md transition cursor-pointer"
+            className={`absolute top-2.5 right-2.5 p-2.5 rounded-xl backdrop-blur-md transition cursor-pointer ${FOCUS_RING}`}
             style={isFavorited ? { backgroundColor: '#E11D48', color: '#FFF' } : { backgroundColor: 'rgba(0,0,0,0.5)', color: '#FFF' }}
             title={isFavorited ? 'Remove Wishlist' : 'Add to Wishlist'}
+            aria-label={isFavorited ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+            aria-pressed={isFavorited}
           >
-            <Heart className={`w-3.5 h-3.5 ${isFavorited ? 'fill-current' : ''}`} />
+            <Heart className={`w-3.5 h-3.5 ${isFavorited ? 'fill-current' : ''}`} aria-hidden="true" />
           </button>
         </div>
 
         {/* Brand & Category */}
         <div className="space-y-1 mb-2">
-          <div className="flex items-center justify-between text-[10px]">
+          <div className="flex items-center justify-between text-[11px]">
             <span className="font-bold uppercase tracking-widest truncate max-w-[140px]" style={{ color: 'var(--accent)' }}>
               {product.brand}
             </span>
@@ -113,7 +117,7 @@ export const WatchCard = ({ product, storeSubdomain }) => {
               </span>
             )}
           </div>
-          <span className="text-[9px] text-emerald-500 font-bold block">
+          <span className="text-[11px] text-emerald-600 font-bold block">
             0% Platform Markup
           </span>
         </div>
@@ -122,13 +126,14 @@ export const WatchCard = ({ product, storeSubdomain }) => {
           type="button"
           onClick={handleAddToCart}
           disabled={isOutOfStock}
-          className={`p-2.5 rounded-xl font-bold text-xs transition flex items-center gap-1 cursor-pointer ${
-            isOutOfStock ? 'opacity-50 cursor-not-allowed' : 'text-black hover:scale-105 active:scale-95 shadow-md'
+          className={`p-2.5 rounded-xl font-bold text-xs transition flex items-center gap-1 ${FOCUS_RING} ${
+            isOutOfStock ? 'opacity-50 cursor-not-allowed' : 'lp-gold-btn text-white cursor-pointer active:scale-95'
           }`}
-          style={!isOutOfStock ? { backgroundColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}
+          style={isOutOfStock ? { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' } : undefined}
           title={isOutOfStock ? 'Sold Out' : 'Add to Cart'}
+          aria-label={isOutOfStock ? `${product.name} is sold out` : `Add ${product.name} to cart`}
         >
-          <ShoppingBag className="w-4 h-4" />
+          <ShoppingBag className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
     </Link>

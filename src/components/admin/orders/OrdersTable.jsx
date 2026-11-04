@@ -60,7 +60,7 @@ export const OrdersTable = ({
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
             <Globe className="w-3 h-3" style={{ color: 'var(--accent)' }} /> Online Web
           </span>
         );
@@ -101,7 +101,7 @@ export const OrdersTable = ({
     }
     if (s === 'shipped') {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.15)', color: 'var(--accent)' }}>
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)' }}>
           <Truck className="w-3 h-3" style={{ color: 'var(--accent)' }} /> Shipped
         </span>
       );

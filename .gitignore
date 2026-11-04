@@ -29,3 +29,7 @@ Thumbs.db
 .eslintcache
 .vite/
 settings-live.png
+
+# DB backups and local build output
+server/backups/
+dist-min/

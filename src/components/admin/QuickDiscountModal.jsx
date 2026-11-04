@@ -21,12 +21,12 @@ export const QuickDiscountModal = ({ product, isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-lg rounded-3xl border border-[#E7D9B5] bg-white p-6 space-y-6 shadow-2xl animate-fade-in text-[#0F172A]">
+      <div className="w-full max-w-lg rounded-3xl border border-[#F2D9A6] bg-white p-6 space-y-6 shadow-2xl animate-fade-in text-[#0F172A]">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#E7D9B5]">
+        <div className="flex items-center justify-between pb-4 border-b border-[#F2D9A6]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-2xl bg-[#FFFDF5] border border-[#DCC78B] flex items-center justify-center">
-              <Percent className="w-5 h-5 text-[#8A6200]" />
+            <div className="w-9 h-9 rounded-2xl bg-[#FFF9ED] border border-[#EBC888] flex items-center justify-center">
+              <Percent className="w-5 h-5 text-[#B87309]" />
             </div>
             <div>
               <h3 className="font-serif text-lg font-bold text-[#0F172A]">Rate & Discount Adjuster (INR ₹)</h3>
@@ -50,7 +50,7 @@ export const QuickDiscountModal = ({ product, isOpen, onClose }) => {
                 Base Rate (Original Price in INR ₹)
               </label>
               <div className="relative">
-                <span className="text-[#8A6200] font-bold absolute left-3.5 top-1/2 -translate-y-1/2">₹</span>
+                <span className="text-[#B87309] font-bold absolute left-3.5 top-1/2 -translate-y-1/2">₹</span>
                 <input
                   type="number"
                   min="0"
@@ -58,7 +58,7 @@ export const QuickDiscountModal = ({ product, isOpen, onClose }) => {
                   required
                   value={price}
                   onChange={(e) => setPrice(Number(e.target.value))}
-                  className="w-full pl-8 pr-4 py-2.5 text-sm bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] font-mono focus:outline-none focus:border-[#A87A00]"
+                  className="w-full pl-8 pr-4 py-2.5 text-sm bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] font-mono focus:outline-none focus:border-[#C77502]"
                 />
               </div>
             </div>
@@ -69,7 +69,7 @@ export const QuickDiscountModal = ({ product, isOpen, onClose }) => {
                 <label className="text-xs font-semibold uppercase tracking-wider text-[#374151]">
                   Discount Rate (%)
                 </label>
-                <span className="text-xs font-bold text-[#8A6200]">{discountPercent}% Off</span>
+                <span className="text-xs font-bold text-[#B87309]">{discountPercent}% Off</span>
               </div>
               <input
                 type="range"
@@ -78,7 +78,7 @@ export const QuickDiscountModal = ({ product, isOpen, onClose }) => {
                 step="1"
                 value={discountPercent}
                 onChange={(e) => setDiscountPercent(Number(e.target.value))}
-                className="w-full accent-[#A87A00] cursor-pointer"
+                className="w-full accent-[#C77502] cursor-pointer"
               />
               <div className="flex gap-2 pt-2">
                 {[0, 10, 15, 20, 25, 30, 50].map((pct) => (
@@ -88,8 +88,8 @@ export const QuickDiscountModal = ({ product, isOpen, onClose }) => {
                     onClick={() => setDiscountPercent(pct)}
                     className={`flex-1 py-1 rounded-xl text-[11px] font-bold border transition ${
                       discountPercent === pct
-                        ? 'bg-[#8A6200] text-white border-[#A87A00] shadow-xs'
-                        : 'bg-white border-[#E7D9B5] text-[#6B4D00] hover:bg-[#FFF3CE]'
+                        ? 'bg-[#B87309] text-white border-[#C77502] shadow-xs'
+                        : 'bg-white border-[#F2D9A6] text-[#8C5202] hover:bg-[#FFF3CE]'
                     }`}
                   >
                     {pct === 0 ? 'None' : `${pct}%`}
@@ -100,8 +100,8 @@ export const QuickDiscountModal = ({ product, isOpen, onClose }) => {
           </div>
 
           {/* Live Calculated Preview */}
-          <div className="p-4 rounded-2xl bg-white border border-[#E7D9B5] space-y-2 text-xs">
-            <span className="text-[10px] font-bold text-[#6B4D00] uppercase tracking-wider block font-serif">
+          <div className="p-4 rounded-2xl bg-white border border-[#F2D9A6] space-y-2 text-xs">
+            <span className="text-[10px] font-bold text-[#8C5202] uppercase tracking-wider block font-serif">
               Calculated Customer Pricing Preview (INR)
             </span>
             <div className="flex justify-between text-[#374151]">
@@ -112,7 +112,7 @@ export const QuickDiscountModal = ({ product, isOpen, onClose }) => {
               <span>Customer Savings:</span>
               <span className="font-mono">-{formatCurrency(discountAmount)} ({discountPercent}%)</span>
             </div>
-            <div className="flex justify-between text-[#0F172A] font-bold pt-2 border-t border-[#E7D9B5] text-sm">
+            <div className="flex justify-between text-[#0F172A] font-bold pt-2 border-t border-[#F2D9A6] text-sm">
               <span>Effective Selling Price:</span>
               <span className="font-mono text-emerald-800">{formatCurrency(finalPrice)}</span>
             </div>
@@ -129,7 +129,7 @@ export const QuickDiscountModal = ({ product, isOpen, onClose }) => {
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs flex items-center gap-2 transition shadow-xs"
+              className="px-6 py-2.5 rounded-2xl bg-[#B87309] hover:bg-[#8C5202] text-white font-bold text-xs flex items-center gap-2 transition shadow-xs"
             >
               <Check className="w-4 h-4" /> Save Rate & Discounts (₹)
             </button>

@@ -1,6 +1,8 @@
 import express from 'express';
 import { prisma } from '../db.js';
 import { requireAuth, requireSuperAdmin, requireMerchantAdmin } from '../middleware/auth.js';
+import { invoiceNumberFor } from '../utils/invoicePdf.js';
+import { gstBreakdownForOrder } from '../utils/gst.js';
 
 const router = express.Router();
 
@@ -318,9 +320,12 @@ router.get('/invoices/store-config/:tenantId', async (req, res) => {
   try {
     const { tenantId } = req.params;
 
+    // Public endpoint: expose only the store's public identity, never the whole tenant row
+    // (theme drafts, owner phone, plan/billing state, ...).
+    const publicTenant = { select: { id: true, name: true, subdomain: true, logoUrl: true, category: true, city: true, state: true } };
     let config = await prisma.tenantInvoiceConfig.findUnique({
       where: { tenantId },
-      include: { template: true, tenant: true }
+      include: { template: true, tenant: publicTenant }
     });
 
     // Fallback: resolve the tenant by subdomain (checkout passes either
@@ -362,7 +367,7 @@ router.get('/invoices/store-config/:tenantId', async (req, res) => {
         if (config) {
           config = await prisma.tenantInvoiceConfig.findUnique({
             where: { tenantId: tenant.id },
-            include: { template: true, tenant: true }
+            include: { template: true, tenant: publicTenant }
           });
         }
       }
@@ -431,17 +436,17 @@ router.get('/merchant/invoices/render/:orderId', requireMerchantAdmin, async (re
       return res.status(409).json({ success: false, message: 'Complete the store legal name and address before generating a tax invoice.' });
     }
 
-    // Compute dynamic tax breakdowns
+    // Prices are tax-inclusive: GST is already INSIDE the payable total, so it is reported
+    // (tax / gst) but never added on top. Total = subtotal - discount + shipping.
     const subtotal = order.subtotalAmount || order.items.reduce((s, i) => s + (i.priceAtPurchase * i.quantity), 0);
     const discount = order.discountAmount || 0;
     const shipping = order.shippingFee || 0;
-    // Stored tax only (0 for tax-inclusive pricing) — never invent a 3% on
-    // top; the printed invoice total must equal the merchant dashboard total
-    const tax = order.taxAmount || 0;
-    const calculatedTotal = subtotal - discount + shipping + tax;
+    const gst = gstBreakdownForOrder(order, order.tenant, config);
+    const tax = gst.totalTax;
+    const calculatedTotal = Math.round((Math.round(subtotal * 100) - Math.round(discount * 100) + Math.round(shipping * 100))) / 100;
 
     const invoicePayload = {
-      invoiceNumber: `INV-${order.orderNumber.replace(/[^0-9]/g, '') || Date.now().toString().slice(-6)}`,
+      invoiceNumber: invoiceNumberFor(order),
       invoiceDate: new Date(order.createdAt).toLocaleDateString('en-IN', {
         day: '2-digit',
         month: 'short',
@@ -453,9 +458,12 @@ router.get('/merchant/invoices/render/:orderId', requireMerchantAdmin, async (re
         subtotal,
         discount,
         shipping,
-        tax,
+        tax,                       // GST included in the total (additive meaning: no longer added on top)
+        taxIncluded: true,
+        taxBreakdown: gst,
         total: calculatedTotal
       },
+      gst,
       store: {
         legalName: config.storeLegalName,
         tradeName: config?.storeTradeName || order.tenant?.name,

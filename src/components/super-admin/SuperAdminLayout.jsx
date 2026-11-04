@@ -145,7 +145,7 @@ export const SuperAdminLayout = () => {
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileSidebarOpen(false)} />
           <aside className="relative w-64 h-full z-10 flex flex-col justify-between animate-fade-in shadow-2xl" style={{ backgroundColor: 'var(--bg-sidebar)', borderRight: '1px solid var(--border-subtle)' }}>
             <div className="p-4 flex items-center justify-between" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-              <span className="font-serif text-sm font-black" style={{ color: 'var(--text-primary)' }}>GO JULEX MASTER</span>
+              <img src="/images/go-julex-logo.png" alt="Go Julex Master" className="h-9 w-auto" />
               <button onClick={() => setMobileSidebarOpen(false)} className="p-1 rounded-lg" style={{ color: 'var(--text-muted)' }}>
                 <X className="w-5 h-5" />
               </button>

@@ -10,7 +10,8 @@
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
     "prisma:seed": "node src/seed.js",
-    "db:setup": "prisma generate && prisma db push && node src/seed.js"
+    "db:setup": "prisma generate && prisma db push && node src/seed.js",
+    "db:backup": "node scripts/backup-db.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

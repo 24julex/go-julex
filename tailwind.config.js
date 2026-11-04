@@ -8,6 +8,17 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Luminous Amber redesign palette (platform landing page)
+        brand: {
+          gold: '#D88914',
+          amber: '#B87309',
+          light: '#FFF9ED',
+          cream: '#FDF3E1',
+          soft: '#FAF0DD',
+          accent: '#F5A623',
+          dark: '#1F1608',
+          brown: '#3C2607',
+        },
         julex: {
           gold: '#D4A017',
           'gold-light': '#F5C842',
@@ -42,8 +53,10 @@ export default {
         serif: ['Cinzel', 'Playfair Display', 'Georgia', 'serif'],
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
         script: ['"Great Vibes"', '"Alex Brush"', '"Pinyon Script"', 'cursive'],
+        display: ['Outfit', 'sans-serif'],
       },
       boxShadow: {
+        'floating-device': '0 30px 70px -15px rgba(216, 137, 20, 0.28), 0 15px 35px -5px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.95)',
         'gold-glow': '0 0 25px -5px rgba(212, 160, 23, 0.40)',
         'gold-glow-lg': '0 0 40px -5px rgba(212, 160, 23, 0.50)',
         'luxury': '0 20px 40px -15px rgba(0, 0, 0, 0.7)',
