@@ -136,13 +136,17 @@ export const StoreCustomerAuthModal = ({
         };
       }
 
+      // Sync the platform session when these are valid platform credentials.
+      // loginUser IS AuthContext.login(email, password) — passing the user
+      // object here used to throw and flag an already-successful sign-in
+      // as "Login failed".
+      if (typeof loginUser === 'function' && password) {
+        loginUser(cleanEmail, password);
+      }
+
       localStorage.setItem(`gojulex_customer_${storeSubdomain}`, JSON.stringify(authUser));
       localStorage.setItem('gojulex_store_customer_active', JSON.stringify(authUser));
       setCustomerUser(authUser);
-      
-      if (typeof loginUser === 'function') {
-        loginUser(authUser);
-      }
 
       setLoading(false);
       setSuccessMsg(`Welcome back, ${authUser.name}!`);
@@ -195,14 +199,14 @@ export const StoreCustomerAuthModal = ({
         };
       }
 
+      // Sync the platform session (same credentials) — see handleSignIn note.
+      if (typeof loginUser === 'function' && password) {
+        loginUser(cleanEmail, password);
+      }
       localStorage.setItem(`gojulex_customer_reg_${cleanEmail}`, JSON.stringify(newCustomer));
       localStorage.setItem(`gojulex_customer_${storeSubdomain}`, JSON.stringify(newCustomer));
       localStorage.setItem('gojulex_store_customer_active', JSON.stringify(newCustomer));
       setCustomerUser(newCustomer);
-
-      if (typeof loginUser === 'function') {
-        loginUser(newCustomer);
-      }
 
       setLoading(false);
       setSuccessMsg(`Welcome to ${storeName}, ${cleanName}!`);
