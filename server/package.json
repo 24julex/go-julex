@@ -10,6 +10,7 @@
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
     "prisma:seed": "node src/seed.js",
+    "pm2:prepare": "prisma generate && prisma db push --skip-generate && node src/bootstrap.js",
     "db:setup": "prisma generate && prisma db push && node src/seed.js"
   },
   "dependencies": {

@@ -7,6 +7,8 @@
     "start": "node server.cjs",
     "dev": "vite",
     "build": "vite build",
+    "build:prod": "vite build --mode production",
+    "pm2:prepare": "cd server && npm run pm2:prepare",
     "preview": "vite preview"
   },
   "dependencies": {
