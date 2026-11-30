@@ -10,7 +10,9 @@ module.exports = {
       name: 'julex-api',
       cwd: './server',
       script: 'src/index.js',
-      env: { NODE_ENV: 'production', PORT: 5000 },
+      // Local dev deployment — NODE_ENV=production would hard-disable the
+      // dev-OTP reveal (ALLOW_DEV_OTP) that merchant signup testing relies on.
+      env: { NODE_ENV: 'development', PORT: 5000 },
       max_memory_restart: '600M',
       autorestart: true,
       restart_delay: 2000,

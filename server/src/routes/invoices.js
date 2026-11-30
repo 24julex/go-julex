@@ -413,9 +413,11 @@ router.get('/merchant/invoices/render/:orderId', requireMerchantAdmin, async (re
     const { orderId } = req.params;
     const tenantId = req.tenantId;
 
+    // Accept the uuid or the human order number (formatOrder exposes the
+    // order number as `id`; PATCH /orders/:id/status matches both too).
     const order = await prisma.order.findFirst({
       where: {
-        id: orderId,
+        OR: [{ id: orderId }, { orderNumber: orderId }],
         ...(tenantId ? { tenantId } : {})
       },
       include: { items: true, tenant: true }
