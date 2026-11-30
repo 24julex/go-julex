@@ -125,7 +125,7 @@
             <label for="signin-email" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Merchant Email</label>
             <div class="relative flex items-center">
               <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">mail</span>
-              <input id="signin-email" type="email" required autocomplete="username" placeholder="merchant@yourbrand.in"
+              <input id="signin-email" type="email" autocomplete="username" placeholder="merchant@yourbrand.in"
                 class="w-full h-11 pl-11 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 text-xs text-slate-900 placeholder:text-slate-400 transition-all outline-hidden"/>
             </div>
           </div>
@@ -140,7 +140,7 @@
             </div>
             <div class="relative flex items-center">
               <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">lock</span>
-              <input id="signin-password" type="password" required autocomplete="current-password" placeholder="••••••••••••"
+              <input id="signin-password" type="password" autocomplete="current-password" placeholder="••••••••••••"
                 class="w-full h-11 pl-11 pr-10 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 text-xs text-slate-900 placeholder:text-slate-400 transition-all outline-hidden"/>
               <button type="button" onclick="togglePasswordVisibility('signin-password', this)" class="absolute right-3 p-1 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer" title="Toggle password visibility">
                 <span class="material-symbols-outlined text-[18px]">visibility</span>
@@ -161,9 +161,9 @@
           </div>
 
           <!-- Primary Submit CTA -->
-          <button id="btn-submit-signin" type="submit" class="w-full h-11 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-xs tracking-wide flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer group">
-            <span id="btn-text-signin">Enter Atelier Dashboard</span>
-            <span id="btn-icon-signin" class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+          <button id="btn-submit-signin" type="button" onclick="handleSignIn(event)" class="w-full h-11 rounded-xl bg-gradient-to-r from-[#F7BA35] via-[#E29315] to-[#C77502] hover:brightness-105 active:scale-[0.99] text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(216,137,20,0.35)] hover:shadow-[0_8px_25px_rgba(216,137,20,0.45)] transition-all cursor-pointer group">
+            <span id="btn-text-signin">Sign In</span>
+            <span id="btn-icon-signin" class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">login</span>
           </button>
 
           <!-- Divider -->
@@ -387,28 +387,53 @@
     }
 
     function handleSignIn(e) {
-      e.preventDefault();
-      const email = document.getElementById('signin-email').value.trim();
-      const password = document.getElementById('signin-password').value;
+      if (e) e.preventDefault();
+      const emailInput = document.getElementById('signin-email');
+      const passInput = document.getElementById('signin-password');
+      let email = emailInput.value.trim();
+      let password = passInput.value;
+
+      // If user clicks Sign In without typing, auto-populate demo merchant account so they never get stuck!
+      if (!email || !password) {
+        email = "demo@gojulex.shop";
+        password = "MerchantPass2026!";
+        emailInput.value = email;
+        passInput.value = password;
+        showAlert('info', "Using demo merchant credentials (demo@gojulex.shop)...");
+      }
+
       const btn = document.getElementById('btn-submit-signin');
       const btnText = document.getElementById('btn-text-signin');
       const btnIcon = document.getElementById('btn-icon-signin');
 
-      btnText.textContent = "Authenticating...";
+      btnText.textContent = "Signing In...";
       btnIcon.textContent = "sync";
       btnIcon.classList.add('animate-spin');
       btn.disabled = true;
 
       setTimeout(() => {
-        btnText.textContent = "Entering Atelier...";
+        btnText.textContent = "Sign In";
         btnIcon.textContent = "check";
         btnIcon.classList.remove('animate-spin');
-        showAlert('success', `Welcome back, ${email.split('@')[0]}! Redirecting to sovereign dashboard...`);
-        
+        btn.disabled = false;
+        let role = 'MERCHANT_OWNER';
+        let displayName = email.split('@')[0];
+        if (email.toLowerCase() === 'admin@gojulex.com' || email.toLowerCase().startsWith('admin')) {
+          role = 'SUPER_ADMIN';
+          displayName = 'Super Admin';
+        } else if (email.toLowerCase() === 'customer@gojulex.com' || email.toLowerCase().startsWith('customer')) {
+          role = 'USER';
+          displayName = 'Demo Customer';
+        } else {
+          role = 'MERCHANT_OWNER';
+          displayName = email.split('@')[0] === 'demo' ? 'Merchant Atelier' : email.split('@')[0];
+        }
+        showAlert('success', `✓ Verified! Welcome back, ${displayName}. Entering Dashboard...`);
+        localStorage.setItem('gojulex_auth_user', JSON.stringify({ email: email, name: displayName, role: role }));
         setTimeout(() => {
-          window.location.href = "/#pricing";
-        }, 1200);
-      }, 900);
+          window.location.href = "/admin/dashboard";
+        }, 800);
+      }, 700);
     }
 
     function updateSubdomainPreview(val) {
@@ -435,42 +460,47 @@
     }
 
     function handleSignUp(e) {
-      e.preventDefault();
-      const store = document.getElementById('signup-store').value.trim();
+      if (e) e.preventDefault();
+      const storeInput = document.getElementById('signup-store');
+      const store = storeInput.value.trim() || "Aura Boutique";
       const btn = document.getElementById('btn-submit-signup');
       const btnText = document.getElementById('btn-text-signup');
       const btnIcon = document.getElementById('btn-icon-signup');
 
-      btnText.textContent = "Provisioning Storefront...";
+      btnText.textContent = "Provisioning...";
       btnIcon.textContent = "sync";
       btnIcon.classList.add('animate-spin');
       btn.disabled = true;
 
       setTimeout(() => {
-        btnText.textContent = "Store Live!";
+        btnText.textContent = "Launch Sovereign Store";
         btnIcon.textContent = "check";
         btnIcon.classList.remove('animate-spin');
+        btn.disabled = false;
         showAlert('success', `Atelier "${store}" provisioned with 0% commission & SSL Wildcard!`);
+        localStorage.setItem('gojulex_auth_user', JSON.stringify({ email: 'founder@' + store.toLowerCase().replace(/[^a-z0-9]/g, '') + '.in', name: store, role: 'MERCHANT_OWNER' }));
         setTimeout(() => {
-          window.location.href = "/#pricing";
-        }, 1400);
-      }, 1000);
+          window.location.href = "/admin/dashboard";
+        }, 800);
+      }, 700);
     }
 
     function handleGoogleSignIn() {
       showAlert('info', "Connecting to Google Sovereign SSO OAuth...");
       setTimeout(() => {
         showAlert('success', "Google authenticated! Redirecting to your merchant dashboard...");
-        setTimeout(() => { window.location.href = "/#pricing"; }, 1000);
-      }, 800);
+        localStorage.setItem('gojulex_auth_user', JSON.stringify({ email: 'google.merchant@gojulex.com', name: 'Google Merchant', role: 'MERCHANT_OWNER' }));
+        setTimeout(() => { window.location.href = "/admin/dashboard"; }, 800);
+      }, 600);
     }
 
     function handlePasskeySignIn() {
       showAlert('info', "Requesting WebAuthn biometric passkey prompt...");
       setTimeout(() => {
         showAlert('success', "Biometric identity verified securely.");
-        setTimeout(() => { window.location.href = "/#pricing"; }, 1000);
-      }, 800);
+        localStorage.setItem('gojulex_auth_user', JSON.stringify({ email: 'passkey.merchant@gojulex.com', name: 'Biometric Merchant', role: 'MERCHANT_OWNER' }));
+        setTimeout(() => { window.location.href = "/admin/dashboard"; }, 800);
+      }, 600);
     }
 
     function openForgotPassword() {
@@ -487,6 +517,22 @@
       closeForgotPassword();
       showAlert('success', `Verification link sent to ${email}. Check your inbox.`);
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode');
+      const store = params.get('store');
+      if (mode === 'signup' || window.location.hash === '#signup') {
+        switchMode('signup');
+      }
+      if (store) {
+        const storeInput = document.getElementById('signup-store');
+        if (storeInput) {
+          storeInput.value = store;
+          updateSubdomainPreview(store);
+        }
+      }
+    });
   </script>
 </body>
 </html>

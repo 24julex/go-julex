@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#FAF8F5]">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Merchant Atelier Dashboard — Gojulex</title>
+  <meta name="description" content="Gojulex Merchant Atelier Dashboard. 0% platform commission, live WhatsApp orders, and edge routing."/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#D88914',
+              amber: '#B87309',
+              dark: '#0F172A',
+              subtle: '#FAF8F5'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined' !important;
+      font-weight: normal;
+      font-style: normal;
+      font-size: inherit;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="min-h-full font-sans text-slate-800 antialiased bg-[#FAF8F5] flex flex-col">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-30 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/images/go-julex-logo.png" alt="Gojulex Logo" class="h-7 w-auto object-contain"/>
+          <span id="role-badge-title" class="text-xs font-bold text-slate-400">/ Merchant Atelier</span>
+        </a>
+        <span class="hidden md:inline-block w-px h-5 bg-slate-200"></span>
+        <div id="store-meta-box" class="hidden md:flex items-center gap-2">
+          <span id="header-store-name" class="text-xs font-bold text-slate-800">Aura Boutique</span>
+          <span id="header-store-subdomain" class="text-[11px] font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">auraboutique.gojulex.shop</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div id="header-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>0% Commission Active</span>
+        </div>
+
+        <a href="/" class="text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl transition-colors inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">storefront</span>
+          <span class="hidden sm:inline">View Store</span>
+        </a>
+
+        <a href="/admin/login" onclick="localStorage.removeItem('gojulex_auth_user')" class="text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl transition-colors inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+          <span class="hidden sm:inline">Sign Out</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+    
+    <!-- Welcome Banner -->
+    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-lg">
+      <div class="relative z-10 max-w-2xl space-y-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+          <span class="material-symbols-outlined text-[14px]">verified</span>
+          <span id="banner-tag-text">Direct-To-Consumer Atelier Live</span>
+        </div>
+        <h1 id="banner-welcome-title" class="text-2xl sm:text-3xl font-bold font-display tracking-tight">Welcome back, Merchant Atelier!</h1>
+        <p id="banner-welcome-desc" class="text-xs sm:text-sm text-slate-300">
+          Your storefront is operating with <strong>100% direct revenue retention</strong>. Zero transaction cuts, zero gateway deductions.
+        </p>
+      </div>
+      <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-amber-500/10 to-transparent pointer-events-none"></div>
+    </div>
+
+    <!-- Quick Stats Grid -->
+    <div id="stats-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Stat 1 -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+        <div class="flex items-center justify-between text-slate-500">
+          <span class="text-xs font-semibold uppercase tracking-wider">Net Sales (This Month)</span>
+          <span class="material-symbols-outlined text-[20px] text-amber-500">payments</span>
+        </div>
+        <div class="text-2xl font-bold font-mono text-slate-900">₹1,42,850</div>
+        <div class="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+          <span>+24.5% vs last month</span>
+        </div>
+      </div>
+
+      <!-- Stat 2 -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+        <div class="flex items-center justify-between text-slate-500">
+          <span class="text-xs font-semibold uppercase tracking-wider">Saved Fees (0% Cut)</span>
+          <span class="material-symbols-outlined text-[20px] text-emerald-500">savings</span>
+        </div>
+        <div class="text-2xl font-bold font-mono text-emerald-600">₹7,142.50</div>
+        <div class="text-[11px] text-slate-500">Kept 100% in your pocket</div>
+      </div>
+
+      <!-- Stat 3 -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+        <div class="flex items-center justify-between text-slate-500">
+          <span class="text-xs font-semibold uppercase tracking-wider">WhatsApp Orders</span>
+          <span class="material-symbols-outlined text-[20px] text-green-600">chat</span>
+        </div>
+        <div class="text-2xl font-bold font-mono text-slate-900">84 Orders</div>
+        <div class="text-[11px] text-slate-500">1-Tap Direct Checkout</div>
+      </div>
+
+      <!-- Stat 4 -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+        <div class="flex items-center justify-between text-slate-500">
+          <span class="text-xs font-semibold uppercase tracking-wider">Edge SSL & DNS</span>
+          <span class="material-symbols-outlined text-[20px] text-sky-500">dns</span>
+        </div>
+        <div class="text-2xl font-bold font-mono text-slate-900">200 OK</div>
+        <div class="text-[11px] text-emerald-600 font-medium">Wildcard TLS 1.3 Active</div>
+      </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 id="table-title" class="text-base font-bold text-slate-900">Recent Customer Orders</h2>
+          <p id="table-subtitle" class="text-xs text-slate-500">Instant direct payouts to your merchant UPI / Razorpay account</p>
+        </div>
+        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+          Live Sync Active
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider border-b border-slate-100">
+            <tr id="table-head-row">
+              <th class="py-3 px-4">Order ID</th>
+              <th class="py-3 px-4">Customer</th>
+              <th class="py-3 px-4">Items</th>
+              <th class="py-3 px-4">Channel</th>
+              <th class="py-3 px-4">Amount</th>
+              <th class="py-3 px-4">Status</th>
+            </tr>
+          </thead>
+          <tbody id="table-body-rows" class="divide-y divide-slate-100 text-slate-700 font-medium">
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">#GJ-9821</td>
+              <td class="py-3 px-4">Ananya Sharma</td>
+              <td class="py-3 px-4">Heritage Full-Grain Leather Duffel × 1</td>
+              <td class="py-3 px-4 text-green-600 font-semibold">WhatsApp Cart</td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">₹18,500</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Paid Direct</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">#GJ-9820</td>
+              <td class="py-3 px-4">Rohan Deshmukh</td>
+              <td class="py-3 px-4">Minimalist Automatic Sapphire Watch × 1</td>
+              <td class="py-3 px-4 text-slate-700">Online Storefront</td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">₹42,000</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Paid Direct</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">#GJ-9819</td>
+              <td class="py-3 px-4">Pooja Nair</td>
+              <td class="py-3 px-4">Terracotta Linseed Storage Jars × 2</td>
+              <td class="py-3 px-4 text-green-600 font-semibold">WhatsApp Cart</td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">₹740</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Dispatched</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let user = null;
+      try {
+        user = JSON.parse(localStorage.getItem('gojulex_auth_user'));
+      } catch (e) {}
+
+      if (!user) {
+        user = { email: 'demo@gojulex.shop', name: 'Merchant Atelier', role: 'MERCHANT_OWNER' };
+      }
+
+      const roleBadge = document.getElementById('role-badge-title');
+      const headerStoreName = document.getElementById('header-store-name');
+      const headerSubdomain = document.getElementById('header-store-subdomain');
+      const headerStatusBadge = document.getElementById('header-status-badge');
+      const bannerTag = document.getElementById('banner-tag-text');
+      const bannerTitle = document.getElementById('banner-welcome-title');
+      const bannerDesc = document.getElementById('banner-welcome-desc');
+      const statsContainer = document.getElementById('stats-grid-container');
+      const tableTitle = document.getElementById('table-title');
+      const tableSubtitle = document.getElementById('table-subtitle');
+      const tableHead = document.getElementById('table-head-row');
+      const tableBody = document.getElementById('table-body-rows');
+
+      if (user.role === 'USER') {
+        // CUSTOMER VIEW
+        if (roleBadge) roleBadge.textContent = '/ Customer Portal';
+        if (headerStoreName) headerStoreName.textContent = 'Customer Account';
+        if (headerSubdomain) headerSubdomain.textContent = user.email || 'customer@gojulex.com';
+        if (headerStatusBadge) headerStatusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span><span>Verified Customer</span>';
+        if (bannerTag) bannerTag.textContent = 'Shopper Account';
+        if (bannerTitle) bannerTitle.textContent = `Welcome back, ${user.name || 'Customer'}!`;
+        if (bannerDesc) bannerDesc.innerHTML = 'Here is your direct shopping activity, 1-tap WhatsApp order history, and verified tax receipts across merchant boutiques.';
+
+        if (statsContainer) {
+          statsContainer.innerHTML = `
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+              <div class="flex items-center justify-between text-slate-500">
+                <span class="text-xs font-semibold uppercase tracking-wider">Total Purchases</span>
+                <span class="material-symbols-outlined text-[20px] text-amber-500">shopping_bag</span>
+              </div>
+              <div class="text-2xl font-bold font-mono text-slate-900">₹42,740</div>
+              <div class="text-[11px] font-semibold text-emerald-600">3 Orders Total</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+              <div class="flex items-center justify-between text-slate-500">
+                <span class="text-xs font-semibold uppercase tracking-wider">In Transit / Delivery</span>
+                <span class="material-symbols-outlined text-[20px] text-emerald-500">local_shipping</span>
+              </div>
+              <div class="text-2xl font-bold font-mono text-emerald-600">1 Package</div>
+              <div class="text-[11px] text-slate-500">Arriving by Thursday</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+              <div class="flex items-center justify-between text-slate-500">
+                <span class="text-xs font-semibold uppercase tracking-wider">Direct Channel</span>
+                <span class="material-symbols-outlined text-[20px] text-green-600">chat</span>
+              </div>
+              <div class="text-2xl font-bold font-mono text-slate-900">WhatsApp 1-Tap</div>
+              <div class="text-[11px] text-slate-500">Instant Chat Updates</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+              <div class="flex items-center justify-between text-slate-500">
+                <span class="text-xs font-semibold uppercase tracking-wider">Buyer Protection</span>
+                <span class="material-symbols-outlined text-[20px] text-sky-500">verified_user</span>
+              </div>
+              <div class="text-2xl font-bold font-mono text-slate-900">100% Protected</div>
+              <div class="text-[11px] text-emerald-600 font-medium">Direct UPI Settlement</div>
+            </div>
+          `;
+        }
+
+        if (tableTitle) tableTitle.textContent = 'My Orders & Deliveries';
+        if (tableSubtitle) tableSubtitle.textContent = 'Your verified direct orders with tracking and downloadable tax invoices';
+        if (tableHead) {
+          tableHead.innerHTML = `
+            <th class="py-3 px-4">Order ID</th>
+            <th class="py-3 px-4">Boutique Store</th>
+            <th class="py-3 px-4">Items Purchased</th>
+            <th class="py-3 px-4">Payment & Channel</th>
+            <th class="py-3 px-4">Amount</th>
+            <th class="py-3 px-4">Shipment Status</th>
+          `;
+        }
+        if (tableBody) {
+          tableBody.innerHTML = `
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">#GJ-9820</td>
+              <td class="py-3 px-4 font-semibold text-slate-800">Aura Boutique</td>
+              <td class="py-3 px-4">Minimalist Automatic Sapphire Watch × 1</td>
+              <td class="py-3 px-4 text-slate-700">Online Storefront • UPI Direct</td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">₹42,000</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold">Out for Delivery</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">#GJ-9819</td>
+              <td class="py-3 px-4 font-semibold text-slate-800">Terravita Clay</td>
+              <td class="py-3 px-4">Terracotta Linseed Storage Jars × 2</td>
+              <td class="py-3 px-4 text-green-600 font-semibold">WhatsApp 1-Tap Cart</td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">₹740</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Delivered ✓</span></td>
+            </tr>
+          `;
+        }
+      } else if (user.role === 'SUPER_ADMIN') {
+        // SUPER ADMIN VIEW
+        if (roleBadge) roleBadge.textContent = '/ Master Platform Super Admin';
+        if (headerStoreName) headerStoreName.textContent = 'Platform Master Console';
+        if (headerSubdomain) headerSubdomain.textContent = user.email || 'admin@gojulex.com';
+        if (headerStatusBadge) headerStatusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>Master Admin</span>';
+        if (bannerTag) bannerTag.textContent = 'Multi-Tenant Master Control';
+        if (bannerTitle) bannerTitle.textContent = `Welcome back, ${user.name || 'Super Admin'}!`;
+        if (bannerDesc) bannerDesc.innerHTML = 'Global supervisory console managing <strong>128 active sovereign merchant tenants</strong>, platform GMV, and 0% direct commission routing.';
+      } else {
+        // MERCHANT OWNER VIEW
+        if (bannerTitle) bannerTitle.textContent = `Welcome back, ${user.name || 'Merchant Atelier'}!`;
+        if (headerSubdomain) headerSubdomain.textContent = (user.email ? user.email.split('@')[0] : 'auraboutique') + '.gojulex.shop';
+      }
+    });
+  </script>
+</body>
+</html>

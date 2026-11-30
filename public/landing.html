@@ -163,6 +163,7 @@
 <!-- Authentic WebGL 2 corridor shader, sovereign collection cards on walls,   -->
 <!-- and daylight doorway portal framing the Gojulex platform!                 -->
 <!-- ========================================================================= -->
+
 <div id="hallway-container"></div>
 
 <!-- ========================================================================= -->
@@ -214,7 +215,12 @@
           <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 bg-white px-1 py-0.5 rounded border border-slate-200">⌘K</span>
         </div>
 
-        <a class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-xs transition-colors whitespace-nowrap" href="/admin/login">
+        <a class="px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-full flex items-center gap-1.5 transition-colors whitespace-nowrap border border-slate-200 sm:border-transparent" href="/admin/login" title="Merchant Sign In">
+          <span class="material-symbols-outlined text-[16px] text-amber-500">login</span>
+          <span>Sign In</span>
+        </a>
+
+        <a class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-xs transition-colors whitespace-nowrap" href="/admin/login?mode=signup">
           <span>Deploy Store</span>
           <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
         </a>
@@ -1894,8 +1900,12 @@
     const toast = document.getElementById('simulator-claim-toast');
     const msg = document.getElementById('simulator-toast-msg');
     if (input && toast && msg) {
-      msg.textContent = 'Handle "' + input.value.trim() + '.gojulex.shop" reserved successfully! Redirecting to setup...';
+      const handle = input.value.trim();
+      msg.textContent = 'Handle "' + handle + '.gojulex.shop" reserved successfully! Redirecting to setup...';
       toast.classList.remove('hidden');
+      setTimeout(() => {
+        window.location.href = '/admin/login?mode=signup&store=' + encodeURIComponent(handle);
+      }, 900);
     }
   }
 
