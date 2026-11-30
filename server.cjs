@@ -29,6 +29,8 @@ function createRequestHandler() {
       reqPath = '/index.html';
     } else if (reqPath === '/admin/login' || reqPath === '/login' || reqPath === '/admin') {
       reqPath = '/admin/login.html';
+    } else if (reqPath === '/admin/dashboard' || reqPath === '/dashboard') {
+      reqPath = '/admin/dashboard.html';
     }
 
     const filePath = path.normalize(path.join(PUBLIC_DIR, reqPath));
