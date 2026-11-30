@@ -19,32 +19,15 @@ const fallbackAvatar = (name, email) =>
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(() => {
     try {
-      const adminProfileRaw = localStorage.getItem('gojulex_super_admin_profile');
-      if (adminProfileRaw) {
-        const parsed = JSON.parse(adminProfileRaw);
-        if (parsed?.name && !parsed.name.includes('Eleanor') && !parsed.name.includes('Aditya') && !parsed.name.includes('Rajesh')) {
-          return {
-            ...SUPER_ADMIN_CREDENTIALS,
-            name: parsed.name,
-            email: parsed.email || SUPER_ADMIN_CREDENTIALS.email,
-            avatar: parsed.avatarUrl || fallbackAvatar(parsed.name, parsed.email)
-          };
-        }
-      }
-
       const saved = localStorage.getItem('gojulex_auth_user');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed?.name?.includes('Eleanor') || parsed?.name?.includes('Aditya') || parsed?.name?.includes('Rajesh')) {
-          return { ...SUPER_ADMIN_CREDENTIALS, avatar: fallbackAvatar(SUPER_ADMIN_CREDENTIALS.name, SUPER_ADMIN_CREDENTIALS.email) };
-        }
-        return parsed;
-      }
+      if (saved) return JSON.parse(saved);
     } catch (e) {
       // Corrupted session data — treat as logged out, never auto-elevate
       return null;
     }
-    // No saved session — logged out (must sign in; no auto Super Admin)
+    // No saved session — logged out. The database is the single source of
+    // truth: sign-in always goes through the API and /auth/me re-validates
+    // the token on load (refreshSession purges stale sessions on 401).
     return null;
   });
 
@@ -73,6 +56,17 @@ export const AuthProvider = ({ children }) => {
       const res = await api.auth.me();
       // Ignore a late response that lands after a logout.
       const stillSignedIn = localStorage.getItem('gojulex_jwt_token') || localStorage.getItem('chronos_jwt_token');
+      if (!stillSignedIn) return;
+      // Expired/revoked token: purge the stale session so the app returns to
+      // the sign-in screen instead of looping 401s behind a cached persona.
+      if (res?.status === 401) {
+        logout();
+        try {
+          localStorage.removeItem('gojulex_auth_user');
+          localStorage.removeItem('gojulex_super_admin_profile');
+        } catch {}
+        return;
+      }
       if (!res?.success || !res?.user || !stillSignedIn) return;
       setCurrentUser({
         ...res.user,

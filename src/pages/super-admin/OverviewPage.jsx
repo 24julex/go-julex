@@ -186,7 +186,13 @@ export const OverviewPage = () => {
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black font-mono" style={{ color: 'var(--text-primary)' }}>
-              ₹{((metrics?.totalPlatformGMV ?? 0) / 10000000).toFixed(2)} Cr
+              {(() => {
+                const gmv = metrics?.totalPlatformGMV ?? 0;
+                // Show "Cr" only from one crore up — "₹0.00 Cr" reads wrong.
+                return gmv >= 10000000
+                  ? `₹${(gmv / 10000000).toFixed(2)} Cr`
+                  : `₹${gmv.toLocaleString('en-IN')}`;
+              })()}
             </span>
             <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>({(metrics?.totalPlatformOrders ?? 0)} Orders)</span>
           </div>

@@ -19,8 +19,10 @@ async function request(endpoint, options = {}) {
 
   try {
     const res = await fetch(`${API_BASE_URL}${endpoint}`, config);
-    const data = await res.json();
-    return data;
+    let data = {};
+    try { data = await res.json(); } catch { /* non-JSON body (proxy error page etc.) */ }
+    // Status rides along so callers can react to 401/403/429 specifically.
+    return { ...data, status: res.status };
   } catch (error) {
     console.error(`API error on ${endpoint}:`, error);
     return { success: false, message: error.message || 'Network connection error.' };
