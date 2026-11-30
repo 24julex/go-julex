@@ -147,6 +147,17 @@ export const WelcomeStoreCard = ({ storeData, onDone }) => {
           >
             {saving ? 'Saving…' : 'Get Started'}
           </button>
+          {/* Escapable: this overlay covers the whole console — a merchant must
+              always be able to reach Sign Out and the rest of the dashboard. */}
+          <button
+            onClick={() => {
+              try { localStorage.setItem('gojulex_welcome_card_done', '1'); } catch {}
+              onDone && onDone();
+            }}
+            className="w-full pt-2 text-[11px] font-bold text-[#8C7654] hover:text-[#B87309] cursor-pointer transition"
+          >
+            Skip for now →
+          </button>
         </div>
       </div>
     </div>

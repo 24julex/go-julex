@@ -318,6 +318,10 @@ export const AuthProvider = ({ children }) => {
     try {
       localStorage.removeItem('gojulex_auth_user');
       localStorage.removeItem('gojulex_jwt_token');
+      // Legacy session key: the auth bootstrap still honors it as a fallback
+      // (AuthContext/api.js read gojulex || chronos), so leaving it behind
+      // would sign the user straight back in after a logout.
+      localStorage.removeItem('chronos_jwt_token');
       localStorage.removeItem('gojulex_impersonated_tenant');
       localStorage.removeItem('gojulex_merchant_store_id');
     } catch {}
