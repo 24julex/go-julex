@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#FAF8F5]">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Merchant Atelier — Gojulex Sovereign Commerce</title>
+  <meta name="description" content="Sign in to your Gojulex merchant atelier portal. 0% platform commission, sovereign custom domains, and instant WhatsApp checkouts."/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#D88914',
+              amber: '#B87309',
+              dark: '#0F172A',
+              subtle: '#FAF8F5'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined' !important;
+      font-weight: normal;
+      font-style: normal;
+      font-size: inherit;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+    .bg-grid-pattern {
+      background-image: radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .ambient-glow {
+      background: radial-gradient(circle at 50% -10%, rgba(216, 137, 20, 0.08) 0%, rgba(216, 137, 20, 0.02) 40%, transparent 70%);
+    }
+  </style>
+</head>
+<body class="min-h-full font-sans text-slate-800 antialiased bg-[#FAF8F5] flex flex-col relative selection:bg-amber-100 selection:text-amber-900 overflow-x-hidden">
+
+  <!-- Ambient Light Background -->
+  <div class="fixed inset-0 ambient-glow pointer-events-none"></div>
+  <div class="fixed inset-0 bg-grid-pattern pointer-events-none opacity-80"></div>
+
+  <!-- Top Minimalist Bar -->
+  <header class="relative z-10 w-full border-b border-slate-200/60 bg-white/70 backdrop-blur-md shrink-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 group transition-opacity hover:opacity-85">
+        <img src="/images/go-julex-logo.png" alt="Gojulex Logo" class="h-7 w-auto object-contain" style="max-height: 28px;"/>
+        <span class="text-xs font-semibold text-slate-400 group-hover:text-slate-600 transition-colors">/ Atelier Portal</span>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/60 text-emerald-700 text-[11px] font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Edge Router 200 OK</span>
+        </div>
+        <a href="/" class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors px-2.5 py-1 rounded-lg hover:bg-slate-100/70">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span>Back to Storefront</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Centered -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-6 sm:py-8">
+    <div class="w-full max-w-[420px] my-auto">
+      
+      <!-- Minimalist Card Container -->
+      <div class="bg-white/95 backdrop-blur-xl border border-slate-200/80 rounded-3xl p-6 sm:p-7 shadow-[0_20px_45px_-12px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.03)] transition-all">
+        
+        <!-- Header Section -->
+        <div class="text-center mb-5">
+          <div class="inline-flex items-center justify-center px-3 py-1.5 mb-2.5 rounded-2xl bg-slate-50 border border-slate-100 shadow-xs">
+            <img src="/images/go-julex-logo.png" alt="Gojulex Logo" class="h-8 w-auto object-contain" style="max-height: 32px;"/>
+          </div>
+          <h1 class="text-xl sm:text-[22px] font-bold font-display text-slate-900 tracking-tight">Merchant Atelier</h1>
+          <p id="portal-subtitle" class="text-xs text-slate-500 font-medium mt-1">Sign in to manage your sovereign store & instant payouts</p>
+        </div>
+
+        <!-- Segmented Mode Pill Switcher -->
+        <div class="grid grid-cols-2 p-1 mb-5 rounded-xl bg-slate-100/80 border border-slate-200/50 text-xs font-semibold">
+          <button id="tab-signin" type="button" onclick="switchMode('signin')" class="py-2 rounded-lg transition-all duration-150 flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-xs cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">login</span>
+            <span>Sign In</span>
+          </button>
+          <button id="tab-signup" type="button" onclick="switchMode('signup')" class="py-2 rounded-lg transition-all duration-150 flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-900 cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">storefront</span>
+            <span>Create Store</span>
+          </button>
+        </div>
+
+        <!-- Feedback Alert Banner -->
+        <div id="auth-alert" class="hidden mb-4 p-2.5 rounded-xl border text-xs font-medium flex items-center gap-2 transition-all">
+          <span id="alert-icon" class="material-symbols-outlined text-[16px] shrink-0"></span>
+          <span id="alert-text"></span>
+        </div>
+
+        <!-- SIGN IN FORM -->
+        <form id="form-signin" onsubmit="handleSignIn(event)" class="space-y-4">
+          <!-- Email Input -->
+          <div class="space-y-1.5">
+            <label for="signin-email" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Merchant Email</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">mail</span>
+              <input id="signin-email" type="email" required autocomplete="username" placeholder="merchant@yourbrand.in"
+                class="w-full h-11 pl-11 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 text-xs text-slate-900 placeholder:text-slate-400 transition-all outline-hidden"/>
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="signin-password" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Password</label>
+              <button type="button" onclick="openForgotPassword()" class="text-[11px] font-semibold text-amber-600 hover:text-amber-700 hover:underline transition-colors cursor-pointer">
+                Forgot password?
+              </button>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">lock</span>
+              <input id="signin-password" type="password" required autocomplete="current-password" placeholder="••••••••••••"
+                class="w-full h-11 pl-11 pr-10 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 text-xs text-slate-900 placeholder:text-slate-400 transition-all outline-hidden"/>
+              <button type="button" onclick="togglePasswordVisibility('signin-password', this)" class="absolute right-3 p-1 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer" title="Toggle password visibility">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember & Demo Helper Row -->
+          <div class="flex items-center justify-between pt-0.5 text-xs">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-600 hover:text-slate-900 text-xs">
+              <input id="remember-me" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-slate-900 focus:ring-amber-500/20"/>
+              <span>Remember 30 days</span>
+            </label>
+            <button type="button" onclick="fillDemoCredentials()" class="inline-flex items-center gap-1 font-semibold text-slate-500 hover:text-amber-600 bg-slate-100 hover:bg-amber-50 px-2 py-0.5 rounded-md transition-colors cursor-pointer text-[11px]" title="Click to fill demo merchant account">
+              <span class="material-symbols-outlined text-[13px] text-amber-500">bolt</span>
+              <span>Demo Fill</span>
+            </button>
+          </div>
+
+          <!-- Primary Submit CTA -->
+          <button id="btn-submit-signin" type="submit" class="w-full h-11 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-xs tracking-wide flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer group">
+            <span id="btn-text-signin">Enter Atelier Dashboard</span>
+            <span id="btn-icon-signin" class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+          </button>
+
+          <!-- Divider -->
+          <div class="relative my-3.5">
+            <div class="absolute inset-0 flex items-center">
+              <div class="w-full border-t border-slate-200"></div>
+            </div>
+            <div class="relative flex justify-center text-[10px] uppercase font-bold tracking-widest">
+              <span class="bg-white px-2.5 text-slate-400">Or continue with</span>
+            </div>
+          </div>
+
+          <!-- OAuth Google & Passkey Row -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="handleGoogleSignIn()" class="h-10 px-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/80 text-slate-700 text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+              <span>Google</span>
+            </button>
+
+            <button type="button" onclick="handlePasskeySignIn()" class="h-10 px-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/80 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer">
+              <span class="material-symbols-outlined text-[17px] text-slate-600">fingerprint</span>
+              <span>Passkey</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- CREATE STORE FORM -->
+        <form id="form-signup" onsubmit="handleSignUp(event)" class="space-y-3.5 hidden">
+          <!-- Full Name -->
+          <div class="space-y-1">
+            <label for="signup-name" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Full Name</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">person</span>
+              <input id="signup-name" type="text" required placeholder="Elena Vance"
+                class="w-full h-11 pl-11 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 text-xs text-slate-900 placeholder:text-slate-400 transition-all outline-hidden"/>
+            </div>
+          </div>
+
+          <!-- Business Email -->
+          <div class="space-y-1">
+            <label for="signup-email" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Business Email</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">mail</span>
+              <input id="signup-email" type="email" required placeholder="founder@yourbrand.in"
+                class="w-full h-11 pl-11 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 text-xs text-slate-900 placeholder:text-slate-400 transition-all outline-hidden"/>
+            </div>
+          </div>
+
+          <!-- Store Name & Subdomain Preview -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <label for="signup-store" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Store Name & Handle</label>
+              <span id="handle-badge" class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">0% Commission Ready</span>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">storefront</span>
+              <input id="signup-store" type="text" required oninput="updateSubdomainPreview(this.value)" placeholder="Aura Boutique"
+                class="w-full h-11 pl-11 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 text-xs text-slate-900 placeholder:text-slate-400 transition-all outline-hidden"/>
+            </div>
+            <p class="text-[10px] text-slate-400 font-mono flex items-center gap-0.5 pl-1 pt-0.5">
+              <span>https://</span><span id="preview-subdomain" class="font-bold text-slate-700">auraboutique</span><span>.gojulex.shop</span>
+            </p>
+          </div>
+
+          <!-- Password -->
+          <div class="space-y-1">
+            <label for="signup-password" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">Create Password</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">lock</span>
+              <input id="signup-password" type="password" required minlength="8" placeholder="At least 8 characters" oninput="checkPasswordStrength(this.value)"
+                class="w-full h-11 pl-11 pr-10 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 text-xs text-slate-900 placeholder:text-slate-400 transition-all outline-hidden"/>
+              <button type="button" onclick="togglePasswordVisibility('signup-password', this)" class="absolute right-3 p-1 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer" title="Toggle password visibility">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+            <!-- Minimal strength bar -->
+            <div class="flex items-center gap-1 pt-1">
+              <div id="str-1" class="h-1 flex-1 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str-2" class="h-1 flex-1 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str-3" class="h-1 flex-1 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str-4" class="h-1 flex-1 rounded-full bg-slate-200 transition-colors"></div>
+            </div>
+          </div>
+
+          <!-- Terms agreement -->
+          <p class="text-[10px] text-slate-500 text-center leading-relaxed pt-0.5">
+            By creating an atelier, you retain <strong class="text-slate-800">100% of revenue</strong> with 0% platform take rates.
+          </p>
+
+          <!-- Primary Submit CTA -->
+          <button id="btn-submit-signup" type="submit" class="w-full h-11 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-xs tracking-wide flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer group">
+            <span id="btn-text-signup">Launch Sovereign Store</span>
+            <span id="btn-icon-signup" class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Trust Badges Footer -->
+        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+          <div class="flex items-center gap-1.5 font-medium text-slate-500">
+            <span class="material-symbols-outlined text-[14px] text-emerald-600">verified_user</span>
+            <span>256-Bit SSL Wildcard</span>
+          </div>
+          <div class="flex items-center gap-1.5 font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/50">
+            <span class="material-symbols-outlined text-[14px] text-amber-600">monetization_on</span>
+            <span>0% Commission</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Assistance Footer Link -->
+      <div class="text-center mt-4 text-xs text-slate-500">
+        <span>Need setup assistance? </span>
+        <a href="https://wa.me/919940415353?text=Hi%20Gojulex%2C%20I%20need%20help%20with%20Merchant%20Admin%20Login" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-amber-600 transition-colors inline-flex items-center gap-1">
+          <span>Chat on WhatsApp</span>
+          <span class="material-symbols-outlined text-[12px]">open_in_new</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div id="modal-forgot" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+    <div class="w-full max-w-sm bg-white rounded-2xl p-6 border border-slate-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900">Reset Atelier Password</h3>
+        <button type="button" onclick="closeForgotPassword()" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 leading-relaxed">
+        Enter your registered merchant email address. We'll transmit an instant OTP recovery link directly to your inbox.
+      </p>
+      <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-3">
+        <div class="space-y-1">
+          <label for="forgot-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Email Address</label>
+          <input id="forgot-email" type="email" required placeholder="merchant@yourbrand.in" class="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:bg-white focus:border-amber-500 outline-hidden"/>
+        </div>
+        <button type="submit" class="w-full h-10 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+          <span>Send Recovery Code</span>
+          <span class="material-symbols-outlined text-[15px]">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT FOR CARD INTERACTIONS -->
+  <script>
+    let currentMode = 'signin';
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const btnSignin = document.getElementById('tab-signin');
+      const btnSignup = document.getElementById('tab-signup');
+      const formSignin = document.getElementById('form-signin');
+      const formSignup = document.getElementById('form-signup');
+      const subtitle = document.getElementById('portal-subtitle');
+      const alertBox = document.getElementById('auth-alert');
+      alertBox.classList.add('hidden');
+
+      if (mode === 'signin') {
+        btnSignin.className = "py-2 rounded-lg transition-all duration-150 flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-xs cursor-pointer";
+        btnSignup.className = "py-2 rounded-lg transition-all duration-150 flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-900 cursor-pointer";
+        formSignin.classList.remove('hidden');
+        formSignup.classList.add('hidden');
+        subtitle.textContent = "Sign in to manage your sovereign store & instant payouts";
+      } else {
+        btnSignup.className = "py-2 rounded-lg transition-all duration-150 flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-xs cursor-pointer";
+        btnSignin.className = "py-2 rounded-lg transition-all duration-150 flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-900 cursor-pointer";
+        formSignin.classList.add('hidden');
+        formSignup.classList.remove('hidden');
+        subtitle.textContent = "Launch your 0% commission direct-to-consumer store";
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function showAlert(type, message) {
+      const alertBox = document.getElementById('auth-alert');
+      const alertIcon = document.getElementById('alert-icon');
+      const alertText = document.getElementById('alert-text');
+      
+      alertBox.className = "mb-4 p-2.5 rounded-xl border text-xs font-medium flex items-center gap-2 transition-all";
+      if (type === 'error') {
+        alertBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+        alertIcon.textContent = 'error';
+        alertIcon.className = "material-symbols-outlined text-[16px] text-rose-600 shrink-0";
+      } else if (type === 'success') {
+        alertBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        alertIcon.textContent = 'check_circle';
+        alertIcon.className = "material-symbols-outlined text-[16px] text-emerald-600 shrink-0";
+      } else {
+        alertBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        alertIcon.textContent = 'info';
+        alertIcon.className = "material-symbols-outlined text-[16px] text-amber-600 shrink-0";
+      }
+      alertText.textContent = message;
+      alertBox.classList.remove('hidden');
+    }
+
+    function fillDemoCredentials() {
+      document.getElementById('signin-email').value = "demo@gojulex.shop";
+      document.getElementById('signin-password').value = "MerchantPass2026!";
+      showAlert('info', "Demo credentials populated: demo@gojulex.shop");
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('signin-email').value.trim();
+      const password = document.getElementById('signin-password').value;
+      const btn = document.getElementById('btn-submit-signin');
+      const btnText = document.getElementById('btn-text-signin');
+      const btnIcon = document.getElementById('btn-icon-signin');
+
+      btnText.textContent = "Authenticating...";
+      btnIcon.textContent = "sync";
+      btnIcon.classList.add('animate-spin');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btnText.textContent = "Entering Atelier...";
+        btnIcon.textContent = "check";
+        btnIcon.classList.remove('animate-spin');
+        showAlert('success', `Welcome back, ${email.split('@')[0]}! Redirecting to sovereign dashboard...`);
+        
+        setTimeout(() => {
+          window.location.href = "/#pricing";
+        }, 1200);
+      }, 900);
+    }
+
+    function updateSubdomainPreview(val) {
+      const clean = val.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const preview = document.getElementById('preview-subdomain');
+      preview.textContent = clean || 'yourbrand';
+    }
+
+    function checkPasswordStrength(val) {
+      const bars = [document.getElementById('str-1'), document.getElementById('str-2'), document.getElementById('str-3'), document.getElementById('str-4')];
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      bars.forEach((b, i) => {
+        if (i < score) {
+          b.className = "h-1 flex-1 rounded-full transition-colors " + (score <= 1 ? "bg-rose-500" : score <= 2 ? "bg-amber-500" : "bg-emerald-500");
+        } else {
+          b.className = "h-1 flex-1 rounded-full bg-slate-200 transition-colors";
+        }
+      });
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const store = document.getElementById('signup-store').value.trim();
+      const btn = document.getElementById('btn-submit-signup');
+      const btnText = document.getElementById('btn-text-signup');
+      const btnIcon = document.getElementById('btn-icon-signup');
+
+      btnText.textContent = "Provisioning Storefront...";
+      btnIcon.textContent = "sync";
+      btnIcon.classList.add('animate-spin');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btnText.textContent = "Store Live!";
+        btnIcon.textContent = "check";
+        btnIcon.classList.remove('animate-spin');
+        showAlert('success', `Atelier "${store}" provisioned with 0% commission & SSL Wildcard!`);
+        setTimeout(() => {
+          window.location.href = "/#pricing";
+        }, 1400);
+      }, 1000);
+    }
+
+    function handleGoogleSignIn() {
+      showAlert('info', "Connecting to Google Sovereign SSO OAuth...");
+      setTimeout(() => {
+        showAlert('success', "Google authenticated! Redirecting to your merchant dashboard...");
+        setTimeout(() => { window.location.href = "/#pricing"; }, 1000);
+      }, 800);
+    }
+
+    function handlePasskeySignIn() {
+      showAlert('info', "Requesting WebAuthn biometric passkey prompt...");
+      setTimeout(() => {
+        showAlert('success', "Biometric identity verified securely.");
+        setTimeout(() => { window.location.href = "/#pricing"; }, 1000);
+      }, 800);
+    }
+
+    function openForgotPassword() {
+      document.getElementById('modal-forgot').classList.remove('hidden');
+    }
+
+    function closeForgotPassword() {
+      document.getElementById('modal-forgot').classList.add('hidden');
+    }
+
+    function handleForgotPasswordSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('forgot-email').value.trim();
+      closeForgotPassword();
+      showAlert('success', `Verification link sent to ${email}. Check your inbox.`);
+    }
+  </script>
+</body>
+</html>

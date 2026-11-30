@@ -29,3 +29,32 @@ Thumbs.db
 .eslintcache
 .vite/
 settings-live.png
+
+# --- Local scratch: one-off capture/verify scripts, screenshots, extracted demos ---
+# These live only in the local workspace; they are not part of the platform.
+/*.jpg
+/live_bundle.js
+/card_component_fn.txt
+/build_rolodex.py
+/capture_*.js
+/check_*.js
+/clean_*.js
+/debug_*.js
+/expanding_deck_*.js
+/extract*.js
+/find_*.js
+/generate_*.js
+/get_*.js
+/inspect_*.js
+/parse_*.js
+/print_*.js
+/read_*.js
+/regenerate_*.js
+/rolodex*.js
+/scratch_*.js
+/service_card_*.js
+/take_*.js
+/tessitura*.js
+/test_*.html
+/update_*.js
+/verify_*.js

@@ -64,9 +64,26 @@ API tests need a running server with an isolated seeded database. Do not run the
 5. Replace remaining local-only channel, theme, and platform-admin workflows with persisted APIs. Add monitoring, backups, recovery drills, and deployment-specific CORS/HTTPS settings.
 6. Add end-to-end tests for checkout, admin operations, accessibility, and mobile devices. The current production bundle is large and should be split before growth.
 
+## Landing page (Gojulex hallway UI)
+
+The site root `/` shows the standalone **Gojulex landing** (WebGL hallway hero + marketplace
+simulator), not the React SPA. It exists in two served forms:
+
+- `index.html` at the repo root — served at `/` by the lightweight static server (`npm start`, which
+  runs `node server.cjs`, port 3001). Use this to preview the landing without installing anything.
+- `public/landing.html` — served at `/` by nginx in Docker (see `nginx.conf`, `location = /`).
+  Every other URL is the React SPA (shell: `app.html`, entry `src/main.jsx`); SPA routes like
+  `/admin/login` still work from the landing's CTAs.
+
+Landing assets (`hallway.js`, `styles.css`, `rough-notation.iife.js`, `favicon.png`, `images/`)
+are duplicated in the repo root (for the static server) **and** in `public/` (for nginx). When you
+edit the landing or its assets, update both copies — nothing syncs them automatically.
+
 ## Layout
 
 - `src/`: React customer, merchant, and platform admin interfaces
 - `server/src/routes/`: API routes
 - `server/prisma/schema.prisma`: data model
 - `docker-compose.yml`: local container deployment
+- `index.html` + `public/landing.html`: the Gojulex landing page (see section above)
+

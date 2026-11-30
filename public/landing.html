@@ -1,16 +1,22 @@
 <!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Gojulex — Modern Sovereign Storefront Platform</title>
+  <meta name="description" content="Explore high-converting storefront components, themes, 1-tap WhatsApp checkouts, and edge DNS blocks engineered for modern brands."/>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&amp;family=Outfit:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 
-<html class="scroll-smooth" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Gojulex — Simple, Affordable &amp; Transparent Pricing</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
+  <!-- Pre-compiled styles for immediate, rock-solid paint without FOUC -->
+  <link rel="stylesheet" href="styles.css"/>
+
+  <!-- Tailwind Configuration (must be declared before Play CDN script) -->
+  <script>
+    tailwind = {
       darkMode: "class",
       theme: {
         extend: {
@@ -18,967 +24,1486 @@
             brand: {
               gold: "#D88914",
               amber: "#B87309",
-              light: "#FFF9ED",
-              cream: "#FDF3E1",
-              soft: "#FAF0DD",
+              light: "#FFFDF9",
+              cream: "#FBF7EF",
+              soft: "#F5EFE6",
               accent: "#F5A623",
-              dark: "#1F1608",
-              brown: "#3C2607"
+              dark: "#0F172A",
+              brown: "#33220E"
             }
           },
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
             display: ['Outfit', 'sans-serif'],
-            script: ['Caveat', 'cursive']
+            script: ['Caveat', 'cursive'],
+            mono: ['JetBrains Mono', 'monospace']
           },
           boxShadow: {
-            'glass': '0 20px 40px -15px rgba(216, 137, 20, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.95)',
-            'glass-gold': '0 25px 50px -12px rgba(216, 137, 20, 0.28), 0 0 0 1.5px rgba(245, 166, 35, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.8)',
-            'floating-device': '0 30px 70px -15px rgba(216, 137, 20, 0.28), 0 15px 35px -5px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.95)',
-            'floating-badge': '0 12px 28px -6px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 2px rgba(255, 255, 255, 0.95)'
+            'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
+            'card': '0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02)',
+            'card-hover': '0 20px 35px -5px rgba(15, 23, 42, 0.08), 0 8px 16px -4px rgba(15, 23, 42, 0.03)',
+            'floating-device': '0 25px 60px -15px rgba(15, 23, 42, 0.18), 0 10px 25px -5px rgba(0, 0, 0, 0.08)'
           }
         }
       }
     };
   </script>
-<style>
-    /* Filled Glassmorphism custom styling */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 20px 45px -15px rgba(216, 137, 20, 0.14), 0 0 0 1px rgba(235, 175, 75, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <style>
+    /* Material Symbols Outlined Icon Stabilization: Zero text flash, zero layout shift */
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined' !important;
+      font-weight: normal;
+      font-style: normal;
+      font-size: inherit;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      width: 1em !important;
+      height: 1em !important;
+      max-width: 1em;
+      max-height: 1em;
+      overflow: hidden !important;
+      vertical-align: middle;
+      flex-shrink: 0;
+      box-sizing: content-box;
     }
-    .glass-card-popular {
-      background: linear-gradient(180deg, rgba(255, 252, 243, 0.94) 0%, rgba(255, 245, 226, 0.88) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 2px solid rgba(232, 160, 43, 0.7);
-      box-shadow: 0 32px 64px -12px rgba(216, 137, 20, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+
+    /* Framer Marketplace Service Card UI (Authentic from https://framer.com/m/Service-Card-UI-L8FDiL.js) */
+    .framer-card {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      background: #FFFFFF;
     }
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+    .framer-service-card {
+      position: relative;
+      background-color: #FFFFFF;
+      border-radius: 25px;
+      padding: 42px 14px 14px 14px;
+      box-shadow: 
+        0.38px 0.62px 1.02px -0.35px rgba(0, 0, 0, 0.05), 
+        1.05px 1.70px 2.79px -0.70px rgba(0, 0, 0, 0.06), 
+        2.30px 3.72px 6.13px -1.05px rgba(0, 0, 0, 0.07), 
+        5.11px 8.26px 13.60px -1.40px rgba(0, 0, 0, 0.09), 
+        13px 21px 34.58px -1.75px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: visible;
     }
-    .gold-gradient-btn {
-      background: linear-gradient(180deg, #F7BA35 0%, #E29315 50%, #C77502 100%);
-      box-shadow: 0 8px 24px rgba(216, 137, 20, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-      transition: all 0.25s ease;
+    .framer-service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 
+        0.5px 0.8px 1.5px -0.35px rgba(0, 0, 0, 0.07), 
+        1.5px 2.2px 3.5px -0.70px rgba(0, 0, 0, 0.08), 
+        3.2px 4.8px 8.2px -1.05px rgba(0, 0, 0, 0.10), 
+        7.5px 11.2px 18.5px -1.40px rgba(0, 0, 0, 0.13), 
+        18px 27px 44px -1.75px rgba(0, 0, 0, 0.18);
+      border-color: #CBD5E1;
     }
-    .gold-gradient-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(216, 137, 20, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    .framer-service-pin {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52px;
+      height: 44px;
+      z-index: 20;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.14));
     }
-    .floating-chip {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 16px 32px -8px rgba(184, 115, 9, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
-      animation: floatBadge 4s ease-in-out infinite alternate;
+    .framer-inside-content {
+      border-radius: 16px;
+      padding: 14px 14px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
     }
-    .floating-chip-reverse {
-      animation: floatBadgeReverse 4.5s ease-in-out infinite alternate;
+
+    /* Custom range slider */
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0F172A;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease;
     }
-    @keyframes floatBadge {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(-8px); }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
     }
-    @keyframes floatBadgeReverse {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(8px); }
+
+    .text-stroke {
+      -webkit-text-stroke: 1.5px #0F172A;
+      color: transparent;
     }
   </style>
-<meta content="web_standard" name="shell-type"/></head>
-<body class="bg-gradient-to-b from-[#FFF9ED] via-[#FDF3E1] to-[#FAF0DD] text-[#2C2112] font-sans antialiased selection:bg-[#F5A623]/30 min-h-screen relative overflow-x-hidden">
-<!-- Background Radiant Glowing Orbs (Atmosphere) -->
-<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-<div class="absolute -top-32 -left-32 w-[650px] h-[650px] rounded-full bg-gradient-to-br from-[#FFE3A8]/60 via-[#FDD383]/40 to-transparent blur-3xl"></div>
-<div class="absolute top-[28%] -right-40 w-[700px] h-[700px] rounded-full bg-gradient-to-bl from-[#F6BA47]/30 via-[#FFE8B8]/40 to-transparent blur-3xl"></div>
-<div class="absolute top-[65%] left-[10%] w-[580px] h-[580px] rounded-full bg-gradient-to-tr from-[#FFDFA3]/40 via-[#FDF0D0]/50 to-transparent blur-3xl"></div>
-<div class="absolute -bottom-40 right-[15%] w-[750px] h-[750px] rounded-full bg-gradient-to-t from-[#F8C663]/30 via-[#FFF1D6]/40 to-transparent blur-3xl"></div>
-</div>
-<!-- Top Floating Header -->
-<header class="fixed top-0 left-0 right-0 w-full z-50 px-4 sm:px-8 py-3.5 transition-all">
-<div class="max-w-7xl mx-auto glass-card rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
-<!-- Brand Logo & Slogan Pill -->
-<div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
-<a class="flex items-center gap-2 group" href="#">
-<img alt="Gojulex Logo" class="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/AEtjO1UgfzHwKeGwt1JLDfuy5vzER5eDr3N2yIDnjkxNcxxtw7zB6PEoGznnCjV_XEIT0A38n86WKXQjxZN5OTUFK6yCYMetHhkGsHinj09TM8FeZF4M8nFaZOufclHfAUgfTJalRQhuaacuwL2d0fM7Ti5WPrjRclaDkwv50eSAJLFYQxPzIw_VF8VyZbBq66M-re7sJPU7B6LDVbiUB_pqY0NXbt0A6SOaF0Kh0wq-YxBW3UpSZT01Gwsh8LSm"/>
-</a>
-<div class="hidden xl:flex flex-col border-l border-brand-amber/20 pl-3">
-<span class="text-[10px] tracking-wider uppercase font-bold text-brand-amber">Bigger Ideas • Brighter Businesses Together</span>
-<span class="text-[11px] font-semibold text-brand-brown/80">For Growing Brands &amp; Modern Store Owners</span>
-</div>
-</div>
-<!-- Navigation Links -->
-<nav class="hidden lg:flex items-center gap-6 xl:gap-8">
-<a class="font-semibold text-sm text-[#4E391A] hover:text-brand-amber transition-colors flex items-center gap-1" href="#pricing-plans">
-<span>Transparent Pricing</span>
-<span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-brand-gold/15 text-brand-amber">0% Fee</span>
-</a>
-<a class="font-semibold text-sm text-[#4E391A] hover:text-brand-amber transition-colors" href="#simulation-stage">Store Showcase</a>
-<a class="font-semibold text-sm text-[#4E391A] hover:text-brand-amber transition-colors" href="#template-studio">Platform Features</a>
-<a class="font-semibold text-sm text-[#4E391A] hover:text-brand-amber transition-colors" href="#dns-guide">Custom Domains</a>
-<a class="font-semibold text-sm text-green-700 hover:text-green-800 transition-colors flex items-center gap-1.5 bg-green-50/80 px-2.5 py-1 rounded-full border border-green-200" href="https://wa.me/919940415353" target="_blank">
-<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-<span>WhatsApp Help</span>
-</a>
-</nav>
-<!-- CTA Cluster -->
-<div class="flex items-center gap-3">
-<a class="gold-gradient-btn text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap shadow-md" href="/admin/login">
-<span>Start Store Today</span>
-<span class="material-symbols-outlined text-[17px]">arrow_forward</span>
-</a>
-<a class="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-brand-cream border border-brand-gold/30 text-brand-brown hover:bg-brand-gold/20 transition-colors" href="tel:9940415353" title="Call Us Directly">
-<span class="material-symbols-outlined text-[18px]">call</span>
-</a>
-</div>
-</div>
-</header>
-<!-- Main Hero Section -->
-<main class="relative z-10 pt-28 sm:pt-32 pb-16">
-<div class="flex flex-col w-full">
-<!-- Interactive Ambient Header & Domain Configurator -->
-<section class="relative px-4 sm:px-8 py-6 sm:py-10 max-w-7xl mx-auto w-full">
-<!-- Live Simulator Breadcrumb -->
-<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 border border-brand-gold/30 shadow-sm backdrop-blur-md">
-<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 -ml-5"></span>
-<span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-brown">
-  LIVE STOREFRONT SIMULATOR • MULTI-CLIENT SLIDER
-</span>
-<span class="text-amber-300">|</span>
-<span class="text-xs font-bold text-emerald-700 flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px]">verified</span>
-  0% Commission Guaranteed
-</span>
-</div>
-<!-- Quick Telemetry Badge -->
-<div class="hidden md:flex items-center gap-3 text-xs font-semibold text-[#4E391A] bg-white/80 px-4 py-1.5 rounded-full shadow-sm border border-amber-200/60 backdrop-blur-md">
-<span class="flex items-center gap-1 text-emerald-700">
-<span class="material-symbols-outlined text-[16px]">speed</span> 99/100 Core Web Vitals
-</span>
-<span class="text-amber-200">|</span>
-<span class="flex items-center gap-1 text-brand-amber">
-<span class="material-symbols-outlined text-[16px]">bolt</span> Sub-200ms Global Edge
-</span>
-<span class="text-amber-200">|</span>
-<span class="flex items-center gap-1 text-brand-brown font-bold">
-<span class="material-symbols-outlined text-[16px] text-green-600">call</span> 99404 15353
-</span>
-</div>
-</div>
-<!-- Main Title & Copy -->
-<div class="max-w-4xl space-y-3 mb-8">
-<h1 class="text-3xl sm:text-5xl font-black text-[#1F1608] tracking-tight leading-tight">
-  Experience Your Brand Storefront <br class="hidden sm:inline"/>
-<span class="bg-gradient-to-r from-brand-amber via-brand-gold to-[#A56303] bg-clip-text text-transparent drop-shadow-sm">Across Every Screen in High Definition</span>
-</h1>
-<p class="text-base sm:text-lg text-[#5C4524] max-w-3xl leading-relaxed font-medium">
-  Preview how your independent boutique renders with crystal-clear contrast, lightning instant WhatsApp 1-tap ordering, auto-issued SSL, and zero commissions. Slide across distinct live store themes below:
-</p>
-</div>
-<!-- Glassmorphic Domain & Multi-Site Sliding Controller Console -->
-<div class="glass-card rounded-3xl p-4 sm:p-6 shadow-xl border border-white/95 backdrop-blur-2xl relative z-20">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-<!-- Interactive Domain Bar -->
-<div class="lg:col-span-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white/95 p-2 rounded-2xl border border-brand-gold/30 shadow-inner">
-<div class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 rounded-xl whitespace-nowrap border border-emerald-200">
-<span class="material-symbols-outlined text-[17px] text-emerald-600">lock</span>
-<span>HTTPS Secured</span>
-</div>
-<div class="flex-1 flex items-center gap-1 px-2">
-<span class="text-xs font-bold text-[#8C7654]">https://</span>
-<input class="w-full bg-transparent text-sm sm:text-base font-extrabold text-[#111827] focus:outline-none placeholder-[#A68F74] py-1 border-0 ring-0 focus:ring-0 font-sans" id="domain-input" placeholder="yourstore.com" type="text" value="www.solstice-botanicals.in"/>
-</div>
-<div class="flex items-center gap-1 px-2 text-xs font-bold text-brand-amber whitespace-nowrap">
-<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-<span>Edge DNS Live</span>
-</div>
-</div>
-<!-- Interactive Store Slider Buttons -->
-<div class="lg:col-span-7 flex flex-wrap items-center justify-between sm:justify-end gap-2">
-<div class="flex items-center gap-1.5 text-xs font-bold uppercase text-[#735A36] tracking-wider mr-1 hidden sm:flex">
-<span class="material-symbols-outlined text-[18px] text-brand-gold">store</span>
-<span>Select Preset Store:</span>
-</div>
-<div class="flex items-center gap-1.5 flex-wrap" id="store-selector-group">
-<button class="store-nav-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-[#D88914] to-[#B87309] text-white shadow-md flex items-center gap-1.5 ring-2 ring-brand-gold/40" onclick="switchStore('botanicals', this)">
-<span>🌿</span> Botanicals &amp; Elixirs
-</button>
-<button class="store-nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white hover:bg-amber-50 text-[#3B2912] border border-amber-200/80 shadow-xs flex items-center gap-1.5" onclick="switchStore('jewels', this)">
-<span>✨</span> Fine Jewelry
-</button>
-<button class="store-nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white hover:bg-amber-50 text-[#3B2912] border border-amber-200/80 shadow-xs flex items-center gap-1.5" onclick="switchStore('pantry', this)">
-<span>🌾</span> Vedic Pantry
-</button>
-<button class="store-nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white hover:bg-amber-50 text-[#3B2912] border border-amber-200/80 shadow-xs flex items-center gap-1.5" onclick="switchStore('couture', this)">
-<span>👗</span> Haute Couture
-</button>
-</div>
-</div>
-</div>
-<!-- Sub-Bar: Carousel Slider Indicator & Device Viewport Switcher -->
-<div class="mt-4 pt-4 border-t border-brand-gold/15 flex flex-wrap items-center justify-between gap-3">
-<!-- Active Store Indicator / Carousel Arrows -->
-<div class="flex items-center gap-3">
-<div class="inline-flex items-center gap-2 bg-[#FFF6E3] px-3 py-1 rounded-xl border border-brand-gold/30">
-<button aria-label="Previous Storefront" class="w-6 h-6 rounded-lg bg-white text-brand-brown hover:bg-brand-gold hover:text-white transition-colors flex items-center justify-center shadow-xs" onclick="cycleStore(-1)">
-<span class="material-symbols-outlined text-[15px]">arrow_back</span>
-</button>
-<div class="text-xs font-extrabold text-[#1F1608] flex items-center gap-1.5">
-<span class="text-brand-amber font-bold">Simulating:</span>
-<span class="text-emerald-900 font-extrabold underline decoration-brand-gold" id="current-sim-label">Solstice Botanicals</span>
-</div>
-<button aria-label="Next Storefront" class="w-6 h-6 rounded-lg bg-white text-brand-brown hover:bg-brand-gold hover:text-white transition-colors flex items-center justify-center shadow-xs" onclick="cycleStore(1)">
-<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
-</button>
-</div>
-<div class="hidden md:flex items-center gap-1 text-[11px] font-semibold text-[#735A36]">
-<span>(Click arrows or tabs to switch live storefront theme)</span>
-</div>
-</div>
-<!-- Quick Switch Toolbar: Device Viewports -->
-<div class="flex items-center gap-2">
-<span class="text-xs font-extrabold text-[#735A36] uppercase tracking-wider hidden sm:inline">Viewport:</span>
-<div class="inline-flex p-1 bg-white/90 rounded-xl border border-amber-200/70 shadow-xs">
-<button class="px-3 py-1 rounded-lg text-xs font-bold transition-all bg-[#FAF0DD] text-[#2C2112] shadow-xs flex items-center gap-1.5" id="view-dual-btn" onclick="setViewMode('dual')">
-<span class="material-symbols-outlined text-[16px] text-brand-amber">view_quilt</span> Dual Screen
-</button>
-<button class="px-3 py-1 rounded-lg text-xs font-semibold transition-all text-[#685233] hover:text-[#1F1608] flex items-center gap-1.5" id="view-desktop-btn" onclick="setViewMode('desktop')">
-<span class="material-symbols-outlined text-[16px]">laptop_mac</span> Desktop iMac
-</button>
-<button class="px-3 py-1 rounded-lg text-xs font-semibold transition-all text-[#685233] hover:text-[#1F1608] flex items-center gap-1.5" id="view-mobile-btn" onclick="setViewMode('mobile')">
-<span class="material-symbols-outlined text-[16px]">phone_iphone</span> iPhone 16 Pro
-</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Device Simulation Canvas Section (FLOATING GLASSMORPHIC WITH HIGH CONTRAST) -->
-<section class="relative px-4 sm:px-8 py-4 max-w-7xl mx-auto w-full">
-<!-- Dimensional Floating Badges surrounding the device stage -->
-<div class="relative">
-<!-- Top-right Floating Badge: Revenue / Fee -->
-<div class="floating-chip absolute -top-5 right-6 sm:right-12 z-30 hidden md:flex items-center gap-3 px-4 py-2.5 rounded-2xl">
-<div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold shadow-sm">
-<span class="material-symbols-outlined text-[18px]">payments</span>
-</div>
-<div>
-<div class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Direct Merchant Settlement</div>
-<div class="text-xs font-black text-slate-900 flex items-center gap-1.5">
-<span>₹1,50,000 Sales = ₹0 Gojulex Fee</span>
-<span class="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded-full font-bold">100% Retained</span>
-</div>
-</div>
-</div>
-<!-- Bottom-left Floating Badge: WhatsApp Instant Checkout -->
-<div class="floating-chip floating-chip-reverse absolute -bottom-5 left-4 sm:left-12 z-30 hidden md:flex items-center gap-3 px-4 py-2.5 rounded-2xl">
-<div class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center font-bold shadow-sm">
-<span class="material-symbols-outlined text-[18px]">chat</span>
-</div>
-<div>
-<div class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Fast 1-Tap Checkout</div>
-<div class="text-xs font-black text-slate-900">Pre-filled WhatsApp Cart • Zero Cart Drops</div>
-</div>
-</div>
-<!-- Grid for Desktop & Mobile -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start transition-all duration-300" id="simulation-stage">
-<!-- DESKTOP SIMULATOR FRAME (Ultra Floating Filled-Glass / Precision iMac Frame) -->
-<div class="lg:col-span-8 w-full transition-all duration-300" id="desktop-wrapper">
-<div class="bg-gradient-to-b from-[#1F1912] to-[#120E0A] p-3 sm:p-4 rounded-[28px] shadow-floating-device border-4 border-[#3D3222] relative overflow-hidden backdrop-blur-2xl">
-<!-- Desktop Browser Chrome Top Bar -->
-<div class="flex items-center justify-between px-3 py-2 bg-[#2D2318] rounded-2xl mb-3 text-xs text-[#E5D2BA] border border-white/5">
-<div class="flex items-center gap-2">
-<span class="w-3 h-3 rounded-full bg-[#FF5F56] inline-block shadow-xs"></span>
-<span class="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block shadow-xs"></span>
-<span class="w-3 h-3 rounded-full bg-[#27C93F] inline-block shadow-xs"></span>
-<div class="hidden sm:flex items-center gap-1.5 text-[12px] text-[#A68F74] ml-2">
-<span class="material-symbols-outlined text-[14px] hover:text-white cursor-pointer">arrow_back</span>
-<span class="material-symbols-outlined text-[14px] hover:text-white cursor-pointer">arrow_forward</span>
-<span class="material-symbols-outlined text-[14px] hover:text-white cursor-pointer">replay</span>
-</div>
-</div>
-<!-- Dynamic Browser Address Pill -->
-<div class="flex items-center justify-center gap-2 bg-[#140F0A] px-4 py-1.5 rounded-xl text-center flex-1 max-w-md mx-3 border border-amber-900/40">
-<span class="material-symbols-outlined text-[14px] text-emerald-400">lock</span>
-<span class="font-mono text-xs font-bold text-white tracking-wide truncate" id="browser-url-desktop">https://www.solstice-botanicals.in</span>
-<span class="bg-[#D88914] text-white text-[9px] font-black px-1.5 py-0.5 rounded">0% COMM</span>
-</div>
-<!-- Browser Action Icons -->
-<div class="flex items-center gap-2 text-[#CBB499]">
-<span class="material-symbols-outlined text-[16px] hover:text-white cursor-pointer">share</span>
-<span class="material-symbols-outlined text-[16px] hover:text-white cursor-pointer">bookmark</span>
-<span class="material-symbols-outlined text-[16px] text-emerald-400">verified</span>
-</div>
-</div>
-<!-- STOREFRONT RENDERING SURFACE: HIGH CONTRAST LUMINOUS CANVAS -->
-<div class="bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-2xl max-h-[620px] overflow-y-auto border border-slate-200" id="store-content-desktop">
-<!-- Store Header Bar: Clean Crisp Contrast -->
-<div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-6 py-3.5 border-b border-slate-200 flex items-center justify-between shadow-xs" id="store-desktop-header">
-<div class="flex items-center gap-3">
-<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D88914] to-[#8C5202] flex items-center justify-center text-white font-black text-sm shadow-sm" id="store-logo-badge">
-  SB
-</div>
-<div>
-<div class="font-extrabold text-sm sm:text-base text-slate-900 leading-tight tracking-tight" id="store-title-desktop">Solstice Botanicals &amp; Wellness</div>
-<div class="text-[10px] font-bold text-[#8C5202] uppercase tracking-wider" id="store-tagline-desktop">Artisanal Fine Herbal Apothecary</div>
-</div>
-</div>
-<!-- Desktop Nav Links (High Contrast Dark Slate) -->
-<div class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-700">
-<a class="text-brand-amber font-extrabold hover:text-[#8C5202] transition-colors" href="#shop">Featured</a>
-<a class="hover:text-brand-amber transition-colors" href="#collections">Collections</a>
-<a class="hover:text-brand-amber transition-colors" href="#story">Origin Story</a>
-<a class="hover:text-brand-amber transition-colors flex items-center gap-1 text-emerald-700" href="#whatsapp">
-<span class="w-2 h-2 rounded-full bg-emerald-500"></span> WhatsApp VIP
-</a>
-</div>
-<!-- Cart & Instant Action Pill -->
-<div class="flex items-center gap-2">
-<div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-full text-xs font-bold text-slate-800 border border-slate-200">
-<span class="material-symbols-outlined text-[16px] text-brand-amber">shopping_bag</span>
-<span id="desktop-bag-count">2 Items</span>
-<span class="text-slate-300">|</span>
-<span class="text-emerald-700 font-extrabold" id="desktop-bag-total">₹3,450</span>
-</div>
-<button class="gold-gradient-btn text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1">
-<span>Checkout</span>
-<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-</button>
-</div>
-</div>
-<!-- STORE HERO BANNER: CRISP, ULTRA-LEGIBLE TYPOGRAPHY WITH LUXE BACKGROUND -->
-<div class="relative p-6 sm:p-8 bg-gradient-to-r from-[#FFFBF2] via-[#FFF5E0] to-[#FEEDCE] border-b border-amber-100 overflow-hidden" id="store-banner-wrapper">
-<div class="relative z-10 max-w-lg space-y-2.5">
-<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-[#8C5202] text-[11px] font-black tracking-wider uppercase border border-amber-300/80 shadow-xs">
-<span class="material-symbols-outlined text-[14px] text-amber-500">star</span>
-<span id="store-banner-pill">Seasonal Small-Batch Harvest</span>
-</div>
-<h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight tracking-tight drop-shadow-xs" id="store-banner-title">
-  Pure Royal Kashmiri Saffron &amp; Cold-Pressed Botanical Elixir
-</h2>
-<p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed" id="store-banner-desc">
-  Handpicked single-estate wellness botanicals with 100% transparency. Directly packed at source with no middleman margins.
-</p>
-<div class="pt-2 flex flex-wrap items-center gap-3">
-<button class="bg-[#1F1608] text-white hover:bg-[#3D2C12] px-4 py-2 rounded-xl text-xs font-extrabold shadow-md transition-all flex items-center gap-1.5">
-<span id="store-banner-btn-text">Shop Harvest 2025</span>
-<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
-</button>
-<span class="text-xs font-bold text-emerald-800 bg-emerald-100/80 px-2.5 py-1 rounded-lg flex items-center gap-1 border border-emerald-300">
-<span class="material-symbols-outlined text-[15px] text-emerald-600">verified</span> 0% Fee Payout to Merchant
-</span>
-</div>
-</div>
-<!-- Ambient Graphic Art Illustration on Right -->
-<div class="absolute right-6 top-1/2 -translate-y-1/2 hidden sm:block w-44 h-44 opacity-95">
-<div class="w-full h-full rounded-2xl bg-white p-3 shadow-xl border border-amber-200/90 flex flex-col items-center justify-center text-center space-y-1">
-<span class="text-3xl" id="store-banner-icon">🌿</span>
-<div class="font-extrabold text-xs text-slate-900 mt-1" id="store-graphic-title">Sovereign Reserve</div>
-<div class="text-[10px] font-bold text-brand-amber">Grade AAA Certified</div>
-<div class="mt-2 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-  In Stock • Ships in 24h
-</div>
-</div>
-</div>
-</div>
-<!-- PRODUCT SHOWCASE GRID: ULTRA-CRISP HIGH-CONTRAST CARDS -->
-<div class="p-6 bg-slate-50/60">
-<div class="flex items-center justify-between mb-4">
-<div>
-<h3 class="text-base sm:text-lg font-black text-slate-900 tracking-tight" id="catalog-section-title">Curated Bestsellers &amp; Bundles</h3>
-<p class="text-xs text-slate-600 font-medium">Headless edge store with 0.1s page response</p>
-</div>
-<div class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs">
-<span>Showing: Trending</span>
-<span class="material-symbols-outlined text-[16px] text-brand-amber">filter_list</span>
-</div>
-</div>
-<!-- 3-Column High-Contrast Cards Grid -->
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="desktop-catalog-grid">
-<!-- Product Card 1 -->
-<div class="bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all border border-slate-200 hover:border-amber-300 flex flex-col justify-between group">
-<div>
-<div class="relative w-full h-40 rounded-xl overflow-hidden bg-slate-100 mb-3 flex items-center justify-center">
-<img alt="Imperial Royal Choker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" id="prod-img-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwLZ8K3H0bYUUoqmXLkJYI38n5lN7xAwNSVY0DNQcqu6Aybc3EbjrgF3xqATMO76qG8jQCSB5mNTPvOoPB6XeaBzva6MyDKJzE9R6muvmuYX5M-WyzGkhgBqlk8-6Jv1KwFWktd_sg9uhj2KFz-ADWtKLfvbBLv-DyxHLtOZIy_QG71H6mYPTnl4dmmMJeSk7NRGOjftXcdwbcNemW-TrOC7MI2I1nxa_Zo1Zr8U7F0GAnBKZugDaTBg"/>
-<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">
-  FREE SHIPPING
-</span>
-</div>
-<div class="text-[11px] font-extrabold uppercase text-[#8C5202] tracking-wider" id="prod-cat-1">Harvest Reserve</div>
-<div class="text-sm font-extrabold text-slate-900 truncate mt-0.5" id="prod-name-1">Golden Saffron Elixir 50ml</div>
-<p class="text-xs text-slate-600 mt-1 line-clamp-2" id="prod-desc-1">Pure Mogra saffron strands infused with sweet almond &amp; vetiver extract.</p>
-</div>
-<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100">
-<div>
-<span class="text-base font-black text-slate-900" id="prod-price-1">₹1,890</span>
-<span class="text-xs text-slate-400 line-through ml-1" id="prod-oldprice-1">₹2,400</span>
-</div>
-<button class="bg-[#D88914] hover:bg-[#B87309] text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-xs transition-transform active:scale-95" title="Add to Bag">
-<span class="material-symbols-outlined text-[17px]">add_shopping_cart</span>
-</button>
-</div>
-</div>
-<!-- Product Card 2 -->
-<div class="bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all border border-slate-200 hover:border-amber-300 flex flex-col justify-between group">
-<div>
-<div class="relative w-full h-40 rounded-xl overflow-hidden bg-slate-100 mb-3 flex items-center justify-center">
-<img alt="Filigree Temple Jhumkas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" id="prod-img-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKuQdM7P58i5wAr8Q1uns1qYIpgxtKaB-MqaF-RwzC6D0DswmAqKf5DoAf4y_eIjlf4-rhz3sNTP6q8SbqzKompxPqqfcR4nuR2oua5cKNXvMAA90VHRK9n-sc5NJzgr-cHZIlcw0KkJBAr2rTXmAG1Pw6YHDWDSeCpWJREUrF555CfrEJLkU0DXKC0Wmeb0KiTZY5rHCz4W2NCNj-HCZnny0riYu0v1ZRac14xfDmXIj1aza7iBBqAg"/>
-<span class="absolute top-2 right-2 bg-[#D88914] text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">
-  BESTSELLER
-</span>
-</div>
-<div class="text-[11px] font-extrabold uppercase text-[#8C5202] tracking-wider" id="prod-cat-2">Vedic Restorative</div>
-<div class="text-sm font-extrabold text-slate-900 truncate mt-0.5" id="prod-name-2">Nilgiri Herbal Face Oil</div>
-<p class="text-xs text-slate-600 mt-1 line-clamp-2" id="prod-desc-2">Wildcrafted cold-pressed botanical drops for daily skin rejuvenation.</p>
-</div>
-<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100">
-<div>
-<span class="text-base font-black text-slate-900" id="prod-price-2">₹1,560</span>
-</div>
-<button class="bg-[#D88914] hover:bg-[#B87309] text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-xs transition-transform active:scale-95" title="Add to Bag">
-<span class="material-symbols-outlined text-[17px]">add_shopping_cart</span>
-</button>
-</div>
-</div>
-<!-- Product Card 3 -->
-<div class="bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all border border-slate-200 hover:border-amber-300 flex flex-col justify-between group">
-<div>
-<div class="relative w-full h-40 rounded-xl overflow-hidden bg-slate-100 mb-3 flex items-center justify-center">
-<img alt="Royal Keepsake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" id="prod-img-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnXcMSdeDoQAxNRl0IF57A2evCHAiiRKzyPD3ZdPJpjB5NFpicPFO3Hff4HKtbiSIAKDZ07G_cMenf6M-7BodSOfUXILGQ5j-bcluRDGptbp5O6GdoGchkSE6VIo7PTJaD_dsJPX1le17TmuRG_OKfFhMnOs8RB4IF5rjPuOAFb5X5EdSHRJQ_KJeEoF6DIdyT9phhJBJ5cRwAANNq-gZRICF-X5etUxzaLmKRxUeWLPGMH1MjR7OPww"/>
-<span class="absolute bottom-2 left-2 bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs">
-  Low Stock • 4 left
-</span>
-</div>
-<div class="text-[11px] font-extrabold uppercase text-[#8C5202] tracking-wider" id="prod-cat-3">Artisan Keepsake</div>
-<div class="text-sm font-extrabold text-slate-900 truncate mt-0.5" id="prod-name-3">Botanical Brass Bath Tub Set</div>
-<p class="text-xs text-slate-600 mt-1 line-clamp-2" id="prod-desc-3">Carved solid brass handcrafted vanity box for storing rare salts.</p>
-</div>
-<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100">
-<div>
-<span class="text-base font-black text-slate-900" id="prod-price-3">₹2,490</span>
-</div>
-<button class="bg-[#D88914] hover:bg-[#B87309] text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-xs transition-transform active:scale-95" title="Add to Bag">
-<span class="material-symbols-outlined text-[17px]">add_shopping_cart</span>
-</button>
-</div>
-</div>
-</div>
-<!-- High-Impact WhatsApp 1-Tap Ordering Trigger Banner -->
-<div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-emerald-100/60 to-white border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
-<span class="material-symbols-outlined text-[24px]">chat</span>
-</div>
-<div>
-<div class="text-sm font-black text-slate-900">Direct WhatsApp 1-Tap Ordering Flow</div>
-<div class="text-xs text-slate-600 font-medium">Customer clicks checkout → Pre-filled WhatsApp message opens → You receive verified payment instantly.</div>
-</div>
-</div>
-<a class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm" href="https://wa.me/919940415353" target="_blank">
-<span>Test Live WhatsApp Order</span>
-<span class="material-symbols-outlined text-[15px]">open_in_new</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- MOBILE SMARTPHONE SIMULATOR FRAME (iPhone 16 Pro Frame with crisp contrasting inner screen) -->
-<div class="lg:col-span-4 w-full flex justify-center" id="mobile-wrapper">
-<div class="w-full max-w-[340px] sm:max-w-[370px] bg-gradient-to-b from-[#221B13] to-[#120E0A] p-3.5 rounded-[50px] shadow-floating-device border-4 border-[#453724] relative backdrop-blur-2xl">
-<!-- Dynamic Island Pill -->
-<div class="absolute top-5 left-1/2 -translate-x-1/2 w-28 h-5 bg-black rounded-full z-40 flex items-center justify-end px-3">
-<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-</div>
-<!-- Phone Inner Screen: Bright, Vivid, High-Contrast Surface -->
-<div class="bg-white rounded-[38px] overflow-hidden pt-8 pb-3 relative min-h-[580px] max-h-[620px] flex flex-col justify-between shadow-inner border border-slate-200">
-<!-- Mobile Store Header -->
-<div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between bg-white/95 backdrop-blur-md">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-slate-800 text-[20px]">menu</span>
-<div>
-<div class="font-black text-xs text-slate-900 leading-tight" id="mob-store-title">Solstice Botanicals</div>
-<div class="text-[9px] font-bold text-emerald-700">● 0% Commission Active</div>
-</div>
-</div>
-<div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-slate-700 text-[18px]">search</span>
-<div class="relative">
-<span class="material-symbols-outlined text-brand-gold text-[22px]">shopping_bag</span>
-<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-xs">2</span>
-</div>
-</div>
-</div>
-<!-- Scrollable Mobile Feed with Crisp Cards -->
-<div class="px-3 py-3 overflow-y-auto flex-1 space-y-3 bg-[#FAFAFA]">
-<!-- Mobile Announcement Banner -->
-<div class="bg-gradient-to-r from-amber-500 to-[#C77502] rounded-2xl p-3 text-white shadow-sm relative overflow-hidden">
-<div class="flex items-center justify-between">
-<span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-white/20 uppercase tracking-wider">Mobile Web PWA</span>
-<span class="text-[9px] font-extrabold text-amber-100">Zero App Install</span>
-</div>
-<div class="text-xs font-black mt-1 leading-snug" id="mob-banner-text">1-Tap WhatsApp Checkout Enabled</div>
-<div class="text-[10px] text-amber-100 font-medium">Auto-populates delivery address &amp; items</div>
-</div>
-<!-- Mobile Product List (Punchy high-contrast items) -->
-<div class="space-y-2.5">
-<!-- Mobile Item 1 -->
-<div class="bg-white p-2.5 rounded-2xl flex items-center gap-3 shadow-xs border border-slate-200">
-<div class="w-16 h-16 rounded-xl bg-slate-100 overflow-hidden flex-shrink-0 border border-slate-100">
-<img alt="Product" class="w-full h-full object-cover" id="mob-prod-img-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwLZ8K3H0bYUUoqmXLkJYI38n5lN7xAwNSVY0DNQcqu6Aybc3EbjrgF3xqATMO76qG8jQCSB5mNTPvOoPB6XeaBzva6MyDKJzE9R6muvmuYX5M-WyzGkhgBqlk8-6Jv1KwFWktd_sg9uhj2KFz-ADWtKLfvbBLv-DyxHLtOZIy_QG71H6mYPTnl4dmmMJeSk7NRGOjftXcdwbcNemW-TrOC7MI2I1nxa_Zo1Zr8U7F0GAnBKZugDaTBg"/>
-</div>
-<div class="flex-1 min-w-0">
-<div class="text-[10px] font-extrabold uppercase text-[#8C5202]" id="mob-prod-cat-1">Harvest Reserve</div>
-<div class="text-xs font-black text-slate-900 truncate" id="mob-prod-name-1">Golden Saffron Elixir 50ml</div>
-<div class="flex items-center justify-between mt-1">
-<span class="text-xs font-black text-emerald-800" id="mob-prod-price-1">₹1,890</span>
-<span class="text-[9px] font-bold text-slate-500">In Stock</span>
-</div>
-</div>
-<button class="bg-emerald-600 hover:bg-emerald-700 text-white p-2 rounded-xl flex-shrink-0 shadow-xs" title="Instant Order">
-<span class="material-symbols-outlined text-[16px]">chat</span>
-</button>
-</div>
-<!-- Mobile Item 2 -->
-<div class="bg-white p-2.5 rounded-2xl flex items-center gap-3 shadow-xs border border-slate-200">
-<div class="w-16 h-16 rounded-xl bg-slate-100 overflow-hidden flex-shrink-0 border border-slate-100">
-<img alt="Product" class="w-full h-full object-cover" id="mob-prod-img-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKuQdM7P58i5wAr8Q1uns1qYIpgxtKaB-MqaF-RwzC6D0DswmAqKf5DoAf4y_eIjlf4-rhz3sNTP6q8SbqzKompxPqqfcR4nuR2oua5cKNXvMAA90VHRK9n-sc5NJzgr-cHZIlcw0KkJBAr2rTXmAG1Pw6YHDWDSeCpWJREUrF555CfrEJLkU0DXKC0Wmeb0KiTZY5rHCz4W2NCNj-HCZnny0riYu0v1ZRac14xfDmXIj1aza7iBBqAg"/>
-</div>
-<div class="flex-1 min-w-0">
-<div class="text-[10px] font-extrabold uppercase text-[#8C5202]" id="mob-prod-cat-2">Vedic Restorative</div>
-<div class="text-xs font-black text-slate-900 truncate" id="mob-prod-name-2">Nilgiri Herbal Face Oil</div>
-<div class="flex items-center justify-between mt-1">
-<span class="text-xs font-black text-emerald-800" id="mob-prod-price-2">₹1,560</span>
-<span class="text-[9px] font-bold text-brand-gold">Bestseller</span>
-</div>
-</div>
-<button class="bg-emerald-600 hover:bg-emerald-700 text-white p-2 rounded-xl flex-shrink-0 shadow-xs" title="Instant Order">
-<span class="material-symbols-outlined text-[16px]">chat</span>
-</button>
-</div>
-</div>
-<!-- Mobile Floating Cart Drawer Box: High Contrast Emerald + Gold -->
-<div class="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-white border-2 border-emerald-400/80 shadow-md space-y-2">
-<div class="flex items-center justify-between text-xs font-extrabold text-slate-900">
-<span class="flex items-center gap-1">
-<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-<span>Subtotal (2 Items)</span>
-</span>
-<span class="text-emerald-700 text-sm font-black" id="mob-cart-total">₹3,450</span>
-</div>
-<button class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-md flex items-center justify-center gap-1.5 transition-colors">
-<span class="material-symbols-outlined text-[16px]">bolt</span>
-<span>1-Tap WhatsApp Checkout</span>
-</button>
-</div>
-</div>
-<!-- Sticky Bottom Mobile App Navigation -->
-<div class="border-t border-slate-200 px-6 pt-2 pb-1 flex items-center justify-between bg-white text-slate-600">
-<div class="flex flex-col items-center text-brand-amber font-bold">
-<span class="material-symbols-outlined text-[18px]">home</span>
-<span class="text-[9px]">Home</span>
-</div>
-<div class="flex flex-col items-center hover:text-slate-900">
-<span class="material-symbols-outlined text-[18px]">grid_view</span>
-<span class="text-[9px] font-semibold">Catalog</span>
-</div>
-<div class="flex flex-col items-center hover:text-slate-900">
-<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
-<span class="text-[9px] font-semibold">Bag (2)</span>
-</div>
-<div class="flex flex-col items-center text-emerald-700 font-extrabold">
-<span class="material-symbols-outlined text-[18px]">chat</span>
-<span class="text-[9px]">WhatsApp</span>
-</div>
-</div>
-<!-- iPhone Home Bar -->
-<div class="w-24 h-1 bg-slate-300 rounded-full mx-auto mt-1.5"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Architectural Template Studio Selection -->
-<section class="relative px-4 sm:px-8 py-12 max-w-7xl mx-auto w-full" id="template-studio">
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-<div>
-<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-gold/15 text-brand-brown text-xs font-extrabold uppercase tracking-wider mb-2">
-<span class="material-symbols-outlined text-[16px] text-brand-amber">palette</span> Designer Template Studio
-</div>
-<h2 class="text-2xl sm:text-3xl font-black text-[#1F1608] tracking-tight">
-  Architectural Storefront Themes
-</h2>
-<p class="text-sm text-[#5C4524] font-medium mt-1">
-  Engineered for high conversion, tactile aesthetics, and frictionless mobile checkouts. Switch anytime with zero lock-in.
-</p>
-</div>
-<div class="flex items-center gap-2">
-<span class="text-xs font-bold text-[#8C7654]">All themes include:</span>
-<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">0% Comm.</span>
-<span class="px-2.5 py-1 rounded-full bg-white text-[#3B2912] border border-amber-200 text-xs font-bold">Free Custom Domain</span>
-</div>
-</div>
-<!-- 4 Bespoke Architectural Themes -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- Theme 1: Sovereign Glass (ACTIVE) -->
-<div class="glass-card-popular rounded-3xl p-5 shadow-xl flex flex-col justify-between relative group hover:-translate-y-1 transition-transform border-2 border-brand-gold" id="theme-card-sovereign">
-<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-gold text-white text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">check_circle</span> Active Preview
-</div>
-<div class="space-y-4 pt-2">
-<!-- Thumbnail Mockup -->
-<div class="h-40 rounded-2xl bg-gradient-to-br from-[#FFF8EE] to-[#FAF0DC] p-3 flex flex-col justify-between border border-brand-gold/25 shadow-inner overflow-hidden relative">
-<div class="flex items-center justify-between">
-<span class="w-3 h-3 rounded-full bg-brand-gold"></span>
-<span class="text-[9px] font-bold text-brand-brown uppercase">Sovereign Glass</span>
-</div>
-<div class="space-y-1.5">
-<div class="w-3/4 h-3 rounded bg-amber-400/30"></div>
-<div class="w-1/2 h-2 rounded bg-amber-300/20"></div>
-<div class="grid grid-cols-3 gap-1 pt-1">
-<div class="h-10 rounded bg-white/90 shadow-xs"></div>
-<div class="h-10 rounded bg-white/90 shadow-xs"></div>
-<div class="h-10 rounded bg-white/90 shadow-xs"></div>
-</div>
-</div>
-<div class="text-right text-[10px] font-black text-emerald-700">Speed 99/100</div>
-</div>
-<div>
-<div class="text-base font-black text-slate-900">Sovereign Glass</div>
-<p class="text-xs text-slate-600 mt-1 leading-relaxed">
-  Filled glassmorphic cards, luminous amber accents, and editorial typography. Perfect for luxury wellness &amp; beauty.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 pt-1">
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Frosted Grids</span>
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">WhatsApp Cart</span>
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Razorpay Direct</span>
-</div>
-</div>
-<div class="pt-5 mt-4 border-t border-brand-gold/20 flex items-center justify-between">
-<span class="text-xs font-black text-brand-brown">Current Theme</span>
-<button class="gold-gradient-btn text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
-  Active Now
-</button>
-</div>
-</div>
-<!-- Theme 2: Artisan Earth -->
-<div class="glass-card rounded-3xl p-5 shadow-lg flex flex-col justify-between relative group hover:-translate-y-1 transition-transform" id="theme-card-earth">
-<div class="space-y-4">
-<div class="h-40 rounded-2xl bg-gradient-to-br from-[#F5EBE1] to-[#EBD9C7] p-3 flex flex-col justify-between border border-[#B36838]/20 shadow-inner overflow-hidden">
-<div class="flex items-center justify-between">
-<span class="w-3 h-3 rounded-full bg-[#B36838]"></span>
-<span class="text-[9px] font-bold text-[#6B3714] uppercase">Artisan Earth</span>
-</div>
-<div class="space-y-1.5">
-<div class="w-2/3 h-3 rounded bg-[#B36838]/30"></div>
-<div class="w-1/2 h-2 rounded bg-[#B36838]/20"></div>
-<div class="grid grid-cols-2 gap-2 pt-1">
-<div class="h-10 rounded bg-[#FAF2EB] shadow-xs"></div>
-<div class="h-10 rounded bg-[#FAF2EB] shadow-xs"></div>
-</div>
-</div>
-<div class="text-right text-[10px] font-black text-emerald-700">Speed 98/100</div>
-</div>
-<div>
-<div class="text-base font-black text-slate-900">Artisan Earth</div>
-<p class="text-xs text-slate-600 mt-1 leading-relaxed">
-  Warm terracotta textures, high-density pantry cards, and subscription tags. Ideal for organic millets, teas &amp; spices.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 pt-1">
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Organic Forms</span>
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Subscription Flow</span>
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Millet Bundles</span>
-</div>
-</div>
-<div class="pt-5 mt-4 border-t border-slate-200 flex items-center justify-between">
-<span class="text-xs font-bold text-slate-600">Free with Plan</span>
-<button class="bg-white hover:bg-brand-gold hover:text-white text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full border border-slate-200 transition-colors shadow-xs" onclick="switchStore('pantry', null)">
-  Apply Theme
-</button>
-</div>
-</div>
-<!-- Theme 3: Minimalist Luxe -->
-<div class="glass-card rounded-3xl p-5 shadow-lg flex flex-col justify-between relative group hover:-translate-y-1 transition-transform" id="theme-card-minimal">
-<div class="space-y-4">
-<div class="h-40 rounded-2xl bg-[#1C1813] p-3 flex flex-col justify-between border border-[#4F4232] shadow-inner overflow-hidden">
-<div class="flex items-center justify-between">
-<span class="w-3 h-3 rounded-full bg-[#FFB865]"></span>
-<span class="text-[9px] font-bold text-[#FFB865] uppercase">Minimalist Luxe</span>
-</div>
-<div class="space-y-1.5">
-<div class="w-4/5 h-3 rounded bg-[#FFB865]/30"></div>
-<div class="w-1/3 h-2 rounded bg-white/20"></div>
-<div class="h-10 rounded bg-[#2B231A] shadow-xs"></div>
-</div>
-<div class="text-right text-[10px] font-black text-emerald-500">Speed 99/100</div>
-</div>
-<div>
-<div class="text-base font-black text-slate-900">Minimalist Luxe</div>
-<p class="text-xs text-slate-600 mt-1 leading-relaxed">
-  Monochrome studio backdrop with champagne gold borders and full-bleed lookbooks. Designed for high fashion &amp; perfumery.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 pt-1">
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Editorial Scrims</span>
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Lookbook Flow</span>
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Curated Drops</span>
-</div>
-</div>
-<div class="pt-5 mt-4 border-t border-slate-200 flex items-center justify-between">
-<span class="text-xs font-bold text-slate-600">Free with Plan</span>
-<button class="bg-white hover:bg-brand-gold hover:text-white text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full border border-slate-200 transition-colors shadow-xs" onclick="switchStore('couture', null)">
-  Apply Theme
-</button>
-</div>
-</div>
-<!-- Theme 4: Quick Commerce Pro -->
-<div class="glass-card rounded-3xl p-5 shadow-lg flex flex-col justify-between relative group hover:-translate-y-1 transition-transform" id="theme-card-quick">
-<div class="space-y-4">
-<div class="h-40 rounded-2xl bg-gradient-to-br from-[#FFF5E6] to-[#FFE0B2] p-3 flex flex-col justify-between border border-brand-gold/30 shadow-inner overflow-hidden">
-<div class="flex items-center justify-between">
-<span class="w-3 h-3 rounded-full bg-emerald-600"></span>
-<span class="text-[9px] font-bold text-emerald-800 uppercase">Quick Commerce Pro</span>
-</div>
-<div class="grid grid-cols-2 gap-1.5">
-<div class="h-11 rounded-lg bg-white/90 p-1 flex items-center gap-1 shadow-xs">
-<div class="w-5 h-5 rounded bg-brand-gold/30"></div>
-<div class="w-10 h-2 bg-slate-400 rounded"></div>
-</div>
-<div class="h-11 rounded-lg bg-white/90 p-1 flex items-center gap-1 shadow-xs">
-<div class="w-5 h-5 rounded bg-emerald-300"></div>
-<div class="w-10 h-2 bg-slate-400 rounded"></div>
-</div>
-</div>
-<div class="text-right text-[10px] font-black text-emerald-700">Speed 100/100</div>
-</div>
-<div>
-<div class="text-base font-black text-slate-900">Quick Commerce Pro</div>
-<p class="text-xs text-slate-600 mt-1 leading-relaxed">
-  Rapid sticky drawers, lightning SKU filtering, and 1-tap checkout. Engineered for high volume sellers with fast turnovers.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 pt-1">
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Instant Drawer</span>
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Bulk Inventory</span>
-<span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-md text-slate-700 border border-slate-200">Sub-100ms Search</span>
-</div>
-</div>
-<div class="pt-5 mt-4 border-t border-slate-200 flex items-center justify-between">
-<span class="text-xs font-bold text-slate-600">Free with Plan</span>
-<button class="bg-white hover:bg-brand-gold hover:text-white text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full border border-slate-200 transition-colors shadow-xs" onclick="switchStore('jewels', null)">
-  Apply Theme
-</button>
-</div>
-</div>
-</div>
-</section>
-<!-- Technical Infrastructure & 3-Step Custom Domain DNS Guide -->
-<section class="relative px-4 sm:px-8 py-8 max-w-7xl mx-auto w-full" id="dns-guide">
-<div class="glass-card rounded-3xl p-6 sm:p-10 shadow-xl border border-white/90 backdrop-blur-xl">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-<!-- Left: Explanation & Value Prop -->
-<div class="lg:col-span-5 space-y-4">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
-<span class="material-symbols-outlined text-[16px]">dns</span> Instant DNS Verification
-</div>
-<h3 class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
-  Connect Your Custom Domain In 3 Simple Clicks
-</h3>
-<p class="text-sm text-slate-700 leading-relaxed font-medium">
-  Keep 100% of your sovereign brand identity. No clunky redirection. Automated Let's Encrypt wildcard certificates renewed automatically.
-</p>
-<!-- 3-Step Timeline -->
-<div class="space-y-3 pt-2">
-<div class="flex items-start gap-3">
-<div class="w-6 h-6 rounded-full bg-brand-gold text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">1</div>
-<div>
-<div class="text-xs font-black text-slate-900">Enter Your Registered Domain Name</div>
-<div class="text-[11px] text-slate-600">Use any registrar: GoDaddy, Namecheap, Google, or Cloudflare.</div>
-</div>
-</div>
-<div class="flex items-start gap-3">
-<div class="w-6 h-6 rounded-full bg-brand-gold text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">2</div>
-<div>
-<div class="text-xs font-black text-slate-900">Add Our Single CNAME / A-Record</div>
-<div class="text-[11px] text-slate-600">Point @ or www to <code class="bg-amber-100 px-1 py-0.5 rounded text-amber-900 font-mono text-[10px] font-bold">edge.gojulex.shop</code></div>
-</div>
-</div>
-<div class="flex items-start gap-3">
-<div class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">3</div>
-<div>
-<div class="text-xs font-black text-slate-900">Live in &lt; 2 Minutes with 256-Bit SSL</div>
-<div class="text-[11px] text-slate-600">Global edge propagation with 0% platform transaction fees forever.</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Right: DNS Simulation Terminal Card -->
-<div class="lg:col-span-7 bg-[#1C1813] p-5 sm:p-7 rounded-2xl shadow-xl border border-[#3E3427] text-[#EDE0D0] font-mono text-xs space-y-4">
-<div class="flex items-center justify-between pb-3 border-b border-[#3E3427]">
-<div class="flex items-center gap-2">
-<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-<span class="text-amber-300 font-bold">DNS Edge Router Console</span>
-</div>
-<span class="text-[10px] text-[#A68F74] uppercase font-bold">Status: 200 OK</span>
-</div>
-<div class="space-y-2 text-[11px] leading-relaxed">
-<div class="text-[#A68F74]">// Automatic SSL &amp; Routing Verification:</div>
-<div class="flex items-center justify-between bg-[#2B231A] p-2.5 rounded-lg border border-[#433626]">
-<span class="text-amber-200">CNAME record</span>
-<span class="text-slate-300">www.yourbrand.in</span>
-<span class="text-emerald-400">edge.gojulex.shop</span>
-<span class="text-emerald-400 font-bold">ACTIVE ✓</span>
-</div>
-<div class="flex items-center justify-between bg-[#2B231A] p-2.5 rounded-lg border border-[#433626]">
-<span class="text-amber-200">SSL Wildcard</span>
-<span class="text-slate-300">TLS 1.3 / 256-bit AES</span>
-<span class="text-amber-300">Auto-Issued</span>
-<span class="text-emerald-400 font-bold">VERIFIED ✓</span>
-</div>
-<div class="flex items-center justify-between bg-[#2B231A] p-2.5 rounded-lg border border-[#433626]">
-<span class="text-amber-200">Platform Fee</span>
-<span class="text-slate-300">Direct Merchant Razorpay</span>
-<span class="text-[#FFDD99] font-bold">0.00%</span>
-<span class="text-emerald-400 font-bold">GUARANTEED ✓</span>
-</div>
-</div>
-<!-- Interactive Test DNS Button -->
-<div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-<span class="text-[11px] text-[#A68F74] font-sans">
-  Need personal setup help? Our technical team connects it over a 5-min call.
-</span>
-<a class="w-full sm:w-auto px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-sans font-extrabold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-md" href="https://wa.me/919940415353" target="_blank">
-<span class="material-symbols-outlined text-[16px]">support_agent</span>
-<span>Free DNS Setup Support</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- High-Impact Launch Banner & Direct Claim Studio -->
-<section class="relative px-4 sm:px-8 py-10 max-w-7xl mx-auto w-full" id="pricing-plans">
-<div class="glass-card-popular rounded-3xl p-6 sm:p-12 shadow-2xl relative overflow-hidden">
-<div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
-<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-brand-gold/30 shadow-sm">
-<span class="material-symbols-outlined text-brand-gold text-[18px]">verified</span>
-<span class="text-xs font-black text-[#1F1608]">Instant Setup • No Coding Required • Zero Platform Fee</span>
-</div>
-<h2 class="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
-  Ready to Launch Your Sovereign Storefront in Minutes?
-</h2>
-<p class="text-base sm:text-lg text-slate-700 max-w-2xl mx-auto font-medium">
-  Claim your brand store handle today. Start selling with WhatsApp 1-tap ordering and keep 100% of every rupee you earn.
-</p>
-<!-- Fast Claim Form Bar -->
-<form class="max-w-xl mx-auto bg-white p-2 rounded-2xl shadow-lg border border-brand-gold/30 flex flex-col sm:flex-row gap-2" onsubmit="handleSimulatorClaim(event)">
-<div class="flex-1 flex items-center gap-2 px-3">
-<span class="font-mono text-xs font-black text-brand-brown">gojulex.shop/</span>
-<input class="w-full text-xs sm:text-sm font-extrabold text-slate-900 focus:outline-none placeholder-slate-400 py-2 border-0 ring-0 focus:ring-0 bg-transparent" id="claim-subdomain-input" placeholder="mybrandname" required="" type="text"/>
-</div>
-<button class="gold-gradient-btn text-white text-xs sm:text-sm font-black px-6 py-3 rounded-xl shadow-md whitespace-nowrap flex items-center justify-center gap-2" type="submit">
-<span>Claim &amp; Launch</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</button>
-</form>
-<!-- Direct WhatsApp Hotline Contact Pill -->
-<div class="pt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-slate-700">
-<a class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-emerald-300 text-slate-900 hover:text-emerald-700 transition-colors shadow-xs" href="https://wa.me/919940415353" target="_blank">
-<span class="material-symbols-outlined text-emerald-600 text-[20px]">chat</span>
-<span>Direct WhatsApp: <strong>99404 15353</strong></span>
-</a>
-<span class="text-amber-300">•</span>
-<span class="flex items-center gap-1.5 text-slate-800 font-semibold">
-<span class="material-symbols-outlined text-brand-gold text-[18px]">support</span> Personal 1-on-1 Onboarding Included
-</span>
-</div>
-<!-- Success Toast Notification -->
-<div class="hidden max-w-md mx-auto p-3.5 rounded-2xl bg-emerald-100 text-emerald-900 text-xs font-black shadow-xl border border-emerald-400 flex items-center gap-2" id="simulator-claim-toast">
-<span class="material-symbols-outlined text-[20px] text-emerald-600">check_circle</span>
-<span id="simulator-toast-msg">Store handle reserved! Opening setup concierge...</span>
-</div>
-</div>
-</div>
-</section>
-</div>
-</main>
-<!-- Premium Glassmorphic Footer -->
-<footer class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-<div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/95 shadow-xl space-y-8">
-<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-<!-- Brand Info -->
-<div class="md:col-span-5 space-y-3">
-<div class="flex items-center gap-2">
-<img alt="Gojulex Logo" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UgfzHwKeGwt1JLDfuy5vzER5eDr3N2yIDnjkxNcxxtw7zB6PEoGznnCjV_XEIT0A38n86WKXQjxZN5OTUFK6yCYMetHhkGsHinj09TM8FeZF4M8nFaZOufclHfAUgfTJalRQhuaacuwL2d0fM7Ti5WPrjRclaDkwv50eSAJLFYQxPzIw_VF8VyZbBq66M-re7sJPU7B6LDVbiUB_pqY0NXbt0A6SOaF0Kh0wq-YxBW3UpSZT01Gwsh8LSm"/>
-</div>
-<p class="text-xs sm:text-sm text-[#6A522E] max-w-sm leading-relaxed font-medium">
-  Bigger Ideas • Brighter Businesses Together. Next-generation multi-tenant eCommerce infrastructure for growing brands, luxury ateliers, and independent makers.
-</p>
-<div class="pt-2 flex flex-wrap gap-2 text-[11px] font-bold text-brand-amber">
-<span class="glass-pill px-2.5 py-1 rounded-full border border-amber-200">0% Platform Commission</span>
-<span class="glass-pill px-2.5 py-1 rounded-full border border-amber-200">Instant Setup</span>
-<span class="glass-pill px-2.5 py-1 rounded-full border border-amber-200">Personal Support</span>
-</div>
-</div>
-<!-- Quick Links -->
-<div class="md:col-span-3 space-y-2">
-<div class="text-xs font-black text-[#2A1D0D] uppercase tracking-wider mb-2">Transparent Plans</div>
-<ul class="text-xs space-y-1.5 font-bold text-[#66502E]">
-<li><a class="hover:text-brand-amber transition-colors" href="#pricing-plans">Starter Plan (₹999 /mo)</a></li>
-<li><a class="hover:text-brand-amber transition-colors" href="#pricing-plans">Business Plan (₹1,999 /mo)</a></li>
-<li><a class="hover:text-brand-amber transition-colors" href="#pricing-plans">Pro Enterprise (₹3,499 /mo)</a></li>
-<li><a class="hover:text-brand-amber transition-colors" href="#dns-guide">Custom Domain DNS Guide</a></li>
-</ul>
-</div>
-<!-- Direct Contact Box -->
-<div class="md:col-span-4 glass-pill p-4 rounded-2xl border border-amber-200/80 space-y-2.5">
-<div class="text-xs font-black text-brand-brown uppercase tracking-wider">Direct Assistance</div>
-<div class="flex items-center gap-2 text-sm font-black text-[#2A1E0D]">
-<span class="material-symbols-outlined text-green-600 text-[20px]">chat</span>
-<span>WhatsApp: 99404 15353</span>
-</div>
-<div class="flex items-center gap-2 text-xs font-bold text-[#6E542D]">
-<span class="material-symbols-outlined text-brand-amber text-[18px]">mail</span>
-<span>support@gojulex.shop</span>
-</div>
-<a class="block w-full py-2 px-3 text-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition-colors" href="https://wa.me/919940415353" target="_blank">
-  Chat on WhatsApp Now
-</a>
-</div>
-</div>
-<!-- Bottom Security & Copyright Line -->
-<div class="pt-6 border-t border-brand-amber/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7A623B] font-semibold">
-<div class="flex items-center gap-4">
-<span class="flex items-center gap-1 font-bold">
-<span class="material-symbols-outlined text-[16px] text-brand-amber">lock</span>
-<span>256-Bit SSL Encrypted</span>
-</span>
-<span class="flex items-center gap-1 font-bold">
-<span class="material-symbols-outlined text-[16px] text-brand-amber">verified_user</span>
-<span>Multi-Tenant Partitioned</span>
-</span>
-</div>
-<div>
-  © 2025 Gojulex Technologies. All Rights Reserved.
-</div>
-</div>
-</div>
-</footer>
-<!-- Interactive JavaScript logic for Multi-Site Slider & Controls -->
+  <meta content="web_standard" name="shell-type"/>
+</head>
+<body class="bg-[#FAFAFA] text-[#0F172A] font-sans antialiased selection:bg-[#D88914]/20 min-h-screen relative overflow-x-hidden">
+
+<!-- ========================================================================= -->
+<!-- 1. AUTHENTIC FRAMER WEBGL 2 HALLWAY HERO JOURNEY                          -->
+<!-- Authentic WebGL 2 corridor shader, sovereign collection cards on walls,   -->
+<!-- and daylight doorway portal framing the Gojulex platform!                 -->
+<!-- ========================================================================= -->
+<div id="hallway-container"></div>
+
+<!-- ========================================================================= -->
+<!-- 2. THE CURRENT GOJULEX SITE / MARKETPLACE PLATFORM                        -->
+<!-- Revealed seamlessly when walking through the doorway window at the end!   -->
+<!-- ========================================================================= -->
+<div class="relative z-10 bg-[#FAFAFA]" id="marketplace-start">
+
+  <!-- TOP STICKY MARKETPLACE NAVBAR (Framer Pattern) -->
+  <header class="sticky top-0 left-0 right-0 w-full z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand & Marketplace Selector Dropdown Trigger -->
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <a class="flex items-center gap-2 group" href="#">
+          <img alt="Gojulex Logo" width="287" height="113" style="aspect-ratio: 287/113;" class="h-8 sm:h-9 w-auto object-contain" src="images/go-julex-logo.png"/>
+        </a>
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Marketplace</span>
+          <span class="text-slate-400">/</span>
+          <span class="text-brand-amber font-extrabold">Components</span>
+        </div>
+      </div>
+
+      <!-- Center Segmented Switcher Tabs (Framer Pattern) -->
+      <nav class="hidden md:flex items-center p-1 bg-slate-100 rounded-full border border-slate-200/80 text-xs font-semibold">
+        <button class="px-3.5 py-1.5 rounded-full nav-tab-active font-bold transition-all" onclick="filterMarketplaceCategory('all', this)">
+          Components
+        </button>
+        <button class="px-3.5 py-1.5 rounded-full nav-tab-inactive transition-all" onclick="filterMarketplaceCategory('storefront', this)">
+          Storefronts
+        </button>
+        <button class="px-3.5 py-1.5 rounded-full nav-tab-inactive transition-all" onclick="filterMarketplaceCategory('checkout', this)">
+          Checkouts
+        </button>
+        <a class="px-3.5 py-1.5 rounded-full nav-tab-inactive transition-all" href="#pricing">
+          Pricing
+        </a>
+        <a class="px-3.5 py-1.5 rounded-full nav-tab-inactive transition-all" href="#dns-guide">
+          Edge DNS
+        </a>
+      </nav>
+
+      <!-- Right Controls: Quick Search & Deploy CTA -->
+      <div class="flex items-center gap-2.5">
+        <div class="relative hidden sm:block w-44 lg:w-56">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[16px] text-slate-400">search</span>
+          <input class="w-full pl-8 pr-8 py-1.5 bg-slate-100 hover:bg-slate-200/70 focus:bg-white text-xs font-semibold text-slate-800 rounded-full border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-all placeholder:text-slate-400" id="top-search-input" oninput="handleSearch(this.value)" placeholder="Search components…" type="text"/>
+          <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 bg-white px-1 py-0.5 rounded border border-slate-200">⌘K</span>
+        </div>
+
+        <a class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-xs transition-colors whitespace-nowrap" href="/admin/login">
+          <span>Deploy Store</span>
+          <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARKETPLACE HEADER (Framer Component Marketplace Pattern) -->
+  <section class="relative pt-12 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <div class="max-w-3xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-extrabold border border-amber-200 shadow-xs">
+        <span class="material-symbols-outlined text-brand-amber text-[16px]">verified</span>
+        <span>Sovereign Storefront Architecture</span>
+        <span class="text-amber-300">•</span>
+        <span class="text-emerald-700 font-black">100% Payouts Direct</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12]">
+        Explore Storefront Components
+      </h2>
+
+      <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl">
+        Pre-built, high-conversion storefront themes, 1-tap WhatsApp checkout flows, and sub-200ms edge DNS blocks engineered for modern brands.
+      </p>
+    </div>
+
+    <!-- Category Filter Pills & Search Bar Row -->
+    <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-1.5 flex-wrap" id="category-filter-pills">
+        <button class="cat-pill-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all bg-slate-900 text-white shadow-xs" onclick="filterMarketplaceCategory('all', this)">
+          All Components (8)
+        </button>
+        <button class="cat-pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-xs" onclick="filterMarketplaceCategory('storefront', this)">
+          Storefront Themes (4)
+        </button>
+        <button class="cat-pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-xs" onclick="filterMarketplaceCategory('checkout', this)">
+          Checkouts (2)
+        </button>
+        <button class="cat-pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-xs" onclick="filterMarketplaceCategory('infrastructure', this)">
+          Infrastructure (2)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
+        <span class="flex items-center gap-1 text-emerald-700 font-bold">
+          <span class="material-symbols-outlined text-[15px]">speed</span> 99 Core Web Vitals
+        </span>
+        <span>•</span>
+        <span class="text-slate-600 font-bold">Instant 1-Click Preview</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE COMPONENT PLAYGROUND / SPOTLIGHT STAGE -->
+  <section class="relative px-4 sm:px-6 lg:px-8 py-4 max-w-7xl mx-auto w-full" id="stage-spotlight">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-card border border-slate-200/90 relative overflow-hidden">
+      <!-- Top Stage Controller Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-amber-50 text-brand-amber border border-amber-200 flex items-center justify-center font-bold">
+            <span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+          </div>
+          <div>
+            <div class="text-xs font-black text-slate-900 flex items-center gap-2">
+              <span>Live Stage Spotlight:</span>
+              <span class="text-brand-amber font-extrabold underline decoration-brand-gold" id="current-sim-label">Solstice Botanicals</span>
+            </div>
+            <div class="text-[11px] text-slate-500 font-medium">Click any component card below or use the tabs to switch themes live</div>
+          </div>
+        </div>
+
+        <!-- Segmented Device Viewport Toggle (Framer Pattern) -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wider hidden sm:inline">Viewport:</span>
+          <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-semibold">
+            <button class="px-3 py-1 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-xs flex items-center gap-1.5" id="view-dual-btn" onclick="setViewMode('dual')">
+              <span class="material-symbols-outlined text-[15px] text-brand-amber">view_quilt</span> Dual Screen
+            </button>
+            <button class="px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5" id="view-desktop-btn" onclick="setViewMode('desktop')">
+              <span class="material-symbols-outlined text-[15px]">laptop_mac</span> Desktop iMac
+            </button>
+            <button class="px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5" id="view-mobile-btn" onclick="setViewMode('mobile')">
+              <span class="material-symbols-outlined text-[15px]">phone_iphone</span> iPhone 16 Pro
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Stage Domain Input Bar -->
+      <div class="pt-4 pb-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex-1 max-w-md flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+          <span class="material-symbols-outlined text-[16px] text-emerald-600">lock</span>
+          <span class="text-xs font-bold text-slate-400">https://</span>
+          <input class="w-full bg-transparent text-xs font-extrabold text-slate-900 focus:outline-none placeholder-slate-400 py-0.5 border-0 ring-0 focus:ring-0 font-sans" id="domain-input" placeholder="yourstore.com" type="text" value="www.solstice-botanicals.in"/>
+          <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+        </div>
+
+        <!-- Preset Store Quick Switcher Chips -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button class="store-nav-btn px-3 py-1 rounded-full text-xs font-extrabold transition-all bg-slate-900 text-white shadow-xs flex items-center gap-1.5" onclick="switchStore('botanicals', this)">
+            <span>🌿</span> Botanicals
+          </button>
+          <button class="store-nav-btn px-3 py-1 rounded-full text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 shadow-xs flex items-center gap-1.5" onclick="switchStore('jewels', this)">
+            <span>✨</span> Jewelry
+          </button>
+          <button class="store-nav-btn px-3 py-1 rounded-full text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 shadow-xs flex items-center gap-1.5" onclick="switchStore('pantry', this)">
+            <span>🌾</span> Pantry
+          </button>
+          <button class="store-nav-btn px-3 py-1 rounded-full text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 shadow-xs flex items-center gap-1.5" onclick="switchStore('couture', this)">
+            <span>👗</span> Couture
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulator Canvas Frames Grid -->
+      <div class="pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start transition-all duration-300">
+        <!-- Desktop Simulator Frame -->
+        <div class="lg:col-span-8 w-full transition-all duration-300" id="desktop-wrapper">
+          <div class="bg-[#181512] p-3 sm:p-4 rounded-2xl shadow-floating-device border border-[#332A20] relative overflow-hidden">
+            <div class="flex items-center justify-between px-3 py-2 bg-[#26201A] rounded-xl mb-3 text-xs text-[#E5D2BA] border border-white/5">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#FF5F56] inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-[#27C93F] inline-block"></span>
+              </div>
+              <div class="flex items-center justify-center gap-2 bg-[#120F0C] px-3 py-1 rounded-lg text-center flex-1 max-w-sm mx-3 border border-amber-900/30">
+                <span class="material-symbols-outlined text-[13px] text-emerald-400">lock</span>
+                <span class="font-mono text-[11px] font-bold text-white truncate" id="browser-url-desktop">https://www.solstice-botanicals.in</span>
+                <span class="bg-[#D88914] text-white text-[9px] font-black px-1.5 py-0.5 rounded">0% COMM</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-slate-400">
+                <span class="material-symbols-outlined text-[15px] text-emerald-400">verified</span>
+              </div>
+            </div>
+
+            <!-- Storefront Rendering Surface -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-sm max-h-[560px] overflow-y-auto border border-slate-200" id="store-content-desktop">
+              <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-5 py-3 border-b border-slate-200 flex items-center justify-between" id="store-desktop-header">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D88914] to-[#8C5202] flex items-center justify-center text-white font-black text-xs shadow-xs" id="store-logo-badge">
+                    SB
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-sm text-slate-900 leading-tight" id="store-title-desktop">Solstice Botanicals &amp; Wellness</div>
+                    <div class="text-[9px] font-bold text-[#8C5202] uppercase tracking-wider" id="store-tagline-desktop">Artisanal Fine Herbal Apothecary</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-full text-xs font-bold text-slate-800">
+                    <span class="material-symbols-outlined text-[15px] text-brand-amber">shopping_bag</span>
+                    <span id="desktop-bag-count">2 Items</span>
+                    <span class="text-slate-300">|</span>
+                    <span class="text-emerald-700 font-extrabold" id="desktop-bag-total">₹3,450</span>
+                  </div>
+                  <button class="bg-[#D88914] hover:bg-[#B87309] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-xs flex items-center gap-1 transition-colors">
+                    <span>Checkout</span>
+                    <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Hero Banner inside desktop -->
+              <div class="p-6 bg-gradient-to-r from-[#FFFBF2] via-[#FFF5E0] to-[#FEEDCE] border-b border-amber-100" id="store-banner-wrapper">
+                <div class="max-w-md space-y-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white text-[#8C5202] text-[10px] font-black uppercase tracking-wider border border-amber-300" id="store-banner-pill">
+                    Seasonal Small-Batch Harvest
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight" id="store-banner-title">
+                    Pure Royal Kashmiri Saffron &amp; Botanical Elixir
+                  </h3>
+                  <p class="text-xs text-slate-700 font-medium" id="store-banner-desc">
+                    Handpicked single-estate wellness botanicals with 100% transparency. Directly packed at source with no middleman margins.
+                  </p>
+                  <div class="pt-1 flex items-center gap-2">
+                    <button class="bg-slate-900 text-white px-3 py-1.5 rounded-lg text-xs font-extrabold shadow-xs flex items-center gap-1">
+                      <span id="store-banner-btn-text">Shop Harvest 2025</span>
+                      <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                    </button>
+                    <span class="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">0% Fee Payout</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Showcase Grid -->
+              <div class="p-5 bg-slate-50/70">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" id="desktop-catalog-grid">
+                  <!-- Product Card 1 -->
+                  <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div class="w-full h-36 rounded-lg overflow-hidden bg-slate-100 mb-2.5 flex items-center justify-center">
+                        <img alt="Product" class="w-full h-full object-cover" id="prod-img-1" src="images/product-1.jpg"/>
+                      </div>
+                      <div class="text-[10px] font-extrabold uppercase text-[#8C5202]" id="prod-cat-1">Harvest Reserve</div>
+                      <div class="text-xs font-black text-slate-900 truncate" id="prod-name-1">Golden Saffron Elixir 50ml</div>
+                      <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2" id="prod-desc-1">Pure Mogra saffron strands infused with sweet almond &amp; vetiver extract.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100">
+                      <span class="text-sm font-black text-slate-900" id="prod-price-1">₹1,890</span>
+                      <button class="bg-[#D88914] text-white w-7 h-7 rounded-lg flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[15px]">add_shopping_cart</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Product Card 2 -->
+                  <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div class="w-full h-36 rounded-lg overflow-hidden bg-slate-100 mb-2.5 flex items-center justify-center">
+                        <img alt="Product" class="w-full h-full object-cover" id="prod-img-2" src="images/product-2.jpg"/>
+                      </div>
+                      <div class="text-[10px] font-extrabold uppercase text-[#8C5202]" id="prod-cat-2">Vedic Restorative</div>
+                      <div class="text-xs font-black text-slate-900 truncate" id="prod-name-2">Nilgiri Herbal Face Oil</div>
+                      <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2" id="prod-desc-2">Wildcrafted cold-pressed botanical drops for daily skin rejuvenation.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100">
+                      <span class="text-sm font-black text-slate-900" id="prod-price-2">₹1,560</span>
+                      <button class="bg-[#D88914] text-white w-7 h-7 rounded-lg flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[15px]">add_shopping_cart</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Product Card 3 -->
+                  <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div class="w-full h-36 rounded-lg overflow-hidden bg-slate-100 mb-2.5 flex items-center justify-center">
+                        <img alt="Product" class="w-full h-full object-cover" id="prod-img-3" src="images/product-3.jpg"/>
+                      </div>
+                      <div class="text-[10px] font-extrabold uppercase text-[#8C5202]" id="prod-cat-3">Artisan Keepsake</div>
+                      <div class="text-xs font-black text-slate-900 truncate" id="prod-name-3">Botanical Brass Bath Tub Set</div>
+                      <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2" id="prod-desc-3">Carved solid brass handcrafted vanity box for storing rare salts.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100">
+                      <span class="text-sm font-black text-slate-900" id="prod-price-3">₹2,490</span>
+                      <button class="bg-[#D88914] text-white w-7 h-7 rounded-lg flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[15px]">add_shopping_cart</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-emerald-600 text-[20px]">chat</span>
+                    <span class="text-xs font-bold text-slate-800">Direct WhatsApp 1-Tap Checkout Enabled</span>
+                  </div>
+                  <a class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-colors" href="https://wa.me/919940415353" target="_blank">
+                    Test Flow
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Simulator Frame -->
+        <div class="lg:col-span-4 w-full flex justify-center" id="mobile-wrapper">
+          <div class="w-full max-w-[320px] bg-[#1A1612] p-3 rounded-[44px] shadow-floating-device border border-[#3D3328] relative">
+            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-4 bg-black rounded-full z-40 flex items-center justify-end px-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            </div>
+
+            <div class="bg-white rounded-[34px] overflow-hidden pt-7 pb-2 min-h-[520px] max-h-[550px] flex flex-col justify-between border border-slate-200">
+              <div class="px-3 py-2 border-b border-slate-200 flex items-center justify-between bg-white">
+                <span class="font-black text-xs text-slate-900 truncate" id="mob-store-title">Solstice Botanicals</span>
+                <span class="text-[9px] font-bold text-emerald-700">● 0% Fee</span>
+              </div>
+              <div class="px-2.5 py-2 overflow-y-auto flex-1 space-y-2 bg-slate-50">
+                <div class="bg-amber-500 rounded-xl p-2.5 text-white">
+                  <div class="text-[9px] font-black uppercase">Mobile Web PWA</div>
+                  <div class="text-xs font-black mt-0.5" id="mob-banner-text">1-Tap WhatsApp Checkout</div>
+                </div>
+                <div class="space-y-2">
+                  <div class="bg-white p-2 rounded-xl flex items-center gap-2 border border-slate-200">
+                    <img alt="Product" class="w-12 h-12 rounded-lg object-cover" id="mob-prod-img-1" src="images/product-1.jpg"/>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-[9px] font-bold text-[#8C5202]" id="mob-prod-cat-1">Harvest Reserve</div>
+                      <div class="text-xs font-black text-slate-900 truncate" id="mob-prod-name-1">Golden Saffron Elixir</div>
+                      <div class="text-xs font-black text-emerald-700" id="mob-prod-price-1">₹1,890</div>
+                    </div>
+                  </div>
+                  <div class="bg-white p-2 rounded-xl flex items-center gap-2 border border-slate-200">
+                    <img alt="Product" class="w-12 h-12 rounded-lg object-cover" id="mob-prod-img-2" src="images/product-2.jpg"/>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-[9px] font-bold text-[#8C5202]" id="mob-prod-cat-2">Vedic Restorative</div>
+                      <div class="text-xs font-black text-slate-900 truncate" id="mob-prod-name-2">Nilgiri Face Oil</div>
+                      <div class="text-xs font-black text-emerald-700" id="mob-prod-price-2">₹1,560</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-2 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-700 bg-white">
+                <span>Total: <strong class="text-emerald-700" id="mob-cart-total">₹3,450</strong></span>
+                <button class="bg-emerald-600 text-white px-3 py-1 rounded-lg text-xs font-black">1-Tap Order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAMER MARKETPLACE COMPONENT CARDS GRID -->
+  <section class="relative px-4 sm:px-6 lg:px-8 py-14 max-w-7xl mx-auto w-full" id="marketplace-catalog">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full text-amber-700 text-xs font-black uppercase tracking-wider mb-2">
+          <span>⚡ Sovereign Storefront Suite</span>
+          <span class="text-amber-400">•</span>
+          <span>8 Core Components</span>
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-['Outfit']">
+          Featured Storefront Components
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+          Explore sovereign storefront themes, 1-tap WhatsApp checkouts, zero-fee direct gateways, and edge infrastructure.
+        </p>
+      </div>
+    </div>
+
+    <!-- Component Cards Grid (8 Core Components in Framer Service Card UI) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4" id="marketplace-cards-grid">
+      <!-- Card 1: Solstice Botanicals -->
+      <div class="framer-card framer-service-card group" data-category="storefront" data-name="Solstice Botanicals Herbal Apothecary Theme Sovereign Glass">
+        <img src="images/pin.png" class="framer-service-pin" alt="Pin" />
+        
+        <!-- Header / No. Wrapper -->
+        <div class="flex items-center justify-between w-full px-1.5 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-slate-400">01</span>
+            <span class="bg-emerald-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">FREE WITH PLAN</span>
+          </div>
+          <span class="text-[10px] font-black text-emerald-700">Speed 99/100</span>
+        </div>
+
+        <!-- Inside Content Container (Framer Service Card UI) -->
+        <div class="framer-inside-content bg-[#FBF8F1] border border-[#EBDDC3]">
+          <!-- Related Photo Box -->
+          <div class="h-40 w-full rounded-xl overflow-hidden relative group-hover:scale-[1.01] transition-transform border border-black/5 shadow-xs">
+            <img src="images/card-photo-1.jpg" class="w-full h-full object-cover object-center" alt="Solstice Botanicals Herbal Apothecary" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 flex flex-col justify-between p-2.5">
+              <div class="flex items-center justify-between">
+                <span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10">
+                  <span>🌿</span> Sovereign Glass
+                </span>
+                <span class="bg-emerald-500/90 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">Active Now</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-white font-bold bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10">
+                <span>Apothecary Grid</span>
+                <span class="text-amber-300 font-extrabold">Active Now</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titles & Description -->
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold text-brand-amber uppercase tracking-wider">Storefront Theme</div>
+            <h4 class="text-base font-black text-slate-900 leading-snug font-['Outfit']">Solstice Botanicals</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Luminous glassmorphic cards, herbarium typography, and curated bestsellers grid.</p>
+          </div>
+        </div>
+
+        <!-- Footer / Action Row -->
+        <div class="pt-3 px-1 mt-2 border-t border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <div class="w-5 h-5 rounded-full bg-slate-900 text-white text-[9px] font-bold flex items-center justify-center">G</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Gojulex Labs</span>
+          </div>
+          <button class="bg-slate-900 hover:bg-brand-amber text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors shadow-xs" onclick="switchStore('botanicals', null); scrollToStage();">
+            Preview
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Aura Heritage Jewels -->
+      <div class="framer-card framer-service-card group" data-category="storefront" data-name="Aura Heritage Jewels Atelier Fine Jewelry Theme Royal Heritage Atelier">
+        <img src="images/pin.png" class="framer-service-pin" alt="Pin" />
+        
+        <!-- Header / No. Wrapper -->
+        <div class="flex items-center justify-between w-full px-1.5 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-slate-400">02</span>
+            <span class="bg-[#B87309] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">PRO THEME</span>
+          </div>
+          <span class="text-[10px] font-black text-emerald-700">Speed 99/100</span>
+        </div>
+
+        <!-- Inside Content Container (Framer Service Card UI) -->
+        <div class="framer-inside-content bg-[#FDF7ED] border border-[#F4E0C0]">
+          <!-- Related Photo Box -->
+          <div class="h-40 w-full rounded-xl overflow-hidden relative group-hover:scale-[1.01] transition-transform border border-black/5 shadow-xs">
+            <img src="images/card-photo-2.jpg" class="w-full h-full object-cover object-center" alt="Aura Heritage Jewels 22k Temple Gold" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 flex flex-col justify-between p-2.5">
+              <div class="flex items-center justify-between">
+                <span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10">
+                  <span>✨</span> Royal Heritage Atelier
+                </span>
+                <span class="bg-amber-500/90 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">Heirloom</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-white font-bold bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10">
+                <span>Polki &amp; Temple Gold</span>
+                <span class="text-emerald-300 font-extrabold">1-Tap Sizing</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titles & Description -->
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold text-brand-amber uppercase tracking-wider">Storefront Theme</div>
+            <h4 class="text-base font-black text-slate-900 leading-snug font-['Outfit']">Aura Heritage Jewels</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Tailored for fine jewelry ateliers with high-res macro imagery and custom size consultation.</p>
+          </div>
+        </div>
+
+        <!-- Footer / Action Row -->
+        <div class="pt-3 px-1 mt-2 border-t border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <div class="w-5 h-5 rounded-full bg-slate-900 text-white text-[9px] font-bold flex items-center justify-center">G</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Gojulex Labs</span>
+          </div>
+          <button class="bg-slate-900 hover:bg-brand-amber text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors shadow-xs" onclick="switchStore('jewels', null); scrollToStage();">
+            Preview
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3: Vedic Earth Millets -->
+      <div class="framer-card framer-service-card group" data-category="storefront" data-name="Vedic Earth Organic Millets Pantry Theme Artisan Earth Pantry">
+        <img src="images/pin.png" class="framer-service-pin" alt="Pin" />
+        
+        <!-- Header / No. Wrapper -->
+        <div class="flex items-center justify-between w-full px-1.5 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-slate-400">03</span>
+            <span class="bg-emerald-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">FREE WITH PLAN</span>
+          </div>
+          <span class="text-[10px] font-black text-emerald-700">Speed 98/100</span>
+        </div>
+
+        <!-- Inside Content Container (Framer Service Card UI) -->
+        <div class="framer-inside-content bg-[#FAF3EC] border border-[#ECD8C5]">
+          <!-- Related Photo Box -->
+          <div class="h-40 w-full rounded-xl overflow-hidden relative group-hover:scale-[1.01] transition-transform border border-black/5 shadow-xs">
+            <img src="images/card-photo-3.jpg" class="w-full h-full object-cover object-center" alt="Vedic Earth Millets Pantry" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 flex flex-col justify-between p-2.5">
+              <div class="flex items-center justify-between">
+                <span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10">
+                  <span>🌾</span> Artisan Earth Pantry
+                </span>
+                <span class="bg-emerald-500/90 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">Organic</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-white font-bold bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10">
+                <span>Organic Millets</span>
+                <span class="text-amber-300 font-extrabold">Bundles Flow</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titles & Description -->
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold text-[#B36838] uppercase tracking-wider">Storefront Theme</div>
+            <h4 class="text-base font-black text-slate-900 leading-snug font-['Outfit']">Vedic Earth Millets</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Terracotta warmth, high-density grain cards, and auto-replenish pantry bundles.</p>
+          </div>
+        </div>
+
+        <!-- Footer / Action Row -->
+        <div class="pt-3 px-1 mt-2 border-t border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <div class="w-5 h-5 rounded-full bg-slate-900 text-white text-[9px] font-bold flex items-center justify-center">G</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Gojulex Labs</span>
+          </div>
+          <button class="bg-slate-900 hover:bg-brand-amber text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors shadow-xs" onclick="switchStore('pantry', null); scrollToStage();">
+            Preview
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 4: Maison Privée Couture -->
+      <div class="framer-card framer-service-card group" data-category="storefront" data-name="Maison Privee Haute Couture Runway Minimalist Luxe">
+        <img src="images/pin.png" class="framer-service-pin" alt="Pin" />
+        
+        <!-- Header / No. Wrapper -->
+        <div class="flex items-center justify-between w-full px-1.5 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-slate-400">04</span>
+            <span class="bg-[#D88914] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">PRO THEME</span>
+          </div>
+          <span class="text-[10px] font-black text-emerald-700">Speed 99/100</span>
+        </div>
+
+        <!-- Inside Content Container (Framer Service Card UI) -->
+        <div class="framer-inside-content bg-[#F8F7F5] border border-[#E5E2DC]">
+          <!-- Related Photo Box -->
+          <div class="h-40 w-full rounded-xl overflow-hidden relative group-hover:scale-[1.01] transition-transform border border-black/5 shadow-xs">
+            <img src="images/card-photo-4.jpg" class="w-full h-full object-cover object-top" alt="Maison Privée Haute Couture Runway" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 flex flex-col justify-between p-2.5">
+              <div class="flex items-center justify-between">
+                <span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10">
+                  <span>👗</span> Minimalist Luxe
+                </span>
+                <span class="bg-amber-400/90 text-slate-900 text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">Runway</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-white font-bold bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10">
+                <span>Runway Lookbook</span>
+                <span class="text-amber-300 font-extrabold">Curated Drops</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titles & Description -->
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold text-amber-600 uppercase tracking-wider">Storefront Theme</div>
+            <h4 class="text-base font-black text-slate-900 leading-snug font-['Outfit']">Maison Privée Couture</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Monochrome studio backdrop with champagne gold borders and full-bleed lookbooks.</p>
+          </div>
+        </div>
+
+        <!-- Footer / Action Row -->
+        <div class="pt-3 px-1 mt-2 border-t border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <div class="w-5 h-5 rounded-full bg-slate-900 text-white text-[9px] font-bold flex items-center justify-center">G</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Gojulex Labs</span>
+          </div>
+          <button class="bg-slate-900 hover:bg-brand-amber text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors shadow-xs" onclick="switchStore('couture', null); scrollToStage();">
+            Preview
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 5: WhatsApp 1-Tap Checkout -->
+      <div class="framer-card framer-service-card group" data-category="checkout" data-name="1-Tap WhatsApp Cart Dispatch Engine Checkout">
+        <img src="images/pin.png" class="framer-service-pin" alt="Pin" />
+        
+        <!-- Header / No. Wrapper -->
+        <div class="flex items-center justify-between w-full px-1.5 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-slate-400">05</span>
+            <span class="bg-emerald-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">CORE FLOW</span>
+          </div>
+          <span class="text-[10px] font-bold text-emerald-800">Zero Cart Drops</span>
+        </div>
+
+        <!-- Inside Content Container (Framer Service Card UI) -->
+        <div class="framer-inside-content bg-[#F2FAF5] border border-[#D1EFE0]">
+          <!-- Related Photo Box -->
+          <div class="h-40 w-full rounded-xl overflow-hidden relative group-hover:scale-[1.01] transition-transform border border-black/5 shadow-xs">
+            <img src="images/card-photo-5.jpg" class="w-full h-full object-cover object-center" alt="WhatsApp 1-Tap Checkout Flow" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 flex flex-col justify-between p-2.5">
+              <div class="flex items-center justify-between">
+                <span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10">
+                  <span>💬</span> 1-Tap WhatsApp Engine
+                </span>
+                <span class="bg-emerald-500/90 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">Active</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-white font-bold bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10">
+                <span>Pre-filled Cart</span>
+                <span class="text-emerald-300 font-extrabold">Instant UPI Link</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titles & Description -->
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold text-emerald-700 uppercase tracking-wider">Checkout Flow</div>
+            <h4 class="text-base font-black text-slate-900 leading-snug font-['Outfit']">WhatsApp 1-Tap Checkout</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Direct WhatsApp cart transfer that eliminates form fatigue and doubles mobile conversions.</p>
+          </div>
+        </div>
+
+        <!-- Footer / Action Row -->
+        <div class="pt-3 px-1 mt-2 border-t border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <div class="w-5 h-5 rounded-full bg-slate-900 text-white text-[9px] font-bold flex items-center justify-center">G</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Gojulex Labs</span>
+          </div>
+          <a class="bg-slate-900 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors shadow-xs" href="https://wa.me/919940415353" target="_blank">
+            Test Flow
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 6: 0% Commission Gateway -->
+      <div class="framer-card framer-service-card group" data-category="checkout" data-name="0% Commission Gateway Direct Merchant Gateways Razorpay Stripe">
+        <img src="images/pin.png" class="framer-service-pin" alt="Pin" />
+        
+        <!-- Header / No. Wrapper -->
+        <div class="flex items-center justify-between w-full px-1.5 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-slate-400">06</span>
+            <span class="bg-[#D88914] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">ZERO FEES</span>
+          </div>
+          <span class="text-[10px] font-bold text-amber-800">100% Retained</span>
+        </div>
+
+        <!-- Inside Content Container (Framer Service Card UI) -->
+        <div class="framer-inside-content bg-[#FEF8ED] border border-[#F5E5C6]">
+          <!-- Related Photo Box -->
+          <div class="h-40 w-full rounded-xl overflow-hidden relative group-hover:scale-[1.01] transition-transform border border-black/5 shadow-xs">
+            <img src="images/card-photo-6.jpg" class="w-full h-full object-cover object-center" alt="0% Commission Gateway Direct Merchant Stack" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 flex flex-col justify-between p-2.5">
+              <div class="flex items-center justify-between">
+                <span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10">
+                  <span>💰</span> Direct Merchant Gateways
+                </span>
+                <span class="bg-amber-500/90 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">0% Cut</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-white font-bold bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10">
+                <span>Razorpay / Stripe</span>
+                <span class="text-amber-300 font-extrabold">₹0 Platform Cut</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titles & Description -->
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold text-brand-amber uppercase tracking-wider">Settlement Architecture</div>
+            <h4 class="text-base font-black text-slate-900 leading-snug font-['Outfit']">0% Commission Gateway</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Connect your Razorpay, Cashfree, or Stripe account. 100% of customer money goes directly to you.</p>
+          </div>
+        </div>
+
+        <!-- Footer / Action Row -->
+        <div class="pt-3 px-1 mt-2 border-t border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <div class="w-5 h-5 rounded-full bg-slate-900 text-white text-[9px] font-bold flex items-center justify-center">G</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Gojulex Labs</span>
+          </div>
+          <a class="bg-slate-900 hover:bg-brand-amber text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors shadow-xs" href="#bento-stack">
+            Calculate
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 7: Edge DNS Router -->
+      <div class="framer-card framer-service-card group" data-category="infrastructure" data-name="Sub-200ms Global Edge DNS Router SSL Custom Domain">
+        <img src="images/pin.png" class="framer-service-pin" alt="Pin" />
+        
+        <!-- Header / No. Wrapper -->
+        <div class="flex items-center justify-between w-full px-1.5 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-slate-400">07</span>
+            <span class="bg-emerald-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">INFRASTRUCTURE</span>
+          </div>
+          <span class="text-[10px] font-bold text-emerald-700">Sub-200ms</span>
+        </div>
+
+        <!-- Inside Content Container (Framer Service Card UI) -->
+        <div class="framer-inside-content bg-[#F3F6FA] border border-[#DCE4EE]">
+          <!-- Related Photo Box -->
+          <div class="h-40 w-full rounded-xl overflow-hidden relative group-hover:scale-[1.01] transition-transform border border-black/5 shadow-xs">
+            <img src="images/card-photo-7.jpg" class="w-full h-full object-cover object-center" alt="Edge DNS Global Server Infrastructure" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 flex flex-col justify-between p-2.5">
+              <div class="flex items-center justify-between">
+                <span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10">
+                  <span>⚡</span> edge.gojulex.shop
+                </span>
+                <span class="bg-emerald-500/90 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs font-mono">TLS 1.3</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-white font-bold bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10 font-mono">
+                <span>256-Bit Wildcard</span>
+                <span class="text-emerald-300 font-extrabold">AUTO-SSL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titles & Description -->
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Infrastructure</div>
+            <h4 class="text-base font-black text-slate-900 leading-snug font-['Outfit']">Edge DNS Router</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Connect custom domains from any registrar in 3 clicks with automated SSL wildcard certificates.</p>
+          </div>
+        </div>
+
+        <!-- Footer / Action Row -->
+        <div class="pt-3 px-1 mt-2 border-t border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <div class="w-5 h-5 rounded-full bg-slate-900 text-white text-[9px] font-bold flex items-center justify-center">G</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Gojulex Labs</span>
+          </div>
+          <a class="bg-slate-900 hover:bg-brand-amber text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors shadow-xs" href="#dns-guide">
+            View Guide
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 8: Transparent Pricing Matrix -->
+      <div class="framer-card framer-service-card group" data-category="infrastructure" data-name="Dynamic Pricing Matrix Tier Toggle Component">
+        <img src="images/pin.png" class="framer-service-pin" alt="Pin" />
+        
+        <!-- Header / No. Wrapper -->
+        <div class="flex items-center justify-between w-full px-1.5 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-slate-400">08</span>
+            <span class="bg-slate-900 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">UI MODULE</span>
+          </div>
+          <span class="text-[10px] font-bold text-slate-600">Save 20% Toggle</span>
+        </div>
+
+        <!-- Inside Content Container (Framer Service Card UI) -->
+        <div class="framer-inside-content bg-[#F6F8FA] border border-[#E2E8F0]">
+          <!-- Related Photo Box -->
+          <div class="h-40 w-full rounded-xl overflow-hidden relative group-hover:scale-[1.01] transition-transform border border-black/5 shadow-xs">
+            <img src="images/card-photo-8.jpg" class="w-full h-full object-cover object-center" alt="Transparent Pricing Matrix Dashboard" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 flex flex-col justify-between p-2.5">
+              <div class="flex items-center justify-between">
+                <span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10">
+                  <span>💳</span> Tier Matrix Component
+                </span>
+                <span class="bg-slate-900/90 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">Flat Rate</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-white font-bold bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10">
+                <span>₹999 / ₹1,999 / ₹3,499</span>
+                <span class="text-emerald-300 font-extrabold">Flat Tiers</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titles & Description -->
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Pricing Module</div>
+            <h4 class="text-base font-black text-slate-900 leading-snug font-['Outfit']">Transparent Pricing Matrix</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Predictable monthly subscriptions with zero hidden transaction costs or penalties.</p>
+          </div>
+        </div>
+
+        <!-- Footer / Action Row -->
+        <div class="pt-3 px-1 mt-2 border-t border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <div class="w-5 h-5 rounded-full bg-slate-900 text-white text-[9px] font-bold flex items-center justify-center">G</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Gojulex Labs</span>
+          </div>
+          <a class="bg-slate-900 hover:bg-brand-amber text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors shadow-xs" href="#pricing">
+            View Plans
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASYMMETRIC BENTO GRID -->
+  <section class="relative px-4 sm:px-6 lg:px-8 py-14 max-w-7xl mx-auto w-full" id="bento-stack">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-extrabold uppercase tracking-wider mb-2 border border-slate-200">
+          <span class="material-symbols-outlined text-[15px] text-brand-amber">grid_view</span> Modular Infrastructure
+        </div>
+        <h3 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          Engineered for Independent Sovereignty
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1 max-w-2xl">
+          Say goodbye to platform tax. Calculate how much more you earn every month when transaction fees drop to zero.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <!-- Bento 1: Fee Calculator (8 Cols) -->
+      <div class="md:col-span-12 lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-card flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-black border border-emerald-200">
+              <span class="material-symbols-outlined text-[14px]">savings</span> 0% Commission Guarantee
+            </span>
+            <span class="text-xs font-bold text-slate-400">Live Math</span>
+          </div>
+          <div>
+            <h4 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              Calculate Your Monthly Savings
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">
+              Drag the slider to your store's estimated gross monthly sales volume:
+            </p>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <div class="flex items-center justify-between text-xs font-extrabold text-slate-800">
+              <span>Gross Monthly Sales:</span>
+              <span class="text-base font-black text-slate-900 font-mono" id="slider-sales-label">₹2,50,000 /mo</span>
+            </div>
+            <input class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" id="sales-fee-slider" max="1000000" min="50000" oninput="updateFeeCalculator(this.value)" step="25000" type="range" value="250000"/>
+            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+              <span>₹50,000</span>
+              <span>₹5,00,000</span>
+              <span>₹10,00,000+</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="bg-red-50 p-3 rounded-2xl border border-red-200 text-center">
+              <div class="text-[10px] font-bold text-red-600 uppercase">Other Platforms Take</div>
+              <div class="text-lg font-black text-red-700 font-mono mt-0.5" id="calc-competitor-fee">-₹7,500 /mo</div>
+              <div class="text-[10px] text-red-500">2% - 3% Platform Cut</div>
+            </div>
+            <div class="bg-emerald-50 p-3 rounded-2xl border-2 border-emerald-400 text-center">
+              <div class="text-[10px] font-bold text-emerald-800 uppercase">Gojulex Platform Fee</div>
+              <div class="text-lg font-black text-emerald-700 font-mono mt-0.5">₹0 /mo</div>
+              <div class="text-[10px] text-emerald-800 font-extrabold">0.00% Always</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-center">
+              <div class="text-[10px] font-bold text-slate-600 uppercase">Annual Retained Money</div>
+              <div class="text-lg font-black text-slate-900 font-mono mt-0.5" id="calc-annual-saved">+₹90,000 /yr</div>
+              <div class="text-[10px] text-brand-amber font-extrabold">100% Yours</div>
+            </div>
+          </div>
+        </div>
+        <div class="pt-4 mt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Direct merchant payouts via Razorpay, Stripe, or Cashfree</span>
+          <a class="text-slate-900 font-bold hover:underline" href="#pricing">See Pricing →</a>
+        </div>
+      </div>
+
+      <!-- Bento 2: WhatsApp Checkout (4 Cols) -->
+      <div class="md:col-span-12 lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-card flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-[#25D366] text-white flex items-center justify-center font-bold">
+            <span class="material-symbols-outlined text-[20px]">chat</span>
+          </div>
+          <div>
+            <h4 class="text-lg font-black text-slate-900 tracking-tight">1-Tap WhatsApp Cart</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              Eliminates multi-step form drop-offs. Orders dispatch straight to WhatsApp with delivery address and payment verification.
+            </p>
+          </div>
+          <div class="bg-slate-100 p-2.5 rounded-xl text-xs space-y-1 font-mono text-slate-800">
+            <div class="text-emerald-700 font-bold">#GJ-8924 • 1-Tap Order</div>
+            <div class="text-[11px] text-slate-600">Golden Saffron Elixir 50ml</div>
+            <div class="text-[11px] text-slate-900 font-bold pt-1 border-t border-slate-200 flex justify-between">
+              <span>₹1,890</span>
+              <span class="text-emerald-700">VERIFIED ✓</span>
+            </div>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 text-xs font-bold text-slate-600">
+          64% reduction in checkout drop-offs
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- MAGIC UI HIGHLIGHTER SHOWCASE: ABOUT THIS SITE (CARDLESS EDITORIAL)       -->
+  <!-- ========================================================================= -->
+  <section class="relative px-4 sm:px-6 lg:px-8 py-16 max-w-4xl mx-auto w-full text-center" id="about-site-highlighter">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-extrabold uppercase tracking-wider mb-8 border border-slate-200/80">
+      <span class="material-symbols-outlined text-[15px] text-brand-amber">auto_awesome</span>
+      <span>The Gojulex Thesis</span>
+    </div>
+
+    <!-- Magic UI Highlighter Animated Paragraph Section -->
+    <div class="text-center max-w-4xl mx-auto space-y-6">
+      <!-- Lead Highlight Sentence -->
+      <p class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 leading-relaxed md:leading-relaxed tracking-tight">
+        The <span class="magic-highlighter" data-action="underline" data-color="#FF9800" data-stroke-width="2.5">Gojulex Sovereign Platform</span> is engineered to liberate direct merchants from platform tax, ensuring your brand keeps <span class="magic-highlighter font-black text-slate-950" data-action="highlight" data-color="#87CEFA">100% of every rupee earned</span> through direct-to-bank settlements.
+      </p>
+
+      <!-- Expansive Narrative Paragraph -->
+      <p class="text-sm sm:text-base md:text-lg text-slate-600 font-medium leading-relaxed max-w-3xl mx-auto">
+        Instead of losing valuable customers to tedious multi-step checkout forms, our conversion-focused <span class="magic-highlighter font-bold text-slate-900" data-action="underline" data-color="#25D366" data-stroke-width="2">1-Tap WhatsApp Ordering Engine</span> instantly transfers cart items, delivery locations, and verified instant UPI links directly into a frictionless chat experience. Powered by automated 256-bit SSL wildcard encryption and sub-200ms edge routing, Gojulex makes high-conversion boutique storefronts <span class="magic-highlighter font-black text-slate-950" data-action="highlight" data-color="#FCD34D">stand out effortlessly</span> across India and worldwide.
+      </p>
+
+      <!-- Concluding Promise Statement -->
+      <p class="text-xs sm:text-sm text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed pt-1">
+        Whether you are launching handcrafted organic harvests, heritage uncut Polki jewels, or runway couture drops, Gojulex delivers absolute architectural freedom with zero monthly revenue penalties.
+      </p>
+    </div>
+
+    <!-- Value Pillars -->
+    <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-bold text-slate-700 mt-8 pt-8 border-t border-slate-200/60 max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600 font-black">✓</span> 0% Platform Commission</span>
+      <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600 font-black">✓</span> 1-Tap WhatsApp Cart Engine</span>
+      <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600 font-black">✓</span> Direct Razorpay / UPI Gateways</span>
+      <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600 font-black">✓</span> Sub-200ms Edge Anycast DNS</span>
+    </div>
+  </section>
+
+  <!-- TRANSPARENT PRICING SECTION -->
+  <section class="relative px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto w-full" id="pricing">
+    <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
+        <span class="material-symbols-outlined text-[15px] text-brand-amber">verified</span> Flat Predictable Pricing
+      </div>
+      <h3 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        Transparent Subscription Tiers
+      </h3>
+      <p class="text-sm text-slate-500 font-medium">
+        No transaction cuts, no revenue gates. Keep 100% of every rupee you earn.
+      </p>
+
+      <div class="pt-2 flex items-center justify-center gap-3">
+        <span class="text-xs font-bold text-slate-600" id="monthly-label">Monthly</span>
+        <button aria-label="Toggle Billing Interval" class="w-12 h-7 rounded-full bg-slate-200 p-1 transition-colors relative focus:outline-none" id="billing-toggle-btn" onclick="toggleBillingCycle()">
+          <div class="w-5 h-5 rounded-full bg-slate-900 shadow-sm transition-transform duration-200" id="billing-toggle-dot"></div>
+        </button>
+        <span class="text-xs font-black text-slate-900 flex items-center gap-1.5" id="annual-label">
+          <span>Annually</span>
+          <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full">Save 20%</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      <!-- Starter -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-card flex flex-col justify-between">
+        <div class="space-y-4">
+          <div>
+            <div class="text-xs font-extrabold text-slate-500 uppercase">Starter Tier</div>
+            <h4 class="text-xl font-black text-slate-900 mt-0.5">Independent Maker</h4>
+            <p class="text-xs text-slate-500 mt-1">For new creators &amp; boutique craft launches.</p>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-3xl font-black text-slate-900 font-mono" id="price-starter">₹999</span>
+              <span class="text-xs text-slate-500 font-medium">/ month</span>
+            </div>
+            <div class="text-[11px] font-bold text-emerald-700 mt-0.5">0% Commission Guaranteed</div>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-700 border-t border-slate-100 pt-3">
+            <li class="flex items-center gap-2">✓ Up to 100 Active Product SKUs</li>
+            <li class="flex items-center gap-2">✓ 1-Tap WhatsApp Ordering Cart</li>
+            <li class="flex items-center gap-2">✓ Free Gojulex Subdomain</li>
+            <li class="flex items-center gap-2">✓ Direct Razorpay / UPI Gateway</li>
+          </ul>
+        </div>
+        <div class="pt-5 border-t border-slate-100 mt-4">
+          <a class="block w-full py-2.5 text-center rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs transition-colors" href="/admin/login">
+            Launch Starter
+          </a>
+        </div>
+      </div>
+
+      <!-- Business (Featured) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-slate-900 shadow-card-hover flex flex-col justify-between relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-black uppercase px-3 py-0.5 rounded-full">
+          Most Popular
+        </div>
+        <div class="space-y-4 pt-1">
+          <div>
+            <div class="text-xs font-extrabold text-brand-amber uppercase">Business Atelier</div>
+            <h4 class="text-xl font-black text-slate-900 mt-0.5">Growing Brand</h4>
+            <p class="text-xs text-slate-500 mt-1">For established boutiques &amp; scaling direct brands.</p>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-3xl font-black text-slate-900 font-mono" id="price-business">₹1,999</span>
+              <span class="text-xs text-slate-500 font-medium">/ month</span>
+            </div>
+            <div class="text-[11px] font-bold text-emerald-700 mt-0.5">0% Commission Guaranteed</div>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-800 font-semibold border-t border-slate-100 pt-3">
+            <li class="flex items-center gap-2">✓ Unlimited SKUs &amp; Product Catalogs</li>
+            <li class="flex items-center gap-2">✓ Custom Domain (`yourbrand.in`)</li>
+            <li class="flex items-center gap-2">✓ Automated 256-Bit SSL Wildcard</li>
+            <li class="flex items-center gap-2">✓ All 4 Architectural Designer Themes</li>
+            <li class="flex items-center gap-2">✓ Priority WhatsApp Technical Support</li>
+          </ul>
+        </div>
+        <div class="pt-5 border-t border-slate-100 mt-4">
+          <a class="block w-full py-2.5 text-center rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition-colors" href="/admin/login">
+            Claim Business Store
+          </a>
+        </div>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-card flex flex-col justify-between">
+        <div class="space-y-4">
+          <div>
+            <div class="text-xs font-extrabold text-slate-500 uppercase">Enterprise Pro</div>
+            <h4 class="text-xl font-black text-slate-900 mt-0.5">Multi-Outlet</h4>
+            <p class="text-xs text-slate-500 mt-1">For multi-brand houses &amp; high volume sellers.</p>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-3xl font-black text-slate-900 font-mono" id="price-enterprise">₹3,499</span>
+              <span class="text-xs text-slate-500 font-medium">/ month</span>
+            </div>
+            <div class="text-[11px] font-bold text-emerald-700 mt-0.5">0% Commission Guaranteed</div>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-700 border-t border-slate-100 pt-3">
+            <li class="flex items-center gap-2">✓ Everything in Business Atelier</li>
+            <li class="flex items-center gap-2">✓ Multiple Custom Domains (Sub-brands)</li>
+            <li class="flex items-center gap-2">✓ Custom ERP &amp; Shiprocket Logistics API</li>
+            <li class="flex items-center gap-2">✓ 99.99% Guaranteed SLA Uptime</li>
+          </ul>
+        </div>
+        <div class="pt-5 border-t border-slate-100 mt-4">
+          <a class="block w-full py-2.5 text-center rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs transition-colors" href="https://wa.me/919940415353" target="_blank">
+            Contact Enterprise Desk
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAGIC UI SCROLL BASED VELOCITY SECTION -->
+  <section class="relative w-full py-10 md:py-16 overflow-hidden" id="velocity-scroll">
+    <div class="relative flex w-full flex-col items-center justify-center overflow-hidden">
+      <div id="scroll-velocity-container" class="w-full flex flex-col gap-2 md:gap-3.5 text-3xl font-black tracking-tight md:text-6xl md:leading-[4.75rem] select-none">
+        
+        <!-- Row 1: Solid Slate-900 with Amber ✦ Accents -->
+        <div class="scroll-velocity-row w-full overflow-hidden whitespace-nowrap flex flex-nowrap text-slate-900" data-base-velocity="20" data-direction="1">
+          <div class="scroll-velocity-track flex flex-nowrap shrink-0 will-change-transform">
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">SOVEREIGN COMMERCE <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">0% PLATFORM TAX <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">1-TAP WHATSAPP CART <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">DIRECT UPI SETTLEMENTS <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">ARCHITECTURAL ATELIERS <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+          </div>
+          <div class="scroll-velocity-track-clone flex flex-nowrap shrink-0 will-change-transform" aria-hidden="true">
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">SOVEREIGN COMMERCE <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">0% PLATFORM TAX <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">1-TAP WHATSAPP CART <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">DIRECT UPI SETTLEMENTS <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">ARCHITECTURAL ATELIERS <span class="text-amber-500 text-2xl md:text-3xl">✦</span></span>
+          </div>
+        </div>
+
+        <!-- Row 2: Hollow Outlined Stroke with Slate ✦ Accents -->
+        <div class="scroll-velocity-row w-full overflow-hidden whitespace-nowrap flex flex-nowrap text-stroke" data-base-velocity="20" data-direction="-1">
+          <div class="scroll-velocity-track flex flex-nowrap shrink-0 will-change-transform">
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">INDEPENDENT MERCHANTS <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">SUB-200MS EDGE ROUTING <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">AUTOMATED SSL WILDCARD <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">ZERO REVENUE GATES <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">DIRECT-TO-BANK PAYOUTS <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+          </div>
+          <div class="scroll-velocity-track-clone flex flex-nowrap shrink-0 will-change-transform" aria-hidden="true">
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">INDEPENDENT MERCHANTS <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">SUB-200MS EDGE ROUTING <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">AUTOMATED SSL WILDCARD <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">ZERO REVENUE GATES <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+            <span class="inline-flex items-center gap-5 mr-8 md:mr-12">DIRECT-TO-BANK PAYOUTS <span class="text-slate-300 text-2xl md:text-3xl">✦</span></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Left & Right Soft Edge Fades (Balanced 120px masks) -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-24 md:w-36 bg-gradient-to-r from-[#FAFAFA] to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-24 md:w-36 bg-gradient-to-l from-[#FAFAFA] to-transparent z-10"></div>
+    </div>
+  </section>
+
+  <!-- DEVELOPER DNS CONSOLE & EDGE INFRASTRUCTURE -->
+  <section class="relative px-4 sm:px-6 lg:px-8 py-10 max-w-7xl mx-auto w-full" id="dns-guide">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-card">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+            <span class="material-symbols-outlined text-[15px]">dns</span> Edge DNS Router
+          </div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">Connect Custom Domain in 3 Clicks</h3>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed font-medium">
+            Use any registrar: GoDaddy, Namecheap, Google, or Cloudflare. Point a single CNAME record and our global edge router auto-provisions SSL.
+          </p>
+          <div class="pt-2">
+            <a class="inline-flex items-center gap-1 text-xs font-bold text-slate-900 hover:text-brand-amber transition-colors" href="https://wa.me/919940415353" target="_blank">
+              <span>Need personal setup help? Chat with engineering on WhatsApp</span>
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#111827] p-5 rounded-2xl border border-slate-800 text-xs font-mono text-slate-200 space-y-3 shadow-lg">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-800 text-slate-400 text-[11px]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span>edge.gojulex.shop</span>
+            </div>
+            <span>DNS Router: 200 OK</span>
+          </div>
+          <div class="space-y-1.5 text-[11px]">
+            <div class="flex items-center justify-between bg-slate-900/80 p-2 rounded-lg border border-slate-800">
+              <span class="text-amber-400">CNAME record</span>
+              <span class="text-slate-300">www.yourbrand.in</span>
+              <span class="text-emerald-400">edge.gojulex.shop</span>
+              <button class="bg-white/10 hover:bg-white/20 text-white text-[10px] px-2 py-0.5 rounded transition-colors" onclick="copyDnsRecord('edge.gojulex.shop', this)">
+                Copy
+              </button>
+            </div>
+            <div class="flex items-center justify-between bg-slate-900/80 p-2 rounded-lg border border-slate-800">
+              <span class="text-amber-400">SSL Wildcard</span>
+              <span class="text-slate-300">TLS 1.3 / 256-bit</span>
+              <span class="text-emerald-400 font-bold">AUTO-ISSUED ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRE-FOOTER CLAIM SUBDOMAIN CONCIERGE -->
+  <section class="relative px-4 sm:px-6 lg:px-8 py-12 max-w-7xl mx-auto w-full">
+    <div class="bg-gradient-to-br from-slate-900 to-[#181512] text-white rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-floating-device relative overflow-hidden space-y-6">
+      <div class="max-w-2xl mx-auto space-y-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold">
+          <span>⚡ Instant Activation</span>
+          <span>•</span>
+          <span>Direct Merchant Settlements</span>
+        </div>
+        <h3 class="text-2xl sm:text-4xl font-black tracking-tight">
+          Claim Your Brand Store Handle
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 font-medium">
+          Reserve your vanity handle today. Start selling with WhatsApp 1-tap ordering in minutes.
+        </p>
+      </div>
+
+      <form class="max-w-md mx-auto bg-white p-1.5 rounded-2xl flex flex-col sm:flex-row gap-2" onsubmit="handleSimulatorClaim(event)">
+        <div class="flex-1 flex items-center gap-1.5 px-3">
+          <span class="text-xs font-bold text-slate-400 font-mono">gojulex.shop/</span>
+          <input class="w-full text-xs font-extrabold text-slate-900 focus:outline-none placeholder-slate-400 py-1.5 border-0 ring-0 focus:ring-0 bg-transparent font-sans" id="claim-subdomain-input" placeholder="mybrand" required="" type="text"/>
+        </div>
+        <button class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors whitespace-nowrap" type="submit">
+          Claim Handle
+        </button>
+      </form>
+
+      <div class="hidden max-w-sm mx-auto p-3 rounded-xl bg-emerald-500 text-white text-xs font-bold" id="simulator-claim-toast">
+        <span id="simulator-toast-msg">Handle reserved!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEAN MODERN FOOTER -->
+  <footer class="border-t border-slate-200 bg-white py-12 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img alt="Gojulex Logo" width="287" height="113" style="aspect-ratio: 287/113;" class="h-8 w-auto object-contain" src="images/go-julex-logo.png"/>
+          <span class="text-slate-400">|</span>
+          <span class="font-medium">Sovereign E-Commerce Infrastructure</span>
+        </div>
+        <div class="flex items-center gap-6 font-semibold text-slate-600">
+          <a class="hover:text-slate-900" href="#stage-spotlight">Showcase</a>
+          <a class="hover:text-slate-900" href="#bento-stack">Bento Stack</a>
+          <a class="hover:text-slate-900" href="#pricing">Pricing</a>
+          <a class="hover:text-slate-900" href="#dns-guide">Edge DNS</a>
+          <a class="hover:text-slate-900 text-emerald-700 font-bold" href="https://wa.me/919940415353" target="_blank">WhatsApp Support</a>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+        <div>© 2025 Gojulex Technologies. All Rights Reserved.</div>
+        <div class="flex items-center gap-3">
+          <span>256-Bit TLS 1.3</span>
+          <span>•</span>
+          <span>Multi-Tenant Partitioned</span>
+          <span>•</span>
+          <span class="text-emerald-700 font-bold">● All Systems Operational</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- 3. INTERACTIVE 3D HALLWAY CAMERA ENGINE & MARKETPLACE SCRIPTS             -->
+<!-- ========================================================================= -->
+<script src="rough-notation.iife.js"></script>
+<script src="hallway.js"></script>
 <script>
-  // Store varieties database
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Initialize 3D Hero Hallway Gallery
+    const mount = document.getElementById('hallway-container');
+    if (mount && window.createHallway) {
+      const cards = [
+        {
+          title: "Gojulex Sovereign Storefront Suite",
+          meta: "Multi-Device • 0% Commission • Live Simulator",
+          src: "images/hero-card-1-storefront.jpg?v=sharp",
+          link: "#stage-spotlight"
+        },
+        {
+          title: "1-Tap WhatsApp Cart Dispatch",
+          meta: "Mobile Web PWA • Zero Drop-Offs • +38% Orders",
+          src: "images/hero-card-2-whatsapp.jpg?v=sharp",
+          link: "#marketplace-start"
+        },
+        {
+          title: "0% Commission Direct Gateway Stack",
+          meta: "Razorpay, Cashfree & Stripe • 100% Payouts Direct",
+          src: "images/hero-card-3-gateway.jpg?v=sharp",
+          link: "#pricing"
+        },
+        {
+          title: "Aura Heritage Jewels — Bridal Atelier",
+          meta: "22k Temple Gold & Uncut Polki Theme • ₹12,400",
+          src: "images/hero-card-4-jewels.jpg?v=sharp",
+          link: "#stage-spotlight"
+        },
+        {
+          title: "Maison Privée — Haute Couture Runway",
+          meta: "Handwoven Mulberry Silks & Apparel • ₹14,500",
+          src: "images/hero-card-5-couture.jpg?v=sharp",
+          link: "#stage-spotlight"
+        },
+        {
+          title: "Solstice Botanicals & Earth Pantry",
+          meta: "Farm-Direct Ayurvedic & Ancient Grains • ₹1,890",
+          src: "images/hero-card-6-botanicals.jpg?v=sharp",
+          link: "#stage-spotlight"
+        }
+      ];
+
+      window.hallwayInstance = createHallway(mount, {
+        cards: cards,
+        endSrc: "images/portal-gateway.jpg",
+        focus: 0,
+        intro: {
+          heading: "Walk Through The Future of Commerce.",
+          text: "Scroll down to travel through our gallery of sovereign storefront collections. Step through the doorway ahead to enter the live marketplace.",
+          label1: "Explore Storefronts",
+          link1: "#marketplace-start",
+          label2: "Transparent Pricing",
+          link2: "#pricing"
+        },
+        onArrive: () => {
+          console.log('Arrived at doorway portal!');
+        }
+      });
+    }
+
+    // 2. Initialize Magic UI Highlighter Effect
+    initMagicHighlighter();
+
+    // Handle direct hash navigation on initial load (e.g., #marketplace-start, #pricing, etc.)
+    if (window.location.hash) {
+      const hashTarget = document.querySelector(window.location.hash);
+      if (hashTarget) {
+        setTimeout(() => {
+          hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }, 60);
+      }
+    }
+  });
+
+  // Magic UI Highlighter implementation using rough-notation
+  function initMagicHighlighter() {
+    if (typeof RoughNotation === 'undefined') return;
+
+    const targets = document.querySelectorAll('.magic-highlighter');
+    if (!targets.length) return;
+
+    const annotations = [];
+    targets.forEach(el => {
+      const action = el.getAttribute('data-action') || 'highlight';
+      const color = el.getAttribute('data-color') || '#87CEFA';
+      const strokeWidth = parseFloat(el.getAttribute('data-stroke-width') || (action === 'underline' ? '2.5' : '1.5'));
+
+      const a = RoughNotation.annotate(el, {
+        type: action,
+        color: color,
+        strokeWidth: strokeWidth,
+        animationDuration: 800,
+        multiline: true,
+        padding: action === 'highlight' ? [2, 6, 2, 6] : [2, 0, 2, 0],
+        iterations: action === 'underline' ? 2 : 1
+      });
+      annotations.push(a);
+    });
+
+    const group = RoughNotation.annotationGroup(annotations);
+
+    const section = document.getElementById('about-site-highlighter');
+    if (section && 'IntersectionObserver' in window) {
+      let animated = false;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !animated) {
+            animated = true;
+            setTimeout(() => { group.show(); }, 200);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(section);
+    } else {
+      setTimeout(() => { group.show(); }, 300);
+    }
+  }
+</script>
+<script>
+
+  // -------------------------------------------------------------
+  // Store Simulation Database & Controls
+  // -------------------------------------------------------------
   const STORE_DATA = {
     botanicals: {
       key: 'botanicals',
@@ -988,11 +1513,9 @@
       title: 'Solstice Botanicals & Wellness',
       tagline: 'Artisanal Fine Herbal Apothecary',
       bannerPill: 'Seasonal Small-Batch Harvest',
-      bannerTitle: 'Pure Royal Kashmiri Saffron & Cold-Pressed Botanical Elixir',
+      bannerTitle: 'Pure Royal Kashmiri Saffron & Botanical Elixir',
       bannerDesc: 'Handpicked single-estate wellness botanicals with 100% transparency. Directly packed at source with no middleman margins.',
       bannerBtn: 'Shop Harvest 2025',
-      graphicTitle: 'Sovereign Reserve',
-      bannerIcon: '🌿',
       bagCount: '2 Items',
       bagTotal: '₹3,450',
       mobBanner: '1-Tap WhatsApp Checkout Enabled',
@@ -1002,27 +1525,21 @@
           name: 'Golden Saffron Elixir 50ml',
           desc: 'Pure Mogra saffron strands infused with sweet almond & vetiver extract.',
           price: '₹1,890',
-          oldPrice: '₹2,400',
-          badge: 'FREE SHIPPING',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAwLZ8K3H0bYUUoqmXLkJYI38n5lN7xAwNSVY0DNQcqu6Aybc3EbjrgF3xqATMO76qG8jQCSB5mNTPvOoPB6XeaBzva6MyDKJzE9R6muvmuYX5M-WyzGkhgBqlk8-6Jv1KwFWktd_sg9uhj2KFz-ADWtKLfvbBLv-DyxHLtOZIy_QG71H6mYPTnl4dmmMJeSk7NRGOjftXcdwbcNemW-TrOC7MI2I1nxa_Zo1Zr8U7F0GAnBKZugDaTBg'
+          img: 'images/product-1.jpg'
         },
         {
           cat: 'Vedic Restorative',
           name: 'Nilgiri Herbal Face Oil',
           desc: 'Wildcrafted cold-pressed botanical drops for daily skin rejuvenation.',
           price: '₹1,560',
-          oldPrice: '',
-          badge: 'BESTSELLER',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAKuQdM7P58i5wAr8Q1uns1qYIpgxtKaB-MqaF-RwzC6D0DswmAqKf5DoAf4y_eIjlf4-rhz3sNTP6q8SbqzKompxPqqfcR4nuR2oua5cKNXvMAA90VHRK9n-sc5NJzgr-cHZIlcw0KkJBAr2rTXmAG1Pw6YHDWDSeCpWJREUrF555CfrEJLkU0DXKC0Wmeb0KiTZY5rHCz4W2NCNj-HCZnny0riYu0v1ZRac14xfDmXIj1aza7iBBqAg'
+          img: 'images/product-2.jpg'
         },
         {
           cat: 'Artisan Keepsake',
           name: 'Botanical Brass Bath Tub Set',
           desc: 'Carved solid brass handcrafted vanity box for storing rare salts.',
           price: '₹2,490',
-          oldPrice: '',
-          badge: 'LOW STOCK',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCnXcMSdeDoQAxNRl0IF57A2evCHAiiRKzyPD3ZdPJpjB5NFpicPFO3Hff4HKtbiSIAKDZ07G_cMenf6M-7BodSOfUXILGQ5j-bcluRDGptbp5O6GdoGchkSE6VIo7PTJaD_dsJPX1le17TmuRG_OKfFhMnOs8RB4IF5rjPuOAFb5X5EdSHRJQ_KJeEoF6DIdyT9phhJBJ5cRwAANNq-gZRICF-X5etUxzaLmKRxUeWLPGMH1MjR7OPww'
+          img: 'images/product-3.jpg'
         }
       ]
     },
@@ -1037,8 +1554,6 @@
       bannerTitle: 'Handcrafted Royal Polki & Emerald Temple Heritage Sets',
       bannerDesc: 'Bespoke heirlooms meticulously crafted by generational master karigars in Jaipur & Bikaner.',
       bannerBtn: 'Explore Bridal Collection',
-      graphicTitle: 'Royal Polki Atelier',
-      bannerIcon: '✨',
       bagCount: '1 Heirloom',
       bagTotal: '₹14,850',
       mobBanner: 'Direct WhatsApp Concierge & Custom Sizing',
@@ -1048,27 +1563,21 @@
           name: 'Imperial Polki Choker Necklace',
           desc: 'Uncut real emerald and ruby cabochon setting on micro-engraved 22k gold foil.',
           price: '₹12,400',
-          oldPrice: '₹15,000',
-          badge: 'HANDCRAFTED',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAwLZ8K3H0bYUUoqmXLkJYI38n5lN7xAwNSVY0DNQcqu6Aybc3EbjrgF3xqATMO76qG8jQCSB5mNTPvOoPB6XeaBzva6MyDKJzE9R6muvmuYX5M-WyzGkhgBqlk8-6Jv1KwFWktd_sg9uhj2KFz-ADWtKLfvbBLv-DyxHLtOZIy_QG71H6mYPTnl4dmmMJeSk7NRGOjftXcdwbcNemW-TrOC7MI2I1nxa_Zo1Zr8U7F0GAnBKZugDaTBg'
+          img: 'images/product-1.jpg'
         },
         {
           cat: 'Atelier Jhumkas',
           name: 'Filigree Bell Chandelier Earrings',
           desc: 'Delicate hand-hammered wirework finished with freshwater seed pearls.',
           price: '₹2,450',
-          oldPrice: '₹3,200',
-          badge: 'HOT SELLER',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAKuQdM7P58i5wAr8Q1uns1qYIpgxtKaB-MqaF-RwzC6D0DswmAqKf5DoAf4y_eIjlf4-rhz3sNTP6q8SbqzKompxPqqfcR4nuR2oua5cKNXvMAA90VHRK9n-sc5NJzgr-cHZIlcw0KkJBAr2rTXmAG1Pw6YHDWDSeCpWJREUrF555CfrEJLkU0DXKC0Wmeb0KiTZY5rHCz4W2NCNj-HCZnny0riYu0v1ZRac14xfDmXIj1aza7iBBqAg'
+          img: 'images/product-2.jpg'
         },
         {
           cat: 'Velvet Keepsake',
           name: 'Hand-Carved Peacock Treasure Chest',
           desc: 'Solid cast brass box with scarlet velvet lining for precious rings and coins.',
           price: '₹2,100',
-          oldPrice: '',
-          badge: 'LIMITED 2025',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCnXcMSdeDoQAxNRl0IF57A2evCHAiiRKzyPD3ZdPJpjB5NFpicPFO3Hff4HKtbiSIAKDZ07G_cMenf6M-7BodSOfUXILGQ5j-bcluRDGptbp5O6GdoGchkSE6VIo7PTJaD_dsJPX1le17TmuRG_OKfFhMnOs8RB4IF5rjPuOAFb5X5EdSHRJQ_KJeEoF6DIdyT9phhJBJ5cRwAANNq-gZRICF-X5etUxzaLmKRxUeWLPGMH1MjR7OPww'
+          img: 'images/product-3.jpg'
         }
       ]
     },
@@ -1081,10 +1590,8 @@
       tagline: 'Farm-Direct Ancient Grains & Stone-Ground Spices',
       bannerPill: 'Direct Farmer Collective',
       bannerTitle: 'Unpolished Foxtail Millets, Vedic Ghee & Lakadong Turmeric',
-      bannerDesc: 'Sourced from organic certified marginal farmers in Rayalaseema & Meghalaya. 0% preservatives, 100% wholesome nutrition.',
+      bannerDesc: 'Sourced from organic certified marginal farmers in Rayalaseema & Meghalaya. 0% preservatives.',
       bannerBtn: 'Explore Pantry Bundles',
-      graphicTitle: 'Pure Vedic Harvest',
-      bannerIcon: '🌾',
       bagCount: '3 Bundles',
       bagTotal: '₹1,240',
       mobBanner: 'Auto-Replenish WhatsApp Subscription',
@@ -1094,27 +1601,21 @@
           name: 'Unpolished Foxtail Millet (Pack of 3)',
           desc: 'Rich in dietary fiber and naturally low glycemic index grain.',
           price: '₹480',
-          oldPrice: '₹600',
-          badge: 'ORGANIC CERT',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAwLZ8K3H0bYUUoqmXLkJYI38n5lN7xAwNSVY0DNQcqu6Aybc3EbjrgF3xqATMO76qG8jQCSB5mNTPvOoPB6XeaBzva6MyDKJzE9R6muvmuYX5M-WyzGkhgBqlk8-6Jv1KwFWktd_sg9uhj2KFz-ADWtKLfvbBLv-DyxHLtOZIy_QG71H6mYPTnl4dmmMJeSk7NRGOjftXcdwbcNemW-TrOC7MI2I1nxa_Zo1Zr8U7F0GAnBKZugDaTBg'
+          img: 'images/product-1.jpg'
         },
         {
           cat: 'Golden Spice',
           name: 'High-Curcumin Lakadong Turmeric (500g)',
           desc: 'Grown in the pristine hills of Jaintia with 8.5% natural curcumin.',
           price: '₹390',
-          oldPrice: '',
-          badge: 'HIGH CURCUMIN',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAKuQdM7P58i5wAr8Q1uns1qYIpgxtKaB-MqaF-RwzC6D0DswmAqKf5DoAf4y_eIjlf4-rhz3sNTP6q8SbqzKompxPqqfcR4nuR2oua5cKNXvMAA90VHRK9n-sc5NJzgr-cHZIlcw0KkJBAr2rTXmAG1Pw6YHDWDSeCpWJREUrF555CfrEJLkU0DXKC0Wmeb0KiTZY5rHCz4W2NCNj-HCZnny0riYu0v1ZRac14xfDmXIj1aza7iBBqAg'
+          img: 'images/product-2.jpg'
         },
         {
           cat: 'Pantry Crockery',
           name: 'Handcrafted Clay Spice Pot Trio',
           desc: 'Breathable terracotta jars seasoned with natural linseed oil.',
           price: '₹370',
-          oldPrice: '',
-          badge: 'EARTH MADE',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCnXcMSdeDoQAxNRl0IF57A2evCHAiiRKzyPD3ZdPJpjB5NFpicPFO3Hff4HKtbiSIAKDZ07G_cMenf6M-7BodSOfUXILGQ5j-bcluRDGptbp5O6GdoGchkSE6VIo7PTJaD_dsJPX1le17TmuRG_OKfFhMnOs8RB4IF5rjPuOAFb5X5EdSHRJQ_KJeEoF6DIdyT9phhJBJ5cRwAANNq-gZRICF-X5etUxzaLmKRxUeWLPGMH1MjR7OPww'
+          img: 'images/product-3.jpg'
         }
       ]
     },
@@ -1129,8 +1630,6 @@
       bannerTitle: 'Hand-Pleated Organza & Raw Mulberry Silk Ensembles',
       bannerDesc: 'Architectural drapes and quiet luxury tailoring crafted in conscious small-batch micro factories.',
       bannerBtn: 'View Runway Lookbook',
-      graphicTitle: 'Maison Runway Drop',
-      bannerIcon: '👗',
       bagCount: '1 Outfit',
       bagTotal: '₹18,500',
       mobBanner: 'Direct WhatsApp Custom Tailoring',
@@ -1140,40 +1639,32 @@
           name: 'Champagne Silk Hand-Pleated Overlay',
           desc: 'Raw Mulberry silk cape with gold Zari border and flowing side vents.',
           price: '₹14,500',
-          oldPrice: '₹18,000',
-          badge: 'RUNWAY LOOK 01',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAwLZ8K3H0bYUUoqmXLkJYI38n5lN7xAwNSVY0DNQcqu6Aybc3EbjrgF3xqATMO76qG8jQCSB5mNTPvOoPB6XeaBzva6MyDKJzE9R6muvmuYX5M-WyzGkhgBqlk8-6Jv1KwFWktd_sg9uhj2KFz-ADWtKLfvbBLv-DyxHLtOZIy_QG71H6mYPTnl4dmmMJeSk7NRGOjftXcdwbcNemW-TrOC7MI2I1nxa_Zo1Zr8U7F0GAnBKZugDaTBg'
+          img: 'images/product-1.jpg'
         },
         {
           cat: 'Jeweled Accent',
           name: 'Gold Dipped Architectural Cuff',
           desc: 'Minimalist statement cuff in solid brass finished with satin 24k polish.',
           price: '₹4,000',
-          oldPrice: '',
-          badge: 'LIMITED EDITION',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAKuQdM7P58i5wAr8Q1uns1qYIpgxtKaB-MqaF-RwzC6D0DswmAqKf5DoAf4y_eIjlf4-rhz3sNTP6q8SbqzKompxPqqfcR4nuR2oua5cKNXvMAA90VHRK9n-sc5NJzgr-cHZIlcw0KkJBAr2rTXmAG1Pw6YHDWDSeCpWJREUrF555CfrEJLkU0DXKC0Wmeb0KiTZY5rHCz4W2NCNj-HCZnny0riYu0v1ZRac14xfDmXIj1aza7iBBqAg'
+          img: 'images/product-2.jpg'
         },
         {
           cat: 'Atelier Case',
           name: 'Gilded Velvet Lookbook Box',
           desc: 'Structured keepsakes with magnetic brass closure and gold monogram.',
           price: '₹1,950',
-          oldPrice: '',
-          badge: 'ATELIER EXCLUSIVE',
-          img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCnXcMSdeDoQAxNRl0IF57A2evCHAiiRKzyPD3ZdPJpjB5NFpicPFO3Hff4HKtbiSIAKDZ07G_cMenf6M-7BodSOfUXILGQ5j-bcluRDGptbp5O6GdoGchkSE6VIo7PTJaD_dsJPX1le17TmuRG_OKfFhMnOs8RB4IF5rjPuOAFb5X5EdSHRJQ_KJeEoF6DIdyT9phhJBJ5cRwAANNq-gZRICF-X5etUxzaLmKRxUeWLPGMH1MjR7OPww'
+          img: 'images/product-3.jpg'
         }
       ]
     }
   };
 
   const storeKeys = ['botanicals', 'jewels', 'pantry', 'couture'];
-  let currentStoreIndex = 0;
 
   function updateSimulatorStore(key) {
     const data = STORE_DATA[key];
     if (!data) return;
 
-    // Update label & inputs
     const label = document.getElementById('current-sim-label');
     if (label) label.textContent = data.label;
 
@@ -1183,7 +1674,6 @@
     const browserDesktopUrl = document.getElementById('browser-url-desktop');
     if (browserDesktopUrl) browserDesktopUrl.textContent = 'https://' + data.domain;
 
-    // Update Desktop elements
     const logoBadge = document.getElementById('store-logo-badge');
     if (logoBadge) logoBadge.textContent = data.logoText;
 
@@ -1205,19 +1695,12 @@
     const bannerBtn = document.getElementById('store-banner-btn-text');
     if (bannerBtn) bannerBtn.textContent = data.bannerBtn;
 
-    const bannerIcon = document.getElementById('store-banner-icon');
-    if (bannerIcon) bannerIcon.textContent = data.bannerIcon;
-
-    const graphicTitle = document.getElementById('store-graphic-title');
-    if (graphicTitle) graphicTitle.textContent = data.graphicTitle;
-
     const bagCount = document.getElementById('desktop-bag-count');
     if (bagCount) bagCount.textContent = data.bagCount;
 
     const bagTotal = document.getElementById('desktop-bag-total');
     if (bagTotal) bagTotal.textContent = data.bagTotal;
 
-    // Update Desktop Products
     for (let i = 0; i < 3; i++) {
       const p = data.products[i];
       if (p) {
@@ -1225,19 +1708,16 @@
         const name = document.getElementById('prod-name-' + (i + 1));
         const desc = document.getElementById('prod-desc-' + (i + 1));
         const price = document.getElementById('prod-price-' + (i + 1));
-        const oldPrice = document.getElementById('prod-oldprice-' + (i + 1));
         const img = document.getElementById('prod-img-' + (i + 1));
 
         if (cat) cat.textContent = p.cat;
         if (name) name.textContent = p.name;
         if (desc) desc.textContent = p.desc;
         if (price) price.textContent = p.price;
-        if (oldPrice) oldPrice.textContent = p.oldPrice;
         if (img && p.img) img.src = p.img;
       }
     }
 
-    // Update Mobile Frame elements
     const mobTitle = document.getElementById('mob-store-title');
     if (mobTitle) mobTitle.textContent = data.title;
 
@@ -1266,30 +1746,25 @@
   function switchStore(key, btn) {
     const btns = document.querySelectorAll('.store-nav-btn');
     btns.forEach(b => {
-      b.className = 'store-nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white hover:bg-amber-50 text-[#3B2912] border border-amber-200/80 shadow-xs flex items-center gap-1.5';
+      b.className = 'store-nav-btn px-3 py-1 rounded-full text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 shadow-xs flex items-center gap-1.5';
     });
     if (btn) {
-      btn.className = 'store-nav-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-[#D88914] to-[#B87309] text-white shadow-md flex items-center gap-1.5 ring-2 ring-brand-gold/40';
+      btn.className = 'store-nav-btn px-3 py-1 rounded-full text-xs font-extrabold transition-all bg-slate-900 text-white shadow-xs flex items-center gap-1.5';
+    } else {
+      const keyIndex = storeKeys.indexOf(key);
+      if (keyIndex !== -1 && btns[keyIndex]) {
+        btns[keyIndex].className = 'store-nav-btn px-3 py-1 rounded-full text-xs font-extrabold transition-all bg-slate-900 text-white shadow-xs flex items-center gap-1.5';
+      }
     }
-    currentStoreIndex = storeKeys.indexOf(key);
     updateSimulatorStore(key);
   }
 
-  function cycleStore(direction) {
-    currentStoreIndex = (currentStoreIndex + direction + storeKeys.length) % storeKeys.length;
-    const nextKey = storeKeys[currentStoreIndex];
-    const btns = document.querySelectorAll('.store-nav-btn');
-    btns.forEach((b, i) => {
-      if (i === currentStoreIndex) {
-        b.className = 'store-nav-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-[#D88914] to-[#B87309] text-white shadow-md flex items-center gap-1.5 ring-2 ring-brand-gold/40';
-      } else {
-        b.className = 'store-nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white hover:bg-amber-50 text-[#3B2912] border border-amber-200/80 shadow-xs flex items-center gap-1.5';
-      }
-    });
-    updateSimulatorStore(nextKey);
+  function scrollToStage() {
+    const stage = document.getElementById('stage-spotlight');
+    if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // Viewport Mode Switcher
+  // Viewport Switcher
   function setViewMode(mode) {
     const desktopWrap = document.getElementById('desktop-wrapper');
     const mobileWrap = document.getElementById('mobile-wrapper');
@@ -1298,27 +1773,25 @@
     const mobBtn = document.getElementById('view-mobile-btn');
 
     [dualBtn, deskBtn, mobBtn].forEach(b => {
-      if (b) {
-        b.className = 'px-3 py-1 rounded-lg text-xs font-semibold transition-all text-[#685233] hover:text-[#1F1608] flex items-center gap-1.5';
-      }
+      if (b) b.className = 'px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
     });
 
     if (mode === 'dual') {
       desktopWrap.className = 'lg:col-span-8 w-full transition-all duration-300 block';
       mobileWrap.className = 'lg:col-span-4 w-full flex justify-center transition-all duration-300 block';
-      if (dualBtn) dualBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-[#FAF0DD] text-[#2C2112] shadow-xs flex items-center gap-1.5';
+      if (dualBtn) dualBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-xs flex items-center gap-1.5';
     } else if (mode === 'desktop') {
       desktopWrap.className = 'lg:col-span-12 w-full transition-all duration-300 block max-w-5xl mx-auto';
       mobileWrap.className = 'hidden';
-      if (deskBtn) deskBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-[#FAF0DD] text-[#2C2112] shadow-xs flex items-center gap-1.5';
+      if (deskBtn) deskBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-xs flex items-center gap-1.5';
     } else if (mode === 'mobile') {
       desktopWrap.className = 'hidden';
       mobileWrap.className = 'lg:col-span-12 w-full flex justify-center transition-all duration-300 block';
-      if (mobBtn) mobBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-[#FAF0DD] text-[#2C2112] shadow-xs flex items-center gap-1.5';
+      if (mobBtn) mobBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-xs flex items-center gap-1.5';
     }
   }
 
-  // Domain sync listener
+  // Live Domain Sync
   const domainInput = document.getElementById('domain-input');
   const browserDesktopUrl = document.getElementById('browser-url-desktop');
   if (domainInput && browserDesktopUrl) {
@@ -1328,6 +1801,92 @@
     });
   }
 
+  // Marketplace Category Filtering
+  function filterMarketplaceCategory(cat, btn) {
+    const pills = document.querySelectorAll('.cat-pill-btn');
+    pills.forEach(p => {
+      p.className = 'cat-pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-xs';
+    });
+    if (btn) {
+      btn.className = 'cat-pill-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all bg-slate-900 text-white shadow-xs';
+    }
+
+    const cardsEl = document.querySelectorAll('#marketplace-cards-grid .framer-card');
+    cardsEl.forEach(card => {
+      const cardCat = card.getAttribute('data-category');
+      if (cat === 'all' || cardCat === cat) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Live Search Filtering
+  function handleSearch(query) {
+    const q = query.toLowerCase().trim();
+    const cardsEl = document.querySelectorAll('#marketplace-cards-grid .framer-card');
+    cardsEl.forEach(card => {
+      const name = (card.getAttribute('data-name') || '').toLowerCase();
+      if (!q || name.includes(q)) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Fee Calculator Slider
+  function updateFeeCalculator(salesVal) {
+    const val = parseInt(salesVal, 10);
+    const label = document.getElementById('slider-sales-label');
+    const compLabel = document.getElementById('calc-competitor-fee');
+    const annualLabel = document.getElementById('calc-annual-saved');
+
+    if (label) label.textContent = '₹' + val.toLocaleString('en-IN') + ' /mo';
+
+    const competitorCut = Math.round(val * 0.03);
+    const annualSavings = competitorCut * 12;
+
+    if (compLabel) compLabel.textContent = '-₹' + competitorCut.toLocaleString('en-IN') + ' /mo';
+    if (annualLabel) annualLabel.textContent = '+₹' + annualSavings.toLocaleString('en-IN') + ' /yr';
+  }
+
+  // Billing Cycle Toggle (Monthly vs Annual)
+  let isAnnualBilling = false;
+  function toggleBillingCycle() {
+    isAnnualBilling = !isAnnualBilling;
+    const dot = document.getElementById('billing-toggle-dot');
+    const starterPrice = document.getElementById('price-starter');
+    const bizPrice = document.getElementById('price-business');
+    const entPrice = document.getElementById('price-enterprise');
+
+    if (dot) {
+      dot.style.transform = isAnnualBilling ? 'translateX(20px)' : 'translateX(0px)';
+    }
+
+    if (isAnnualBilling) {
+      if (starterPrice) starterPrice.textContent = '₹799';
+      if (bizPrice) bizPrice.textContent = '₹1,599';
+      if (entPrice) entPrice.textContent = '₹2,799';
+    } else {
+      if (starterPrice) starterPrice.textContent = '₹999';
+      if (bizPrice) bizPrice.textContent = '₹1,999';
+      if (entPrice) entPrice.textContent = '₹3,499';
+    }
+  }
+
+  // Copy DNS Record helper
+  function copyDnsRecord(text, btn) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = 'Copied ✓';
+        setTimeout(() => { btn.innerHTML = orig; }, 2000);
+      });
+    }
+  }
+
   // Fast Claim handler
   function handleSimulatorClaim(e) {
     e.preventDefault();
@@ -1335,10 +1894,112 @@
     const toast = document.getElementById('simulator-claim-toast');
     const msg = document.getElementById('simulator-toast-msg');
     if (input && toast && msg) {
-      msg.textContent = 'Handle "' + input.value.trim() + '.gojulex.shop" reserved successfully! Opening setup concierge...';
+      msg.textContent = 'Handle "' + input.value.trim() + '.gojulex.shop" reserved successfully! Redirecting to setup...';
       toast.classList.remove('hidden');
-      toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   }
+
+  // -------------------------------------------------------------
+  // Magic UI Scroll-Based Velocity Marquee Implementation
+  // -------------------------------------------------------------
+  function initScrollBasedVelocity() {
+    const container = document.getElementById('scroll-velocity-container');
+    if (!container) return;
+    const rows = container.querySelectorAll('.scroll-velocity-row');
+    if (!rows.length) return;
+
+    let lastScrollY = window.scrollY || window.pageYOffset;
+    let lastTimestamp = performance.now();
+    let scrollVelocity = 0;
+    let smoothVelocity = 0;
+
+    const rowStates = [];
+    rows.forEach(row => {
+      const baseVelocity = parseFloat(row.getAttribute('data-base-velocity') || '20');
+      const direction = parseFloat(row.getAttribute('data-direction') || '1');
+      const track1 = row.querySelector('.scroll-velocity-track');
+      const track2 = row.querySelector('.scroll-velocity-track-clone');
+
+      rowStates.push({
+        baseVelocity,
+        direction,
+        track1,
+        track2,
+        x: direction > 0 ? -1000 : 0,
+        trackWidth: 0
+      });
+    });
+
+    function updateTrackWidths() {
+      rowStates.forEach(state => {
+        if (state.track1) {
+          state.trackWidth = state.track1.offsetWidth || 1;
+          if (state.direction > 0 && state.x === -1000) {
+            state.x = -state.trackWidth;
+          }
+        }
+      });
+    }
+
+    updateTrackWidths();
+    window.addEventListener('resize', updateTrackWidths);
+
+    window.addEventListener('scroll', () => {
+      const now = performance.now();
+      const currentScrollY = window.scrollY || window.pageYOffset;
+      const dt = Math.max((now - lastTimestamp) / 1000, 0.001);
+      const dy = currentScrollY - lastScrollY;
+
+      scrollVelocity = dy / dt;
+      lastScrollY = currentScrollY;
+      lastTimestamp = now;
+    }, { passive: true });
+
+    let lastFrameTime = performance.now();
+
+    function step(currentTime) {
+      const delta = Math.min((currentTime - lastFrameTime) / 1000, 0.1);
+      lastFrameTime = currentTime;
+
+      // Spring-like smooth velocity interpolation
+      smoothVelocity += (scrollVelocity - smoothVelocity) * (1 - Math.exp(-12 * delta));
+      scrollVelocity *= Math.exp(-8 * delta);
+
+      // Boost factor (caps smoothly at 4.5x during fast page scrolls)
+      const scrollBoost = Math.min(Math.abs(smoothVelocity) / 120, 4.5);
+
+      rowStates.forEach(state => {
+        const { baseVelocity, direction, track1, track2, trackWidth } = state;
+        if (!trackWidth) return;
+
+        // Base cruise rate + proportional acceleration in travel direction
+        let moveBy = direction * (baseVelocity * 3.5) * (1 + scrollBoost) * delta;
+
+        state.x += moveBy;
+
+        // Infinite wrapping
+        if (state.x <= -trackWidth) {
+          state.x += trackWidth;
+        } else if (state.x >= 0) {
+          state.x -= trackWidth;
+        }
+
+        const transformStr = 'translate3d(' + state.x.toFixed(2) + 'px, 0, 0)';
+        if (track1) track1.style.transform = transformStr;
+        if (track2) track2.style.transform = transformStr;
+      });
+
+      requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initScrollBasedVelocity);
+  } else {
+    initScrollBasedVelocity();
+  }
 </script>
-</body></html>
+</body>
+</html>
