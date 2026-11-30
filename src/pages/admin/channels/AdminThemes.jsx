@@ -43,7 +43,7 @@ export const AdminThemes = () => {
   const { currentStore, showToast } = useMerchantAdmin();
   const navigate = useNavigate();
 
-  const cleanSubdomain = (currentStore?.subdomain || 'auraliving').toLowerCase().replace(/\.gojulex\.com$/, '');
+  const cleanSubdomain = (currentStore?.subdomain || '').toLowerCase().replace(/\.gojulex\.com$/, '');
 
   // Super-admin template customizations from the BACKEND — the same source
   // the super admin portal writes to, so edits/deletions reflect here too.
@@ -189,7 +189,7 @@ export const AdminThemes = () => {
             <h1 className="text-2xl font-bold font-serif tracking-tight flex items-center gap-2.5" style={{ color: 'var(--text-primary)' }}>
               <Palette className="w-6 h-6" style={{ color: 'var(--accent)' }} /> Store Themes & Visual Customizer
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
               {THEME_MARKETPLACE_12.length} Cohesive Presets
             </span>
           </div>
@@ -230,7 +230,7 @@ export const AdminThemes = () => {
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
                 <h3 className="text-xl font-bold font-serif" style={{ color: 'var(--text-primary)' }}>{displayActiveTheme.name}</h3>
-                <span className="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+                <span className="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
                   {activeTheme.version}
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
@@ -256,7 +256,7 @@ export const AdminThemes = () => {
 
           <div className="flex items-center gap-3 w-full lg:w-auto justify-end">
             <a
-              href={`/store/${(currentStore?.subdomain || 'auraliving').toLowerCase().replace(/\.gojulex\.com$/, '')}`}
+              href={`/store/${(currentStore?.subdomain || '').toLowerCase().replace(/\.gojulex\.com$/, '')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-xs cursor-pointer"
@@ -284,7 +284,7 @@ export const AdminThemes = () => {
               </button>
 
               {actionsOpen && (
-                <div className="absolute right-0 mt-2 w-44 rounded-2xl border shadow-xl p-1.5 z-20 space-y-1 text-xs" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', color: 'var(--text-primary)' }}>
+                <div className="absolute right-0 top-full mt-2 w-44 rounded-2xl border shadow-xl p-1.5 z-20 space-y-1 text-xs" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', color: 'var(--text-primary)' }}>
                   <button
                     onClick={() => {
                       setActionsOpen(false);
@@ -390,7 +390,7 @@ export const AdminThemes = () => {
                 <div className="px-4 py-3 flex items-center justify-between gap-2">
                   <h3 className="font-bold text-lg font-serif truncate" style={{ color: 'var(--text-primary)' }}>{theme.name}</h3>
                   {isCurrentlyActive ? (
-                    <span className="px-3 py-1 rounded-xl text-xs font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.15)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.30)' }}>
+                    <span className="px-3 py-1 rounded-xl text-xs font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.30)' }}>
                       Active
                     </span>
                   ) : (

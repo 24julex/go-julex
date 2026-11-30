@@ -1,56 +1,61 @@
 import { ErrorBoundary } from './components/common/ErrorBoundary';
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { Toast } from './components/common/Toast';
-import { HomePage } from './pages/customer/HomePage';
-import { CatalogPage } from './pages/customer/CatalogPage';
-import { ProductDetailPage } from './pages/customer/ProductDetailPage';
-import { CartPage } from './pages/customer/CartPage';
-import { CheckoutPage } from './pages/customer/CheckoutPage';
-import { WishlistPage } from './pages/customer/WishlistPage';
-import { MerchantPlansPage } from './pages/customer/MerchantPlansPage';
-import { DynamicStorefrontPage } from './pages/customer/DynamicStorefrontPage';
-import { AdminLoginPage } from './pages/AdminLoginPage';
 import { PlatformLandingPage } from './pages/PlatformLandingPage';
-import { StoreOnboardingPage } from './pages/customer/StoreOnboardingPage';
-import { AdminBilling } from './pages/admin/AdminBilling';
-import { NotFoundPage } from './pages/NotFoundPage';
 
 // Merchant Admin Context & Pages
 import { MerchantAdminProvider } from './context/MerchantAdminContext';
-import { AdminLayout } from './components/admin/AdminLayout';
-import { AdminDashboard } from './pages/admin/AdminDashboard';
-import { AdminProducts } from './pages/admin/AdminProducts';
-import { AdminAddProduct } from './pages/admin/AdminAddProduct';
-import { AdminOrders } from './pages/admin/AdminOrders';
-import { AdminCustomers } from './pages/admin/AdminCustomers';
-import { AdminDiscounts } from './pages/admin/AdminDiscounts';
-import { AdminAnalytics } from './pages/admin/AdminAnalytics';
-import { AdminChannels } from './pages/admin/AdminChannels';
-import { AdminThemes } from './pages/admin/channels/AdminThemes';
-import { AdminThemeBuilder } from './pages/admin/channels/AdminThemeBuilder';
-import { AdminDomains } from './pages/admin/channels/AdminDomains';
-import { AdminSettings } from './pages/admin/AdminSettings';
-import { AdminInvoiceSettings } from './pages/admin/AdminInvoiceSettings';
 
 // Super Admin Master Portal
 import { SuperAdminProvider } from './context/SuperAdminContext';
-import { SuperAdminLayout } from './components/super-admin/SuperAdminLayout';
-import { OverviewPage } from './pages/super-admin/OverviewPage';
-import { TenantsPage } from './pages/super-admin/TenantsPage';
-import { PlansPage } from './pages/super-admin/PlansPage';
-import { RevenuePage } from './pages/super-admin/RevenuePage';
-import { ThemesPage } from './pages/super-admin/ThemesPage';
-import { InvoiceTemplatesPage } from './pages/super-admin/InvoiceTemplatesPage';
-import { AnalyticsPage } from './pages/super-admin/AnalyticsPage';
-import { GMVPage } from './pages/super-admin/GMVPage';
-import { AuditLogsPage } from './pages/super-admin/AuditLogsPage';
-import { MerchantsPage } from './pages/super-admin/MerchantsPage';
-import { NotificationsPage } from './pages/super-admin/NotificationsPage';
-import { SettingsPage } from './pages/super-admin/SettingsPage';
 import { useAuth } from './context/AuthContext';
+
+// Route-level code splitting: each portal/page loads on demand instead of one 3 MB bundle
+const HomePage = lazy(() => import('./pages/customer/HomePage').then((m) => ({ default: m.HomePage })));
+const CatalogPage = lazy(() => import('./pages/customer/CatalogPage').then((m) => ({ default: m.CatalogPage })));
+const ProductDetailPage = lazy(() => import('./pages/customer/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage })));
+const CartPage = lazy(() => import('./pages/customer/CartPage').then((m) => ({ default: m.CartPage })));
+const CheckoutPage = lazy(() => import('./pages/customer/CheckoutPage').then((m) => ({ default: m.CheckoutPage })));
+const WishlistPage = lazy(() => import('./pages/customer/WishlistPage').then((m) => ({ default: m.WishlistPage })));
+const MerchantPlansPage = lazy(() => import('./pages/customer/MerchantPlansPage').then((m) => ({ default: m.MerchantPlansPage })));
+const DynamicStorefrontPage = lazy(() => import('./pages/customer/DynamicStorefrontPage').then((m) => ({ default: m.DynamicStorefrontPage })));
+const StoreOnboardingPage = lazy(() => import('./pages/customer/StoreOnboardingPage').then((m) => ({ default: m.StoreOnboardingPage })));
+const AdminBilling = lazy(() => import('./pages/admin/AdminBilling').then((m) => ({ default: m.AdminBilling })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout').then((m) => ({ default: m.AdminLayout })));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
+const AdminProducts = lazy(() => import('./pages/admin/AdminProducts').then((m) => ({ default: m.AdminProducts })));
+const AdminAddProduct = lazy(() => import('./pages/admin/AdminAddProduct').then((m) => ({ default: m.AdminAddProduct })));
+const AdminOrders = lazy(() => import('./pages/admin/AdminOrders').then((m) => ({ default: m.AdminOrders })));
+const AdminCustomers = lazy(() => import('./pages/admin/AdminCustomers').then((m) => ({ default: m.AdminCustomers })));
+const AdminDiscounts = lazy(() => import('./pages/admin/AdminDiscounts').then((m) => ({ default: m.AdminDiscounts })));
+const AdminAnalytics = lazy(() => import('./pages/admin/AdminAnalytics').then((m) => ({ default: m.AdminAnalytics })));
+const AdminChannels = lazy(() => import('./pages/admin/AdminChannels').then((m) => ({ default: m.AdminChannels })));
+const AdminThemes = lazy(() => import('./pages/admin/channels/AdminThemes').then((m) => ({ default: m.AdminThemes })));
+const AdminThemeBuilder = lazy(() => import('./pages/admin/channels/AdminThemeBuilder').then((m) => ({ default: m.AdminThemeBuilder })));
+const AdminDomains = lazy(() => import('./pages/admin/channels/AdminDomains').then((m) => ({ default: m.AdminDomains })));
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings').then((m) => ({ default: m.AdminSettings })));
+const AdminInvoiceSettings = lazy(() => import('./pages/admin/AdminInvoiceSettings').then((m) => ({ default: m.AdminInvoiceSettings })));
+const SuperAdminLayout = lazy(() => import('./components/super-admin/SuperAdminLayout').then((m) => ({ default: m.SuperAdminLayout })));
+const OverviewPage = lazy(() => import('./pages/super-admin/OverviewPage').then((m) => ({ default: m.OverviewPage })));
+const TenantsPage = lazy(() => import('./pages/super-admin/TenantsPage').then((m) => ({ default: m.TenantsPage })));
+const PlansPage = lazy(() => import('./pages/super-admin/PlansPage').then((m) => ({ default: m.PlansPage })));
+const RevenuePage = lazy(() => import('./pages/super-admin/RevenuePage').then((m) => ({ default: m.RevenuePage })));
+const ThemesPage = lazy(() => import('./pages/super-admin/ThemesPage').then((m) => ({ default: m.ThemesPage })));
+const InvoiceTemplatesPage = lazy(() => import('./pages/super-admin/InvoiceTemplatesPage').then((m) => ({ default: m.InvoiceTemplatesPage })));
+const AnalyticsPage = lazy(() => import('./pages/super-admin/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })));
+const GMVPage = lazy(() => import('./pages/super-admin/GMVPage').then((m) => ({ default: m.GMVPage })));
+const AuditLogsPage = lazy(() => import('./pages/super-admin/AuditLogsPage').then((m) => ({ default: m.AuditLogsPage })));
+const MerchantsPage = lazy(() => import('./pages/super-admin/MerchantsPage').then((m) => ({ default: m.MerchantsPage })));
+const NotificationsPage = lazy(() => import('./pages/super-admin/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
+const SettingsPage = lazy(() => import('./pages/super-admin/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+
+const RouteFallback = () => (
+  <div className="min-h-[40vh] flex items-center justify-center text-sm font-semibold" style={{ color: 'var(--text-muted)' }}>Loading…</div>
+);
 
 // Protected Admin Route (Merchant Console)
 const ProtectedAdminRoute = ({ children }) => {
@@ -59,6 +64,16 @@ const ProtectedAdminRoute = ({ children }) => {
     return <Navigate to="/admin/login" replace />;
   }
   return children;
+};
+
+// /admin/login for someone who is already signed in (e.g. they clicked the
+// landing CTA again): skip the login modal and go straight to their console.
+const AdminLoginRoute = () => {
+  const { currentUser } = useAuth();
+  if (currentUser) {
+    return <Navigate to={currentUser.role === 'SUPER_ADMIN' ? '/super-admin' : '/admin'} replace />;
+  }
+  return <PlatformLandingPage initialAuth="signin" />;
 };
 
 // The product catalog exists ONLY inside a store (its subdomain or the
@@ -98,6 +113,7 @@ export const App = () => {
       <Toast />
 
       <main className="flex-1">
+        <Suspense fallback={<RouteFallback />}>
         <Routes>
           {/* Dynamic Merchant Storefront (Internal Dynamic Route) */}
           <Route path="/store/:subdomain" element={<ErrorBoundary><DynamicStorefrontPage /></ErrorBoundary>} />
@@ -123,8 +139,8 @@ export const App = () => {
           <Route path="/login" element={<Navigate to="/" replace />} />
           <Route path="/onboarding" element={<StoreOnboardingPage />} />
 
-          {/* Admin / Merchant Console Authentication (dedicated merchant login) */}
-          <Route path="/admin/login" element={<AdminLoginPage />} />
+          {/* Admin / Merchant Console Authentication (same home page, Sign In tab open) */}
+          <Route path="/admin/login" element={<AdminLoginRoute />} />
 
           {/* Protected Merchant Console Portal (All 8 Core Modules) */}
           <Route
@@ -194,6 +210,7 @@ export const App = () => {
           {/* 404 Fallback */}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </Suspense>
       </main>
 
       {/* Customer Storefront Footer — the landing page ships its own footer,

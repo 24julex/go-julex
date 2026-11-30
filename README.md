@@ -1,6 +1,6 @@
 # GO JULEX
 
-GO JULEX is a multi-tenant D2C storefront platform for Indian merchants. It has a React/Vite customer and merchant interface and an Express/Prisma API. The current checkout supports **cash on delivery only**. Online payment, custom-domain activation, transactional email, and production tax invoicing require further configuration and integration.
+GO JULEX is a multi-tenant D2C storefront platform for Indian merchants. It has a React/Vite customer and merchant interface and an Express/Prisma API. Customer checkout supports **cash on delivery and WhatsApp ordering**. Merchant plan billing (Razorpay), custom-domain verification, transactional email and TLS are built but need your credentials / server setup (see "Configuration"). Invoices include a GST breakdown (CGST/SGST or IGST) when the seller's state is known; have the rules reviewed by an accountant before relying on them.
 
 ## What works today
 
@@ -33,36 +33,54 @@ npm run dev
 
 App: http://localhost:3000. API: http://localhost:5000/api/health. Set a unique `JWT_SECRET` in `server/.env`. To create the first platform admin, set `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` before running bootstrap; the password must have at least 16 characters. `npm run db:setup` intentionally seeds demo data and should only be used in disposable development databases.
 
-## Docker
+## Docker / deployment
 
-Set `JWT_SECRET`, `BOOTSTRAP_ADMIN_EMAIL`, and `BOOTSTRAP_ADMIN_PASSWORD` in a root `.env` file before running:
+See **[DEPLOY.md](DEPLOY.md)** for the full step-by-step guide (server prerequisites, `.env`, plain-HTTP or automatic-HTTPS start, first login, Razorpay and email setup, updates, backups). Quick start:
 
 ```bash
-docker compose up --build -d
+cp .env.production.example .env      # fill in JWT_SECRET, BOOTSTRAP_ADMIN_*, SMTP_*, domains
+docker compose up -d --build
 ```
 
-The admin bootstrap is idempotent. Demo accounts and stores are **off by default**; set `SEED_DEMO_DATA=1` only for a disposable demonstration. SQLite data and uploaded images live in the `julex-db` Docker volume. Back up that volume before upgrades. The `UPLOAD_DIR` setting controls image storage.
+Demo accounts and stores are **off by default** (`SEED_DEMO_DATA=0`). SQLite data and uploaded images live in the `julex-db` Docker volume; back it up before upgrades.
+
+## Configuration (server/.env)
+
+| Variable | Purpose |
+|---|---|
+| `JWT_SECRET` | Required in production (>= 32 chars). The server refuses to start without it. |
+| `NODE_ENV=production` | Turns off dev OTP echo, permissive CORS and `POST /admin/reset`. |
+| `CORS_ORIGIN` | Comma-separated allowed origins (only needed if a separate origin calls the API). |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `MAIL_FROM` | Sign-up codes, password resets and order emails. |
+| `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` / `RAZORPAY_WEBHOOK_SECRET` | Merchant plan billing. Without them payment endpoints return 503 and the UI says payments are not enabled. Webhook URL: `/api/payments/webhook`. |
+| `EDGE_HOSTNAME` / `PLATFORM_EDGE_IP` / `TLS_AUTO` | Custom-domain DNS records shown to merchants. Set `TLS_AUTO=1` only when your host issues certificates automatically (see `docs/custom-domains.md`). |
+
+## Backups
+
+`cd server && npm run db:backup` writes a consistent copy of the SQLite database (safe while the API runs) to `server/backups/` and keeps the newest 14 (`BACKUP_DIR`, `BACKUP_KEEP`). Schedule it and copy the files off the server.
 
 ## Checks
 
 ```bash
-npm run build
+npm run check          # production build (also run by CI)
 cd server
-node test-api.mjs
-node test-mutations.mjs
-node test-critical.mjs
+node test-tenant-isolation.mjs   # cross-store access, auth hardening, production-mode behaviour
+node test-orders-invoices.mjs    # checkout totals, stock, coupons, GST split, invoices, PDFs
+node test-auth-hardening.mjs     # token revocation, signup tickets, coupon/product scoping
+node test-payments.mjs           # plan billing against a mock Razorpay
+node test-domains.mjs            # custom-domain verification (mock DNS)
 ```
 
-API tests need a running server with an isolated seeded database. Do not run them against customer data because they create and mutate records.
+The suites start their own throw-away stores and delete them afterwards, but run them against a development database with `ALLOW_DEV_OTP=1` and a raised `AUTH_RATE_LIMIT_MAX` (for example `PORT=5051 AUTH_RATE_LIMIT_MAX=1000 node src/index.js`, then `TEST_API_BASE=http://localhost:5051/api node test-tenant-isolation.mjs`). Each file's header lists any extra environment it needs. The older `test-api.mjs`, `test-mutations.mjs` and `test-critical.mjs` mutate data and need an isolated seeded database.
 
 ## Before a public launch
 
-1. Integrate a payment provider with server-verified webhooks and refund handling. Until then, checkout is cash on delivery and orders stay pending payment.
+1. Add Razorpay credentials and test a real plan purchase and webhook delivery (the flow is built and tested against a mock only). Customer checkout is still cash on delivery; add refund handling if you take online payments for orders.
 2. Complete merchant legal and tax details before issuing invoices. Validate GST treatment and invoice rules with a qualified professional.
 3. Configure SMTP and test order, password-reset, and operational email delivery. The UI does not claim an email was sent when no sender is configured.
-4. Implement domain ownership checks, DNS verification, and TLS provisioning before enabling custom domains.
+4. Custom domains: DNS ownership verification is built. Configure TLS issuance on your host (Caddy on-demand TLS, `docs/custom-domains.md`) and block `/admin` on customer domains before enabling it for merchants.
 5. Replace remaining local-only channel, theme, and platform-admin workflows with persisted APIs. Add monitoring, backups, recovery drills, and deployment-specific CORS/HTTPS settings.
-6. Add end-to-end tests for checkout, admin operations, accessibility, and mobile devices. The current production bundle is large and should be split before growth.
+6. Add browser end-to-end tests for checkout, admin operations, accessibility, and mobile devices. Rotate seeded demo passwords and never enable `SEED_DEMO_DATA` in production.
 
 ## Landing page (Gojulex hallway UI)
 

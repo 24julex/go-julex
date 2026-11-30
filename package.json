@@ -9,7 +9,8 @@
     "build": "vite build",
     "build:prod": "vite build --mode production",
     "pm2:prepare": "cd server && npm run pm2:prepare",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "vite build"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

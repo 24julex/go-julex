@@ -21,6 +21,7 @@ model User {
   tenant            Tenant?     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   twoFactorEnabled  Boolean     @default(false)
   twoFactorSecret   String?     // Base32 TOTP secret (Google Authenticator compatible)
+  tokenVersion      Int         @default(0) // bumped on password change/reset + 2FA changes; JWTs carrying an older value are rejected
   emailVerified     Boolean     @default(false)
   otpHash           String?     // bcrypt hash of the current email-verification OTP
   otpExpiresAt      DateTime?
@@ -57,7 +58,17 @@ model Tenant {
   instagramHandle          String? // saved handle (NOT a connected account)
   description              String?
   customDomain             String?                 @unique
-  category                 String                  @default("General")
+  // Custom-domain verification (see routes/domains.js). Only status=VERIFIED AND
+  // customDomainVerifiedFor === customDomain ever routes traffic to this tenant.
+  customDomainStatus       String? // PENDING | VERIFIED | FAILED (null = none / legacy unverified value)
+  customDomainToken        String? // random DNS TXT ownership token
+  customDomainAddedAt      DateTime?
+  customDomainVerifiedAt   DateTime?
+  customDomainVerifiedFor  String? // the hostname that passed the TXT check
+  customDomainRoutingOk    Boolean                 @default(false) // CNAME/A currently points at the edge
+  customDomainCheckedAt    DateTime?
+  customDomainLastError    String?
+  category                String                  @default("General")
   city                     String?
   state                    String?
   planTier                 String                  @default("SIX_MONTH") // "SIX_MONTH", "ONE_YEAR", "TRIAL", "FREE"
@@ -203,8 +214,9 @@ model Order {
   discountAmount    Float       @default(0)
   couponCodeApplied String? // coupon redeemed on this order (per-store coupon)
   shippingFee       Float       @default(0)
-  taxAmount         Float       @default(0)
-  totalAmount       Float       // Calculated Total: subtotal - discount + shipping + tax
+  taxAmount         Float       @default(0) // GST already INCLUDED in totalAmount (prices are tax-inclusive) - never added on top
+  taxBreakdownJson  String?     // GST split snapshot taken at checkout (per-rate rows + CGST/SGST/IGST); see utils/gst.js. null on legacy orders
+  totalAmount       Float       // Payable total: subtotal - discount + shipping (tax-inclusive)
   paymentStatus     String      @default("PENDING") // "PAID", "PENDING", "REFUNDED"
   fulfillmentStatus String      @default("PROCESSING") // "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"
   shippingAddress   String      // Stringified JSON address
@@ -248,6 +260,7 @@ model Coupon {
   expiresAt         DateTime?
   isActive          Boolean   @default(true)
   usageCount        Int       @default(0)
+  usageLimit        Int?      // max redemptions (null = unlimited); enforced atomically at checkout, a cancelled order frees its use
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 }
@@ -337,4 +350,28 @@ model AdminNotification {
   metaJson  String?  // stringified JSON: { email, storeName, tenantId, ... }
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+// ----------------------------------------------------
+// Plan purchase orders (online payments, e.g. Razorpay). One row per checkout
+// attempt. tenantId is always taken from the verified session, never the client.
+// No Prisma relations on purpose: purely additive, no change to other models.
+// ----------------------------------------------------
+model PlanOrder {
+  id                String    @id @default(uuid())
+  tenantId          String
+  userId            String?
+  planId            String
+  provider          String    @default("RAZORPAY")
+  providerOrderId   String    @unique
+  providerPaymentId String?
+  amountPaise       Int
+  currency          String    @default("INR")
+  months            Int       @default(1)
+  status            String    @default("CREATED") // CREATED | PAID | FAILED
+  paidAt            DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([tenantId])
 }

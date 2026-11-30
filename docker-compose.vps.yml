@@ -28,8 +28,21 @@ services:
     volumes:
       - julex-db:/data
     restart: unless-stopped
+    # The API listens on 5001 here (host network), so the base health check on 5000 must move too,
+    # otherwise the frontend (which waits for a healthy backend) would never start.
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:5001/api/health']
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
 
   frontend:
+    # Required here: the base compose file no longer defines this, but nginx
+    # resolves API_HOST=host.docker.internal at config load and exits if the
+    # name is unknown.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       - API_HOST=host.docker.internal
       - API_PORT=5001

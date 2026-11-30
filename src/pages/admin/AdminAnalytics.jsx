@@ -134,7 +134,7 @@ export const AdminAnalytics = () => {
         <div className="p-5 rounded-3xl border shadow-xs space-y-2 text-left" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}>
           <div className="flex items-center justify-between text-xs" style={{ color: 'var(--text-secondary)' }}>
             <span className="font-bold uppercase tracking-wider text-[10px]">Collected Sales</span>
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'rgba(212,160,23,0.15)', color: 'var(--accent)' }}>
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)' }}>
               <IndianRupee className="w-4 h-4" />
             </div>
           </div>
@@ -206,7 +206,7 @@ export const AdminAnalytics = () => {
               Live breakdown of the products you have added to your store catalog.
             </p>
           </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full border" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', borderColor: 'rgba(212,160,23,0.25)' }}>
+          <span className="text-xs font-bold px-3 py-1 rounded-full border" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', borderColor: 'rgba(216,137,20,0.25)' }}>
             {realProductStats.length} Total SKUs
           </span>
         </div>
@@ -241,7 +241,7 @@ export const AdminAnalytics = () => {
                     </td>
                     <td className="py-3.5 px-3 font-mono" style={{ color: 'var(--text-secondary)' }}>{prod.sku}</td>
                     <td className="py-3.5 px-3">
-                      <span className="px-2.5 py-0.5 rounded-full font-bold text-[10px]" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)' }}>
+                      <span className="px-2.5 py-0.5 rounded-full font-bold text-[10px]" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)' }}>
                         {prod.category}
                       </span>
                     </td>

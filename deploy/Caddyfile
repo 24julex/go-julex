@@ -1,0 +1,36 @@
+# Caddy in front of the Go Julex containers (see docker-compose.https.yml).
+# Certificates are obtained and renewed automatically (Let's Encrypt).
+
+{
+	email {$ACME_EMAIL}
+
+	# On-demand certificates are only issued when the API approves the hostname:
+	#   200 = verified merchant custom domain, or {slug}.<STORE_DOMAIN_ROOT> of an existing store
+	#   404 = refused (so nobody can make the server request certificates for arbitrary names)
+	on_demand_tls {
+		ask http://backend:5000/api/domains/tls-allowed
+	}
+}
+
+# Main site, merchant console and API
+{$APP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy frontend:80
+}
+
+# Every other hostname: store subdomains ({slug}.<STORE_DOMAIN_ROOT>) and merchant custom domains.
+https:// {
+	tls {
+		on_demand
+	}
+
+	# The merchant / super-admin consoles live on the main site only.
+	@console path /admin* /super-admin*
+	respond @console 404
+
+	encode zstd gzip
+	reverse_proxy frontend:80 {
+		header_up Host {host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

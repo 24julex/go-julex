@@ -1,54 +1,51 @@
 import React from 'react';
 import { useCart } from '../../context/CartContext';
-import { useTheme } from '../../context/ThemeContext';
 import { CheckCircle2, Info, AlertCircle, X } from 'lucide-react';
+import { FOCUS_RING, GLASS_CARD } from './amberUi';
 
 export const Toast = () => {
   const { toastMessage, closeToast } = useCart();
-  const { isDarkMode } = useTheme();
 
   if (!toastMessage) return null;
 
   const isInfo = toastMessage.type === 'info';
   const isError = toastMessage.type === 'error';
+  const accentColor = isError ? '#E11D48' : isInfo ? '#D88914' : '#059669';
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-50 animate-bounce-short flex items-center gap-3.5 px-5 py-4 rounded-2xl border transition-all duration-200 max-w-md ${
-        isDarkMode
-          ? 'bg-obsidian-900/95 backdrop-blur-md border-gold-500/40 text-white shadow-luxury shadow-black/80'
-          : 'bg-white/95 backdrop-blur-md border-cyan-500/60 text-slate-900 shadow-2xl shadow-slate-900/20'
-      }`}
+      role={isError ? 'alert' : 'status'}
+      aria-live={isError ? 'assertive' : 'polite'}
+      className="fixed bottom-6 right-6 left-6 sm:left-auto z-50 animate-bounce-short flex items-center gap-3.5 pl-4 pr-3 py-3.5 rounded-2xl transition-all duration-200 sm:max-w-md"
+      style={{ ...GLASS_CARD, color: 'var(--text-primary)', borderLeft: `4px solid ${accentColor}`, boxShadow: '0 20px 45px -15px rgba(216,137,20,0.35), 0 4px 12px rgba(0,0,0,0.12)' }}
     >
       {/* Status Icon */}
-      <div className="shrink-0">
+      <div className="shrink-0" aria-hidden="true">
         {isInfo ? (
-          <Info className={`w-5 h-5 ${isDarkMode ? 'text-[#FB7185]' : 'text-[#8A6200]'}`} />
+          <Info className="w-5 h-5" style={{ color: accentColor }} />
         ) : isError ? (
-          <AlertCircle className={`w-5 h-5 ${isDarkMode ? 'text-rose-400' : 'text-rose-600'}`} />
+          <AlertCircle className="w-5 h-5" style={{ color: accentColor }} />
         ) : (
-          <CheckCircle2 className={`w-5 h-5 ${isDarkMode ? 'text-gold-400' : 'text-cyan-600'}`} />
+          <CheckCircle2 className="w-5 h-5" style={{ color: accentColor }} />
         )}
       </div>
 
       {/* Message Text */}
-      <p className={`text-sm font-semibold tracking-wide ${isDarkMode ? 'text-slate-100' : 'text-slate-900'}`}>
+      <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
         {toastMessage.message}
       </p>
 
       {/* Close Button */}
       <button
+        type="button"
         onClick={closeToast}
-        className={`ml-auto p-1 rounded-lg transition-colors ${
-          isDarkMode
-            ? 'text-slate-400 hover:text-white hover:bg-obsidian-800'
-            : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-        }`}
+        className={`ml-auto p-1.5 rounded-lg transition-colors cursor-pointer hover:bg-black/5 ${FOCUS_RING}`}
+        style={{ color: 'var(--text-muted)' }}
         title="Dismiss notification"
+        aria-label="Dismiss notification"
       >
         <X className="w-4 h-4" />
       </button>
     </div>
   );
 };
-

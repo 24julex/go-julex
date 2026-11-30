@@ -109,12 +109,12 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg rounded-3xl border border-[#E7D9B5] bg-white shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto text-[#0F172A] animate-fade-in">
+      <div className="relative w-full max-w-lg rounded-3xl border border-[#F2D9A6] bg-white shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto text-[#0F172A] animate-fade-in">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E7D9B5] pb-4">
+        <div className="flex items-center justify-between border-b border-[#F2D9A6] pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFFDF5] border border-[#DCC78B] flex items-center justify-center">
-              <Tag className="w-5 h-5 text-[#8A6200]" />
+            <div className="w-10 h-10 rounded-2xl bg-[#FFF9ED] border border-[#EBC888] flex items-center justify-center">
+              <Tag className="w-5 h-5 text-[#B87309]" />
             </div>
             <div>
               <h2 className="font-serif text-lg font-bold text-[#0F172A] tracking-tight">
@@ -154,7 +154,7 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase().replace(/\s+/g, ''))}
                 placeholder="e.g. ROYAL20, FESTIVE15, CHRONOS50K"
-                className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#8A6200] font-mono text-sm font-bold placeholder:text-slate-400 focus:outline-none focus:border-[#A87A00] uppercase"
+                className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#B87309] font-mono text-sm font-bold placeholder:text-slate-400 focus:outline-none focus:border-[#C77502] uppercase"
               />
             </div>
           </div>
@@ -170,7 +170,7 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. Festive Special (20% Off on All Orders)"
-              className="w-full px-4 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#A87A00]"
+              className="w-full px-4 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#C77502]"
             />
           </div>
 
@@ -179,14 +179,14 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
             <label className="text-xs font-semibold text-[#374151] block mb-1.5">
               Discount Calculation Type
             </label>
-            <div className="grid grid-cols-2 p-1 rounded-2xl bg-white border border-[#E7D9B5]">
+            <div className="grid grid-cols-2 p-1 rounded-2xl bg-white border border-[#F2D9A6]">
               <button
                 type="button"
                 onClick={() => setDiscountType('PERCENT')}
                 className={`py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition ${
                   discountType === 'PERCENT'
-                    ? 'bg-[#8A6200] text-white shadow-xs'
-                    : 'text-[#6B4D00] hover:bg-[#FFF3CE]'
+                    ? 'bg-[#B87309] text-white shadow-xs'
+                    : 'text-[#8C5202] hover:bg-[#FFF3CE]'
                 }`}
               >
                 <Percent className="w-3.5 h-3.5" /> Percentage (% Off)
@@ -196,8 +196,8 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
                 onClick={() => setDiscountType('FIXED')}
                 className={`py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition ${
                   discountType === 'FIXED'
-                    ? 'bg-[#8A6200] text-white shadow-xs'
-                    : 'text-[#6B4D00] hover:bg-[#FFF3CE]'
+                    ? 'bg-[#B87309] text-white shadow-xs'
+                    : 'text-[#8C5202] hover:bg-[#FFF3CE]'
                 }`}
               >
                 <IndianRupee className="w-3.5 h-3.5" /> Flat Amount (₹ INR)
@@ -219,7 +219,7 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
                 value={discountValue}
                 onChange={(e) => setDiscountValue(e.target.value)}
                 placeholder={discountType === 'PERCENT' ? 'e.g. 15' : 'e.g. 50000'}
-                className="w-full px-4 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#A87A00] font-bold"
+                className="w-full px-4 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#C77502] font-bold"
               />
             </div>
 
@@ -233,7 +233,7 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
                 value={minOrderAmount}
                 onChange={(e) => setMinOrderAmount(e.target.value)}
                 placeholder="0 for no minimum"
-                className="w-full px-4 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#A87A00]"
+                className="w-full px-4 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#C77502]"
               />
             </div>
           </div>
@@ -251,7 +251,7 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
                   value={maxDiscountAmount}
                   onChange={(e) => setMaxDiscountAmount(e.target.value)}
                   placeholder="e.g. 200000 (No limit if empty)"
-                  className="w-full px-4 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#A87A00]"
+                  className="w-full px-4 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#C77502]"
                 />
               </div>
             )}
@@ -266,7 +266,7 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
                   type="date"
                   value={expiresAt}
                   onChange={(e) => setExpiresAt(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#A87A00]"
+                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#C77502]"
                 />
               </div>
             </div>
@@ -274,12 +274,12 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
 
           {/* Active Status Checkbox */}
           <div className="pt-2">
-            <label className="flex items-center gap-3 cursor-pointer p-3 rounded-2xl bg-white border border-[#E7D9B5]">
+            <label className="flex items-center gap-3 cursor-pointer p-3 rounded-2xl bg-white border border-[#F2D9A6]">
               <input
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="w-4 h-4 rounded text-[#8A6200] focus:ring-[#A87A00]"
+                className="w-4 h-4 rounded text-[#B87309] focus:ring-[#C77502]"
               />
               <span className="text-xs font-semibold text-[#0F172A]">
                 Active & Visible to Customers during checkout
@@ -288,18 +288,18 @@ export const CouponModal = ({ isOpen, onClose, coupon = null, onSaved }) => {
           </div>
 
           {/* Actions */}
-          <div className="pt-4 border-t border-[#E7D9B5] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#F2D9A6] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="py-2.5 px-4 rounded-2xl text-xs font-semibold text-[#6B4D00] hover:bg-[#FFF3CE] transition"
+              className="py-2.5 px-4 rounded-2xl text-xs font-semibold text-[#8C5202] hover:bg-[#FFF3CE] transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="py-2.5 px-6 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs shadow-xs flex items-center gap-2 transition disabled:opacity-50"
+              className="py-2.5 px-6 rounded-2xl bg-[#B87309] hover:bg-[#8C5202] text-white font-bold text-xs shadow-xs flex items-center gap-2 transition disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

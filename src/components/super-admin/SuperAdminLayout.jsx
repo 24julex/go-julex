@@ -145,7 +145,7 @@ export const SuperAdminLayout = () => {
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileSidebarOpen(false)} />
           <aside className="relative w-64 h-full z-10 flex flex-col justify-between animate-fade-in shadow-2xl" style={{ backgroundColor: 'var(--bg-sidebar)', borderRight: '1px solid var(--border-subtle)' }}>
             <div className="p-4 flex items-center justify-between" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-              <span className="font-serif text-sm font-black" style={{ color: 'var(--text-primary)' }}>GO JULEX MASTER</span>
+              <img src="/images/go-julex-logo.png" alt="Go Julex Master" className="h-9 w-auto" />
               <button onClick={() => setMobileSidebarOpen(false)} className="p-1 rounded-lg" style={{ color: 'var(--text-muted)' }}>
                 <X className="w-5 h-5" />
               </button>
@@ -291,7 +291,7 @@ export const SuperAdminLayout = () => {
                 style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-card)' }}
               >
                 <img
-                  src={(activeAdmin?.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&auto=format&fit=crop&q=80')}
+                  src={(activeAdmin?.avatarUrl || '/avatars/1535713875002-d1d0cf377fde.jpg')}
                   alt={(activeAdmin?.name || 'Master Super Admin')}
                   className="w-7 h-7 rounded-xl object-cover"
                 />
@@ -305,7 +305,7 @@ export const SuperAdminLayout = () => {
               {profileDropdownOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setProfileDropdownOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-56 rounded-3xl p-2 z-20 text-xs space-y-1 animate-fade-in" style={{ backgroundColor: 'var(--bg-dropdown)', border: '1px solid var(--border-card)', color: 'var(--text-primary)', boxShadow: 'var(--shadow-card)' }}>
+                  <div className="absolute right-0 top-full mt-2 w-56 rounded-3xl p-2 z-20 text-xs space-y-1 animate-fade-in" style={{ backgroundColor: 'var(--bg-dropdown)', border: '1px solid var(--border-card)', color: 'var(--text-primary)', boxShadow: 'var(--shadow-card)' }}>
                     <div className="px-3 py-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                       <p className="font-bold" style={{ color: 'var(--text-primary)' }}>{(activeAdmin?.name || 'Super Admin')}</p>
                       <p className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>{(activeAdmin?.email || 'admin@gojulex.com')}</p>

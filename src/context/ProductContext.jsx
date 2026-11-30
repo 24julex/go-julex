@@ -61,7 +61,10 @@ export const ProductProvider = ({ children }) => {
       const [prodRes, brandRes, orderRes] = await Promise.all([
         api.products.getAll(),
         api.brands.getAll(),
-        api.orders.getAll()
+        // Orders are login-protected: don't fire (and 401) for logged-out visitors
+        (localStorage.getItem('gojulex_jwt_token') || localStorage.getItem('chronos_jwt_token'))
+          ? api.orders.getAll()
+          : Promise.resolve({ success: false })
       ]);
 
       const deletedIds = getDeletedProductIds();
@@ -72,28 +75,8 @@ export const ProductProvider = ({ children }) => {
           (p) => !deletedIds.includes(p.id) && !deletedIds.includes(p.sku)
         );
 
-        // Check if there are local products that were added offline and need syncing to backend
-        const saved = localStorage.getItem('chronos_products');
-        if (saved) {
-          try {
-            const localProducts = JSON.parse(saved);
-            for (const lp of localProducts) {
-              if (lp.id && lp.id.startsWith('prod-') && !deletedIds.includes(lp.id)) {
-                // Auto-sync this custom product to backend SQLite!
-                try {
-                  const createRes = await api.products.create(lp);
-                  if (createRes.success && createRes.data) {
-                    backendProducts.unshift(createRes.data);
-                  }
-                } catch (e) {
-                  if (!backendProducts.some((bp) => bp.id === lp.id)) {
-                    backendProducts.unshift(lp);
-                  }
-                }
-              }
-            }
-          } catch (e) {}
-        }
+        // NOTE: locally cached products are never pushed to the backend automatically —
+        // that would copy one account's cached catalogue into whichever account signs in next.
 
         setProducts(backendProducts);
         localStorage.setItem('chronos_products', JSON.stringify(backendProducts));

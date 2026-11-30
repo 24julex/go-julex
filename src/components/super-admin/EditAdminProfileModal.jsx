@@ -12,7 +12,7 @@ export const EditAdminProfileModal = ({ isOpen, onClose }) => {
     email: activeAdmin?.email || 'admin@gojulex.com',
     phone: activeAdmin?.phone || '',
     role: activeAdmin?.role || 'Super Admin',
-    avatarUrl: activeAdmin?.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&auto=format&fit=crop&q=80'
+    avatarUrl: activeAdmin?.avatarUrl || '/avatars/1535713875002-d1d0cf377fde.jpg'
   });
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export const EditAdminProfileModal = ({ isOpen, onClose }) => {
         email: activeAdmin.email || 'admin@gojulex.com',
         phone: activeAdmin.phone || '',
         role: activeAdmin.role || 'Super Admin',
-        avatarUrl: activeAdmin.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&auto=format&fit=crop&q=80'
+        avatarUrl: activeAdmin.avatarUrl || '/avatars/1535713875002-d1d0cf377fde.jpg'
       });
     }
   }, [activeAdmin, isOpen]);
@@ -80,10 +80,10 @@ export const EditAdminProfileModal = ({ isOpen, onClose }) => {
   };
 
   const AVATAR_PRESETS = [
-    { label: 'Admin Default', url: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&auto=format&fit=crop&q=80' },
-    { label: 'Executive Male', url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80' },
-    { label: 'Executive Female', url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80' },
-    { label: 'Modern Minimal', url: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=120&auto=format&fit=crop&q=80' }
+    { label: 'Admin Default', url: '/avatars/1535713875002-d1d0cf377fde.jpg' },
+    { label: 'Executive Male', url: '/avatars/1507003211169-0a1dd7228f2d.jpg' },
+    { label: 'Executive Female', url: '/avatars/1534528741775-53994a69daeb.jpg' },
+    { label: 'Modern Minimal', url: '/avatars/1570295999919-56ceb5ecca61.jpg' }
   ];
 
   return (

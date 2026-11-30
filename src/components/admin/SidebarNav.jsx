@@ -62,12 +62,12 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
           <Link to="/admin" onClick={onCloseMobile} className="flex items-center gap-2.5 group">
             <div>
               <img src="/images/go-julex-logo.png" alt="Go Julex" className="h-11 w-auto" />
-              <span className="text-[9px] uppercase tracking-widest font-bold block leading-none" style={{ color: 'var(--accent)' }}>
+              <span className="text-[9px] uppercase tracking-widest font-extrabold block leading-none mt-0.5" style={{ color: 'var(--accent)' }}>
                 Merchant Admin
               </span>
             </div>
           </Link>
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.15)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.30)' }}>
+          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.30)' }}>
             0% FEE
           </span>
         </div>
@@ -76,8 +76,8 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
         <Link
           to="/admin/products/new"
           onClick={onCloseMobile}
-          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-2xl font-bold text-xs shadow transition transform active:scale-95 text-black"
-          style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+          className="lp-gold-btn w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-extrabold text-xs text-white"
+
         >
           <Plus className="w-4 h-4 stroke-[3]" /> Add New Product
         </Link>
@@ -96,9 +96,9 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
                 `flex items-center justify-between px-3 py-2.5 rounded-2xl font-semibold text-xs transition ${isActive ? 'font-bold' : ''}`
               }
               style={({ isActive }) => isActive ? {
-                backgroundColor: 'rgba(212,160,23,0.15)',
+                backgroundColor: 'rgba(216,137,20,0.15)',
                 color: 'var(--accent)',
-                border: '1px solid rgba(212,160,23,0.30)',
+                border: '1px solid rgba(216,137,20,0.30)',
               } : {
                 color: 'var(--text-secondary)',
               }}
@@ -108,7 +108,7 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
                 <span>{item.name}</span>
               </div>
               {item.badge && (
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.15)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
                   {item.badge}
                 </span>
               )}
@@ -121,7 +121,7 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
           <div
             onClick={() => setOnlineStoreExpanded(!onlineStoreExpanded)}
             className="flex items-center justify-between px-3 py-2.5 rounded-2xl cursor-pointer text-xs transition"
-            style={isOnlineStoreActive ? { color: 'var(--accent)', fontWeight: 700, backgroundColor: 'rgba(212,160,23,0.12)', border: '1px solid rgba(212,160,23,0.25)' } : { color: 'var(--text-secondary)' }}
+            style={isOnlineStoreActive ? { color: 'var(--accent)', fontWeight: 700, backgroundColor: 'rgba(216,137,20,0.12)', border: '1px solid rgba(216,137,20,0.25)' } : { color: 'var(--text-secondary)' }}
           >
             <div className="flex items-center gap-3">
               <Globe className="w-4 h-4" style={{ color: 'var(--accent)' }} />
@@ -135,12 +135,12 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
           </div>
 
           {onlineStoreExpanded && (
-            <div className="pl-4 pr-1 mt-1 space-y-1 ml-5 text-xs animate-fade-in" style={{ borderLeft: '1px solid rgba(212,160,23,0.25)' }}>
+            <div className="pl-4 pr-1 mt-1 space-y-1 ml-5 text-xs animate-fade-in" style={{ borderLeft: '1px solid rgba(216,137,20,0.25)' }}>
               <NavLink
                 to="/admin/channels/online-store/themes"
                 onClick={onCloseMobile}
                 className={({ isActive }) => `flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-[11px] transition ${isActive ? 'font-bold' : ''}`}
-                style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(212,160,23,0.12)' } : { color: 'var(--text-secondary)' }}
+                style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(216,137,20,0.12)' } : { color: 'var(--text-secondary)' }}
               >
                 <Palette className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
                 <span>Themes & Customizer</span>
@@ -150,14 +150,14 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
                 to="/admin/channels/online-store/domains"
                 onClick={onCloseMobile}
                 className={({ isActive }) => `flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-[11px] transition ${isActive ? 'font-bold' : ''}`}
-                style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(212,160,23,0.12)' } : { color: 'var(--text-secondary)' }}
+                style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(216,137,20,0.12)' } : { color: 'var(--text-secondary)' }}
               >
                 <LinkIcon className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Domains</span>
               </NavLink>
 
               <a
-                href={`/store/${(currentStore?.subdomain || 'auraliving').toLowerCase().replace(/\.gojulex\.com$/, '')}`}
+                href={`/store/${(currentStore?.subdomain || '').toLowerCase().replace(/\.gojulex\.com$/, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition"
@@ -179,13 +179,13 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
             to="/admin/settings/invoices"
             onClick={onCloseMobile}
             className={({ isActive }) => `flex items-center justify-between px-3 py-2.5 rounded-2xl font-semibold text-xs transition ${isActive ? 'font-bold' : ''}`}
-            style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(212,160,23,0.15)', border: '1px solid rgba(212,160,23,0.30)' } : { color: 'var(--text-secondary)' }}
+            style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(216,137,20,0.15)', border: '1px solid rgba(216,137,20,0.30)' } : { color: 'var(--text-secondary)' }}
           >
             <div className="flex items-center gap-3">
               <FileText className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
               <span>Invoices & Receipts</span>
             </div>
-            <span className="px-1.5 py-0.5 rounded-md font-mono text-[9px] font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+            <span className="px-1.5 py-0.5 rounded-md font-mono text-[9px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
               GST
             </span>
           </NavLink>
@@ -197,7 +197,7 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
             to="/admin/settings"
             onClick={onCloseMobile}
             className={({ isActive }) => `flex items-center justify-between px-3 py-2.5 rounded-2xl font-semibold text-xs transition ${isActive ? 'font-bold' : ''}`}
-            style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(212,160,23,0.15)', border: '1px solid rgba(212,160,23,0.30)' } : { color: 'var(--text-secondary)' }}
+            style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(216,137,20,0.15)', border: '1px solid rgba(216,137,20,0.30)' } : { color: 'var(--text-secondary)' }}
           >
             <div className="flex items-center gap-3">
               <Settings className="w-4 h-4 shrink-0" />
@@ -214,8 +214,8 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
           <Link
             to="/super-admin/overview"
             onClick={onCloseMobile}
-            className="flex items-center justify-between p-2 rounded-2xl font-bold transition text-black"
-            style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+            className="lp-gold-btn flex items-center justify-between p-2 rounded-2xl font-bold text-white"
+
           >
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4" />

@@ -6,6 +6,8 @@ import {
   ExternalLink,
   ShieldCheck,
   Menu,
+  ChevronsLeft,
+  ChevronsRight,
   Sparkles,
   Store,
   KeyRound,
@@ -23,7 +25,7 @@ import { useMerchantAdmin } from '../../context/MerchantAdminContext';
 import { useAuth } from '../../context/AuthContext';
 import { ThemeSwitcher } from '../common/ThemeSwitcher';
 
-export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) => {
+export const TopHeader = ({ onToggleMobileNav, sidebarHidden, onToggleSidebar, searchQuery, setSearchQuery }) => {
   const { demoStores, currentStore, switchStore, showToast } = useMerchantAdmin();
   const { currentUser, logout, isSuperAdmin, impersonatedTenant, stopImpersonation } = useAuth();
   const [storeDropdownOpen, setStoreDropdownOpen] = useState(false);
@@ -31,13 +33,9 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const navigate = useNavigate();
 
-  const cleanSubdomain = (currentStore?.subdomain || 'auraliving').toLowerCase().replace(/\.gojulex\.com$/, '');
+  const cleanSubdomain = (currentStore?.subdomain || '').toLowerCase().replace(/\.gojulex\.com$/, '');
   const liveStoreUrl = `/store/${cleanSubdomain}`;
-  const ownerDisplayName = (() => {
-    let raw = currentUser?.name || currentStore?.ownerName || 'Store Owner';
-    if (raw.includes('Eleanor') || raw.includes('Aditya') || raw.includes('Rajesh')) return 'Super Admin';
-    return raw;
-  })();
+  const ownerDisplayName = currentUser?.name || currentStore?.ownerName || 'Store Owner';
   const ownerDisplayEmail = currentUser?.email || currentStore?.ownerEmail || '';
   // Uploaded profile picture / store logo from the merchant's own data —
   // never a stock photo of a stranger. currentUser.avatar is only a
@@ -63,8 +61,18 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
       className="h-16 shrink-0 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-4 select-none z-10 transition-colors duration-200"
       style={{ backgroundColor: 'var(--bg-nav)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-primary)' }}
     >
-      {/* Left: Mobile Toggle & Store Switcher */}
+      {/* Left: Sidebar Toggle (desktop), Mobile Toggle & Store Switcher */}
       <div className="flex items-center gap-3">
+        {/* Desktop sidebar hide/show */}
+        <button
+          onClick={onToggleSidebar}
+          className="hidden lg:flex p-2 rounded-xl transition cursor-pointer"
+          style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-card)', color: 'var(--text-primary)' }}
+          title={sidebarHidden ? 'Show sidebar' : 'Hide sidebar'}
+        >
+          {sidebarHidden ? <ChevronsRight className="w-5 h-5" /> : <ChevronsLeft className="w-5 h-5" />}
+        </button>
+
         <button
           onClick={onToggleMobileNav}
           className="lg:hidden p-2 rounded-xl transition cursor-pointer"
@@ -81,7 +89,7 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
             style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-card)' }}
             title={isSuperAdmin ? "Switch between stores (Super Admin)" : currentStore.name}
           >
-            <div className="w-7 h-7 rounded-xl flex items-center justify-center text-sm shrink-0 overflow-hidden" style={{ backgroundColor: 'rgba(212,160,23,0.12)', border: '1px solid rgba(212,160,23,0.25)' }}>
+            <div className="w-7 h-7 rounded-xl flex items-center justify-center text-sm shrink-0 overflow-hidden" style={{ backgroundColor: 'rgba(216,137,20,0.12)', border: '1px solid rgba(216,137,20,0.25)' }}>
               {currentStore?.logoUrl
                 ? <img src={currentStore.logoUrl} alt={currentStore.name} className="w-full h-full object-cover" />
                 : getVerticalIcon(currentStore.vertical)}
@@ -92,7 +100,7 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
                 <span className="font-bold text-xs font-serif" style={{ color: 'var(--text-primary)' }}>
                   {currentStore.name}
                 </span>
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.15)', color: 'var(--accent)' }}>
+                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)' }}>
                   {currentStore.status}
                 </span>
               </div>
@@ -124,7 +132,7 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
           {/* Store Switcher Popup (Super Admin Only) */}
           {isSuperAdmin && storeDropdownOpen && (
             <div
-              className="absolute left-0 mt-2 w-72 rounded-3xl shadow-2xl p-2 z-50 animate-fade-in space-y-1"
+              className="absolute left-0 top-full mt-2 w-72 rounded-3xl shadow-2xl p-2 z-50 animate-fade-in space-y-1"
               style={{ backgroundColor: 'var(--bg-dropdown)', border: '1px solid var(--border-card)', boxShadow: 'var(--shadow-card)' }}
             >
               <div className="px-3 py-2 border-b flex items-center justify-between" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -145,7 +153,7 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
                         setStoreDropdownOpen(false);
                       }}
                       className="w-full flex items-center justify-between p-2.5 rounded-2xl transition text-left cursor-pointer"
-                      style={isSelected ? { backgroundColor: 'rgba(212,160,23,0.12)', border: '1px solid rgba(212,160,23,0.25)' } : {}}
+                      style={isSelected ? { backgroundColor: 'rgba(216,137,20,0.12)', border: '1px solid rgba(216,137,20,0.25)' } : {}}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div className="w-7 h-7 rounded-xl flex items-center justify-center text-sm shrink-0" style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-card)' }}>
@@ -178,7 +186,7 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-xs transition text-black"
-          style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+          style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}
         >
           <Eye className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">View Live Store</span>
@@ -186,7 +194,7 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
         </Link>
 
         {/* Subscription Plan Pill */}
-        <div className="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+        <div className="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
           <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: 'var(--accent)' }} />
           <span>0% Commission Plan</span>
         </div>
@@ -240,7 +248,7 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
             ) : (
               <div
                 className="w-7 h-7 rounded-xl flex items-center justify-center text-[10px] font-black shrink-0"
-                style={{ backgroundColor: 'rgba(212,160,23,0.12)', border: '1px solid rgba(212,160,23,0.25)', color: 'var(--accent)' }}
+                style={{ backgroundColor: 'rgba(216,137,20,0.12)', border: '1px solid rgba(216,137,20,0.25)', color: 'var(--accent)' }}
               >
                 {ownerInitials}
               </div>
@@ -258,7 +266,7 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
 
           {profileDropdownOpen && (
             <div
-              className="absolute right-0 mt-2 w-56 rounded-3xl shadow-2xl p-2 z-50 animate-fade-in space-y-1 text-xs"
+              className="absolute right-0 top-full mt-2 w-56 rounded-3xl shadow-2xl p-2 z-50 animate-fade-in space-y-1 text-xs"
               style={{ backgroundColor: 'var(--bg-dropdown)', border: '1px solid var(--border-card)', color: 'var(--text-primary)', boxShadow: 'var(--shadow-card)' }}
             >
               <div className="px-3 py-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -272,7 +280,7 @@ export const TopHeader = ({ onToggleMobileNav, searchQuery, setSearchQuery }) =>
                 rel="noopener noreferrer"
                 onClick={() => setProfileDropdownOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold transition text-black"
-                style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+                style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}
               >
                 <Eye className="w-4 h-4" /> View Live Storefront
               </Link>

@@ -3,19 +3,10 @@ import { Link } from 'react-router-dom';
 import { Hero } from '../../components/customer/Hero';
 import { WatchCard } from '../../components/customer/WatchCard';
 import { useProducts } from '../../context/ProductContext';
-import {
-  Percent,
-  Sparkles,
-  ArrowRight,
-  TrendingUp,
-  Store,
-  ShieldCheck,
-  Zap,
-  Layers,
-  Award,
-  CreditCard,
-  Truck
-} from 'lucide-react';
+import { ArrowRight, Zap } from 'lucide-react';
+import { DISPLAY_FONT, FOCUS_RING, GLASS_CARD } from '../../components/common/amberUi';
+
+const SECTION_RULE = { borderBottom: '1px solid var(--border-card)' };
 
 export const HomePage = () => {
   const { products, brands } = useProducts();
@@ -30,15 +21,15 @@ export const HomePage = () => {
 
       {/* 0% Commission SaaS Teaser Banner */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-sky-500/30 bg-gradient-to-r from-sky-950/60 via-slate-900 to-cyan-950/60 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="lp-glass-card-popular p-8 sm:p-10 rounded-3xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 font-bold text-xs uppercase tracking-wider">
-              <Zap className="w-3.5 h-3.5" /> Direct-to-Consumer SaaS
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wider" style={{ backgroundColor: 'rgba(216,137,20,0.14)', color: '#8C5202' }}>
+              <Zap className="w-3.5 h-3.5" aria-hidden="true" /> Direct-to-Consumer SaaS
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+            <h2 className="text-2xl sm:text-3xl font-black" style={{ ...DISPLAY_FONT, color: '#1F1608' }}>
               Are you an Independent Brand or Artisan?
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            </h2>
+            <p className="text-xs sm:text-sm leading-relaxed" style={{ color: '#5C4524' }}>
               Run your independent storefront with GO JULEX and pay no platform commission on orders. Payment provider fees may apply.
             </p>
           </div>
@@ -46,9 +37,9 @@ export const HomePage = () => {
           <div className="shrink-0">
             <Link
               to="/plans"
-              className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 via-sky-300 to-cyan-300 hover:from-sky-300 hover:to-cyan-200 text-slate-950 font-bold text-xs shadow-md shadow-sky-400/20 flex items-center gap-2 transition hover:scale-105"
+              className={`lp-gold-btn px-7 py-3.5 rounded-full text-white font-bold text-xs flex items-center gap-2 ${FOCUS_RING}`}
             >
-              Explore 0% Fee Plans <ArrowRight className="w-4 h-4" />
+              Explore 0% Fee Plans <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -56,20 +47,21 @@ export const HomePage = () => {
 
       {/* Featured Artisan Creations */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4" style={SECTION_RULE}>
           <div>
-            <span className="text-xs font-bold text-sky-400 uppercase tracking-widest">
+            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
               Direct from the Maker
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
+            <h2 className="text-2xl sm:text-3xl font-black mt-1" style={{ ...DISPLAY_FONT, color: 'var(--text-primary)' }}>
               Curated Artisan Highlights
             </h2>
           </div>
           <Link
             to="/catalog"
-            className="text-xs font-bold text-sky-300 hover:text-sky-200 flex items-center gap-1 transition"
+            className={`text-xs font-bold flex items-center gap-1 transition rounded-lg px-1 hover:opacity-80 ${FOCUS_RING}`}
+            style={{ color: 'var(--accent)' }}
           >
-            View Complete Catalog <ArrowRight className="w-3.5 h-3.5" />
+            View Complete Catalog <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
 
@@ -83,13 +75,13 @@ export const HomePage = () => {
       {/* Independent Brands Guild Spotlight */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold text-sky-400 uppercase tracking-widest">
+          <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
             Verified Creators
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+          <h2 className="text-2xl sm:text-3xl font-black" style={{ ...DISPLAY_FONT, color: 'var(--text-primary)' }}>
             Independent Brands & Artisan Studios
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
             Every studio on Go Julex operates on our 0% fee model, passing genuine craftsmanship savings directly to you.
           </p>
         </div>
@@ -101,13 +93,14 @@ export const HomePage = () => {
               <Link
                 key={brandName || idx}
                 to={`/catalog?brand=${encodeURIComponent(brandName)}`}
-                className="glass-panel p-5 rounded-2xl border border-slate-800 hover:border-sky-400 text-center space-y-2 transition-all hover:scale-105 bg-obsidian-900/80"
+                className={`p-5 rounded-2xl text-center space-y-2 transition-all hover:-translate-y-1 ${FOCUS_RING}`}
+                style={GLASS_CARD}
               >
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mx-auto font-black text-sm">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto font-black text-sm" style={{ backgroundColor: 'rgba(216,137,20,0.12)', border: '1px solid rgba(216,137,20,0.32)', color: 'var(--accent)' }}>
                   {brandName.charAt(0)}
                 </div>
-                <h4 className="font-serif text-xs font-bold text-white truncate">{brandName}</h4>
-                <span className="text-[10px] text-emerald-400 font-semibold block">0% Platform Cut</span>
+                <h3 className="text-xs font-bold truncate" style={{ ...DISPLAY_FONT, color: 'var(--text-primary)' }}>{brandName}</h3>
+                <span className="text-[11px] text-emerald-600 font-semibold block">0% Platform Cut</span>
               </Link>
             );
           })}
@@ -116,20 +109,21 @@ export const HomePage = () => {
 
       {/* New Arrivals Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4" style={SECTION_RULE}>
           <div>
-            <span className="text-xs font-bold text-sky-400 uppercase tracking-widest">
+            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
               Fresh Off the Workbench
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
+            <h2 className="text-2xl sm:text-3xl font-black mt-1" style={{ ...DISPLAY_FONT, color: 'var(--text-primary)' }}>
               New Studio Arrivals
             </h2>
           </div>
           <Link
             to="/catalog"
-            className="text-xs font-bold text-sky-300 hover:text-sky-200 flex items-center gap-1 transition"
+            className={`text-xs font-bold flex items-center gap-1 transition rounded-lg px-1 hover:opacity-80 ${FOCUS_RING}`}
+            style={{ color: 'var(--accent)' }}
           >
-            Explore All New Pieces <ArrowRight className="w-3.5 h-3.5" />
+            Explore All New Pieces <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
 

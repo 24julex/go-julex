@@ -475,11 +475,11 @@ export const AdminAddProduct = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-8 pb-16 text-[#0F172A]">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#E7D9B5] pb-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#F2D9A6] pb-4">
         <div className="flex items-center gap-3">
           <Link
             to="/admin/products"
-            className="p-2 rounded-2xl bg-white border border-[#E7D9B5] hover:bg-[#FFF3CE] text-[#6B4D00] hover:text-[#0F172A] transition"
+            className="p-2 rounded-2xl bg-white border border-[#F2D9A6] hover:bg-[#FFF3CE] text-[#8C5202] hover:text-[#0F172A] transition"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -496,14 +496,14 @@ export const AdminAddProduct = () => {
         <div className="flex items-center gap-3">
           <Link
             to="/admin/products"
-            className="px-4 py-2 rounded-2xl bg-white hover:bg-[#FFF3CE] border border-[#E7D9B5] text-xs font-bold text-[#6B4D00] transition"
+            className="px-4 py-2 rounded-2xl bg-white hover:bg-[#FFF3CE] border border-[#F2D9A6] text-xs font-bold text-[#8C5202] transition"
           >
             Cancel
           </Link>
           <button
             type="button"
             onClick={handleSubmit}
-            className="px-6 py-2 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs shadow-xs transition transform active:scale-95"
+            className="px-6 py-2 rounded-2xl bg-[#B87309] hover:bg-[#8C5202] text-white font-bold text-xs shadow-xs transition transform active:scale-95"
           >
             {existingProduct ? 'Save Changes' : 'Publish Product'}
           </button>
@@ -512,12 +512,12 @@ export const AdminAddProduct = () => {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* SECTION 1: Basic Information */}
-        <div className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-4 shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#E7D9B5] pb-3">
+        <div className="p-6 rounded-3xl bg-white border border-[#F2D9A6] space-y-4 shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#F2D9A6] pb-3">
             <h2 className="text-sm font-bold text-[#0F172A] font-serif flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#8A6200]" /> 1. Basic Information
+              <FileText className="w-4 h-4 text-[#B87309]" /> 1. Basic Information
             </h2>
-            <span className="text-[10px] text-[#6B4D00] uppercase tracking-wider font-semibold">
+            <span className="text-[10px] text-[#8C5202] uppercase tracking-wider font-semibold">
               General Catalog Data
             </span>
           </div>
@@ -532,7 +532,7 @@ export const AdminAddProduct = () => {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Mulberry Silk Kanjeevaram Saree / AeroGlide Sneakers / Organic Foxtail Millet"
                 required
-                className="w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#A87A00] text-sm font-medium"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#C77502] text-sm font-medium"
               />
             </div>
 
@@ -546,7 +546,7 @@ export const AdminAddProduct = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Detail the materials, dimensions, craftsmanship, usage guidelines, and packaging specifications..."
-                className="w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#A87A00] leading-relaxed font-sans"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#C77502] leading-relaxed font-sans"
               />
             </div>
 
@@ -568,7 +568,7 @@ export const AdminAddProduct = () => {
                       }
                     }
                   }}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#A87A00] font-medium"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#C77502] font-medium"
                 >
                   {UNIVERSAL_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -584,7 +584,7 @@ export const AdminAddProduct = () => {
                     value={customCategory}
                     onChange={(e) => setCustomCategory(e.target.value)}
                     placeholder="Enter custom category name..."
-                    className="w-full mt-2 px-3.5 py-2 bg-white border border-[#A87A00] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#A87A00]"
+                    className="w-full mt-2 px-3.5 py-2 bg-white border border-[#C77502] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#C77502]"
                   />
                 )}
               </div>
@@ -594,7 +594,7 @@ export const AdminAddProduct = () => {
                 <select
                   value={productType}
                   onChange={(e) => setProductType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#A87A00] font-medium"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#C77502] font-medium"
                 >
                   {(CATEGORY_SUBCATEGORIES_MAP[category] || []).map((sub) => (
                     <option key={sub} value={sub}>
@@ -613,8 +613,8 @@ export const AdminAddProduct = () => {
                       onClick={() => setProductType(sub)}
                       className={`px-2 py-0.5 rounded-lg text-[10px] font-semibold transition ${
                         productType === sub
-                          ? 'bg-[#8A6200] text-white'
-                          : 'bg-[#FFFDF5] text-[#6B4D00] hover:bg-[#FFF3CE] border border-[#DCC78B]'
+                          ? 'bg-[#B87309] text-white'
+                          : 'bg-[#FFF9ED] text-[#8C5202] hover:bg-[#FFF3CE] border border-[#EBC888]'
                       }`}
                     >
                       {sub}
@@ -627,8 +627,8 @@ export const AdminAddProduct = () => {
         </div>
 
         {/* SECTION 2: Pricing & Taxes */}
-        <div className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-4 shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#E7D9B5] pb-3">
+        <div className="p-6 rounded-3xl bg-white border border-[#F2D9A6] space-y-4 shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#F2D9A6] pb-3">
             <h2 className="text-sm font-bold text-[#0F172A] font-serif flex items-center gap-2">
               <IndianRupee className="w-4 h-4 text-emerald-700" /> 2. Pricing & Taxes (0% Commission SaaS)
             </h2>
@@ -654,7 +654,7 @@ export const AdminAddProduct = () => {
                     onChange={(e) => setSellingPriceINR(e.target.value)}
                     placeholder="84500"
                     required
-                    className="w-full pl-8 pr-3 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-emerald-800 font-mono font-bold text-sm focus:outline-none focus:border-[#A87A00]"
+                    className="w-full pl-8 pr-3 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-emerald-800 font-mono font-bold text-sm focus:outline-none focus:border-[#C77502]"
                   />
                 </div>
               </div>
@@ -680,14 +680,14 @@ export const AdminAddProduct = () => {
                     value={comparePriceINR}
                     onChange={(e) => setComparePriceINR(e.target.value)}
                     placeholder="98000"
-                    className="w-full pl-8 pr-3 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#6B4D00] font-mono focus:outline-none focus:border-[#A87A00]"
+                    className="w-full pl-8 pr-3 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#8C5202] font-mono focus:outline-none focus:border-[#C77502]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Charge Tax Toggle & GST Rate */}
-            <div className="p-4 rounded-3xl bg-white border border-[#E7D9B5] space-y-3">
+            <div className="p-4 rounded-3xl bg-white border border-[#F2D9A6] space-y-3">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-semibold text-[#0F172A]">Charge Tax on this Product</p>
@@ -699,7 +699,7 @@ export const AdminAddProduct = () => {
                   type="button"
                   onClick={() => setChargeTax(!chargeTax)}
                   className={`w-11 h-6 rounded-full transition-colors flex items-center p-0.5 ${
-                    chargeTax ? 'bg-[#8A6200] justify-end' : 'bg-stone-300 justify-start'
+                    chargeTax ? 'bg-[#B87309] justify-end' : 'bg-stone-300 justify-start'
                   }`}
                 >
                   <div className="w-5 h-5 rounded-full bg-white shadow-xs" />
@@ -707,7 +707,7 @@ export const AdminAddProduct = () => {
               </div>
 
               {chargeTax && (
-                <div className="pt-2 border-t border-[#E7D9B5] flex items-center gap-3 animate-fade-in">
+                <div className="pt-2 border-t border-[#F2D9A6] flex items-center gap-3 animate-fade-in">
                   <span className="text-[#0F172A] font-semibold">Applicable GST Rate:</span>
                   <div className="flex items-center gap-1.5">
                     {['0%', '3%', '5%', '12%', '18%'].map((rate) => {
@@ -719,8 +719,8 @@ export const AdminAddProduct = () => {
                           onClick={() => setGstRatePercent(num)}
                           className={`px-3 py-1 rounded-xl font-mono font-bold text-xs transition ${
                             gstRatePercent === num
-                              ? 'bg-[#8A6200] text-white shadow-xs'
-                              : 'bg-white border border-[#E7D9B5] text-[#6B4D00] hover:bg-[#FFF3CE]'
+                              ? 'bg-[#B87309] text-white shadow-xs'
+                              : 'bg-white border border-[#F2D9A6] text-[#8C5202] hover:bg-[#FFF3CE]'
                           }`}
                         >
                           {rate}
@@ -735,17 +735,17 @@ export const AdminAddProduct = () => {
         </div>
 
         {/* SECTION 3: Universal Media Uploader */}
-        <div className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-4 shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#E7D9B5] pb-3">
+        <div className="p-6 rounded-3xl bg-white border border-[#F2D9A6] space-y-4 shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#F2D9A6] pb-3">
             <h2 className="text-sm font-bold text-[#0F172A] font-serif flex items-center gap-2">
-              <Upload className="w-4 h-4 text-[#8A6200]" /> 3. Universal Media Uploader
+              <Upload className="w-4 h-4 text-[#B87309]" /> 3. Universal Media Uploader
             </h2>
             <span className="text-[10px] text-[#374151]">Images & Video (Max 15MB/file)</span>
           </div>
 
           <div className="space-y-4 text-xs">
             {/* Native File Upload / Drag & Drop Box */}
-            <label className="cursor-pointer p-6 rounded-3xl border-2 border-dashed border-[#E7D9B5] hover:border-[#A87A00] bg-[#FFFDF5]/60 flex flex-col items-center justify-center text-center space-y-2 transition block">
+            <label className="cursor-pointer p-6 rounded-3xl border-2 border-dashed border-[#F2D9A6] hover:border-[#C77502] bg-[#FFF9ED]/60 flex flex-col items-center justify-center text-center space-y-2 transition block">
               <input
                 type="file"
                 accept="image/*"
@@ -768,7 +768,7 @@ export const AdminAddProduct = () => {
                   });
                 }}
               />
-              <div className="w-12 h-12 rounded-2xl bg-[#FFFDF5] border border-[#DCC78B] flex items-center justify-center text-[#8A6200]">
+              <div className="w-12 h-12 rounded-2xl bg-[#FFF9ED] border border-[#EBC888] flex items-center justify-center text-[#B87309]">
                 <Upload className="w-6 h-6" />
               </div>
               <p className="font-bold text-[#0F172A]">
@@ -786,12 +786,12 @@ export const AdminAddProduct = () => {
                 value={mediaUrlInput}
                 onChange={(e) => setMediaUrlInput(e.target.value)}
                 placeholder="Or paste direct image / video URL (https://images.unsplash.com/...)"
-                className="flex-1 px-3.5 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#A87A00] font-mono text-[11px]"
+                className="flex-1 px-3.5 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#C77502] font-mono text-[11px]"
               />
               <button
                 type="button"
                 onClick={handleAddMediaUrl}
-                className="px-4 py-2 rounded-2xl bg-[#FFFDF5] hover:bg-[#F8E8BD] border border-[#DCC78B] text-[#6B4D00] font-bold transition whitespace-nowrap"
+                className="px-4 py-2 rounded-2xl bg-[#FFF9ED] hover:bg-[#FAE4B0] border border-[#EBC888] text-[#8C5202] font-bold transition whitespace-nowrap"
               >
                 + Add URL
               </button>
@@ -803,7 +803,7 @@ export const AdminAddProduct = () => {
                 {mediaList.map((media, idx) => (
                   <div
                     key={media.id}
-                    className="relative group rounded-2xl overflow-hidden border border-[#E7D9B5] bg-white aspect-square"
+                    className="relative group rounded-2xl overflow-hidden border border-[#F2D9A6] bg-white aspect-square"
                   >
                     <img
                       src={media.url}
@@ -811,7 +811,7 @@ export const AdminAddProduct = () => {
                       className="w-full h-full object-cover"
                     />
                     {idx === 0 && (
-                      <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#8A6200] text-white font-bold text-[9px] uppercase tracking-wider">
+                      <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#B87309] text-white font-bold text-[9px] uppercase tracking-wider">
                         Primary
                       </span>
                     )}
@@ -830,11 +830,11 @@ export const AdminAddProduct = () => {
         </div>
 
         {/* SECTION 4: Dynamic Variants & Option Matrix */}
-        <div className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-4 shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#E7D9B5] pb-3">
+        <div className="p-6 rounded-3xl bg-white border border-[#F2D9A6] space-y-4 shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#F2D9A6] pb-3">
             <div>
               <h2 className="text-sm font-bold text-[#0F172A] font-serif flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-[#8A6200]" /> 4. Dynamic Variants & Category Sets
+                <Sliders className="w-4 h-4 text-[#B87309]" /> 4. Dynamic Variants & Category Sets
               </h2>
               <p className="text-[10px] text-[#374151]">
                 Configure multiple option combinations (e.g. Size, Color, Metal, Weight)
@@ -848,7 +848,7 @@ export const AdminAddProduct = () => {
                 type="button"
                 onClick={() => setHasVariants(!hasVariants)}
                 className={`w-11 h-6 rounded-full transition-colors flex items-center p-0.5 ${
-                  hasVariants ? 'bg-[#8A6200] justify-end' : 'bg-stone-300 justify-start'
+                  hasVariants ? 'bg-[#B87309] justify-end' : 'bg-stone-300 justify-start'
                 }`}
               >
                 <div className="w-5 h-5 rounded-full bg-white shadow-xs" />
@@ -863,7 +863,7 @@ export const AdminAddProduct = () => {
                 {optionSets.map((os, idx) => (
                   <div
                     key={os.id}
-                    className="p-4 rounded-3xl bg-white border border-[#E7D9B5] space-y-2"
+                    className="p-4 rounded-3xl bg-white border border-[#F2D9A6] space-y-2"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-[#0F172A]">Option Set #{idx + 1}</span>
@@ -885,7 +885,7 @@ export const AdminAddProduct = () => {
                         <select
                           value={OPTION_PRESETS.includes(os.name) ? os.name : 'Custom'}
                           onChange={(e) => handleOptionNameChange(os.id, e.target.value)}
-                          className="w-full px-3 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#A87A00]"
+                          className="w-full px-3 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#C77502]"
                         >
                           {OPTION_PRESETS.map((p) => (
                             <option key={p} value={p}>
@@ -905,7 +905,7 @@ export const AdminAddProduct = () => {
                           value={os.valuesString}
                           onChange={(e) => handleOptionValuesChange(os.id, e.target.value)}
                           placeholder="e.g. S, M, L, XL or 250g, 500g, 1kg or Gold, Silver"
-                          className="w-full px-3 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#A87A00]"
+                          className="w-full px-3 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#C77502]"
                         />
                       </div>
                     </div>
@@ -913,7 +913,7 @@ export const AdminAddProduct = () => {
                     {/* Quick Suggestion Chips based on Option Name */}
                     {OPTION_NAME_SUGGESTIONS[os.name] && (
                       <div className="pt-1.5 space-y-1">
-                        <span className="text-[10px] font-semibold text-[#6B4D00] block">
+                        <span className="text-[10px] font-semibold text-[#8C5202] block">
                           ⚡ Suggested {os.name} Values (Click to Add / Toggle):
                         </span>
                         <div className="flex flex-wrap gap-1.5">
@@ -939,8 +939,8 @@ export const AdminAddProduct = () => {
                                 }}
                                 className={`px-2.5 py-1 rounded-xl text-[10px] font-bold transition flex items-center gap-1 ${
                                   isIncluded
-                                    ? 'bg-[#8A6200] text-white shadow-xs'
-                                    : 'bg-[#FFFDF5] text-[#6B4D00] hover:bg-[#FFF3CE] border border-[#DCC78B]'
+                                    ? 'bg-[#B87309] text-white shadow-xs'
+                                    : 'bg-[#FFF9ED] text-[#8C5202] hover:bg-[#FFF3CE] border border-[#EBC888]'
                                 }`}
                               >
                                 {isIncluded ? '✓' : '+'} {suggestedVal}
@@ -956,7 +956,7 @@ export const AdminAddProduct = () => {
                       {os.values.map((v, vIdx) => (
                         <span
                           key={vIdx}
-                          className="px-2.5 py-0.5 rounded-full bg-white border border-[#A87A00] text-[#8A6200] text-[10px] font-bold shadow-xs flex items-center gap-1"
+                          className="px-2.5 py-0.5 rounded-full bg-white border border-[#C77502] text-[#B87309] text-[10px] font-bold shadow-xs flex items-center gap-1"
                         >
                           <span>{v}</span>
                           <button
@@ -979,7 +979,7 @@ export const AdminAddProduct = () => {
                   <button
                     type="button"
                     onClick={handleAddOptionSet}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl bg-[#FFFDF5] hover:bg-[#F8E8BD] border border-[#DCC78B] text-[#6B4D00] font-bold transition text-xs"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl bg-[#FFF9ED] hover:bg-[#FAE4B0] border border-[#EBC888] text-[#8C5202] font-bold transition text-xs"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Another Option Set (Max 3)
                   </button>
@@ -998,17 +998,17 @@ export const AdminAddProduct = () => {
                     </span>
                   </div>
 
-                  <div className="overflow-x-auto rounded-3xl border border-[#E7D9B5] bg-white">
+                  <div className="overflow-x-auto rounded-3xl border border-[#F2D9A6] bg-white">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="border-b border-[#E7D9B5] bg-[#FFE4E6]/60 text-[#6B4D00] uppercase text-[10px] font-bold">
+                        <tr className="border-b border-[#F2D9A6] bg-[#FFE4E6]/60 text-[#8C5202] uppercase text-[10px] font-bold">
                           <th className="py-3 px-3">Variant</th>
                           <th className="py-3 px-3">SKU</th>
                           <th className="py-3 px-3 text-right">Price (₹)</th>
                           <th className="py-3 px-3 text-center">Stock Count</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E7D9B5]/60 text-[#0F172A]">
+                      <tbody className="divide-y divide-[#F2D9A6]/60 text-[#0F172A]">
                         {variantMatrix.map((vRow, vIdx) => (
                           <tr key={vRow.id} className="hover:bg-[#FFF3CE]/40 transition">
                             <td className="py-2.5 px-3 font-bold text-[#0F172A]">
@@ -1019,7 +1019,7 @@ export const AdminAddProduct = () => {
                                 type="text"
                                 value={vRow.sku}
                                 onChange={(e) => handleVariantMatrixChange(vIdx, 'sku', e.target.value)}
-                                className="px-2.5 py-1 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] font-mono text-[11px] focus:outline-none focus:border-[#A87A00] w-44"
+                                className="px-2.5 py-1 bg-white border border-[#F2D9A6] rounded-xl text-[#0F172A] font-mono text-[11px] focus:outline-none focus:border-[#C77502] w-44"
                               />
                             </td>
                             <td className="py-2.5 px-3 text-right">
@@ -1028,7 +1028,7 @@ export const AdminAddProduct = () => {
                                 min="0"
                                 value={vRow.price}
                                 onChange={(e) => handleVariantMatrixChange(vIdx, 'price', e.target.value)}
-                                className="px-2.5 py-1 bg-white border border-[#E7D9B5] rounded-xl text-emerald-800 font-mono font-bold text-[11px] text-right focus:outline-none focus:border-[#A87A00] w-28"
+                                className="px-2.5 py-1 bg-white border border-[#F2D9A6] rounded-xl text-emerald-800 font-mono font-bold text-[11px] text-right focus:outline-none focus:border-[#C77502] w-28"
                               />
                             </td>
                             <td className="py-2.5 px-3 text-center">
@@ -1037,7 +1037,7 @@ export const AdminAddProduct = () => {
                                 min="0"
                                 value={vRow.stock}
                                 onChange={(e) => handleVariantMatrixChange(vIdx, 'stock', Number(e.target.value))}
-                                className="px-2.5 py-1 bg-white border border-[#E7D9B5] rounded-xl text-[#0F172A] font-mono font-bold text-[11px] text-center focus:outline-none focus:border-[#A87A00] w-20"
+                                className="px-2.5 py-1 bg-white border border-[#F2D9A6] rounded-xl text-[#0F172A] font-mono font-bold text-[11px] text-center focus:outline-none focus:border-[#C77502] w-20"
                               />
                             </td>
                           </tr>
@@ -1052,10 +1052,10 @@ export const AdminAddProduct = () => {
         </div>
 
         {/* SECTION 5: Inventory Tracking & Target Audience */}
-        <div className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-4 shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#E7D9B5] pb-3">
+        <div className="p-6 rounded-3xl bg-white border border-[#F2D9A6] space-y-4 shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#F2D9A6] pb-3">
             <h2 className="text-sm font-bold text-[#0F172A] font-serif flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#8A6200]" /> 5. Inventory Tracking & Audience
+              <Layers className="w-4 h-4 text-[#B87309]" /> 5. Inventory Tracking & Audience
             </h2>
             <span className="text-[10px] text-[#374151] uppercase font-semibold">SKU & Stock Management</span>
           </div>
@@ -1069,7 +1069,7 @@ export const AdminAddProduct = () => {
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
                 placeholder="e.g. GJ-SAR-01"
-                className="w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] font-mono font-bold focus:outline-none focus:border-[#A87A00]"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] font-mono font-bold focus:outline-none focus:border-[#C77502]"
               />
             </div>
 
@@ -1088,7 +1088,7 @@ export const AdminAddProduct = () => {
                     : stockQuantity
                 }
                 onChange={(e) => setStockQuantity(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] font-mono font-bold focus:outline-none focus:border-[#A87A00] disabled:opacity-60"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] font-mono font-bold focus:outline-none focus:border-[#C77502] disabled:opacity-60"
               />
               <span className="text-[10px] text-[#374151] block">
                 {hasVariants ? 'Derived from variant matrix sum' : '0 units auto-marks as Out of Stock'}
@@ -1101,7 +1101,7 @@ export const AdminAddProduct = () => {
               <select
                 value={targetAudience}
                 onChange={(e) => setTargetAudience(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#A87A00]"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#C77502]"
               >
                 <option value="All / Unisex">All / Unisex</option>
                 <option value="Women">Women</option>
@@ -1113,10 +1113,10 @@ export const AdminAddProduct = () => {
         </div>
 
         {/* SECTION 6: Publishing Channels */}
-        <div className="p-6 rounded-3xl bg-white border border-[#E7D9B5] space-y-4 shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#E7D9B5] pb-3">
+        <div className="p-6 rounded-3xl bg-white border border-[#F2D9A6] space-y-4 shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#F2D9A6] pb-3">
             <h2 className="text-sm font-bold text-[#0F172A] font-serif flex items-center gap-2">
-              <Globe className="w-4 h-4 text-[#8A6200]" /> 6. Publishing Sales Channels
+              <Globe className="w-4 h-4 text-[#B87309]" /> 6. Publishing Sales Channels
             </h2>
             <span className="text-[10px] text-[#374151]">Select where this SKU is listed</span>
           </div>
@@ -1136,11 +1136,11 @@ export const AdminAddProduct = () => {
                   onClick={() => toggleChannel(ch.id)}
                   className={`p-4 rounded-3xl border flex flex-col items-center justify-center gap-2 transition ${
                     isSelected
-                      ? 'bg-[#FFFDF5] border-[#DCC78B] text-[#6B4D00] font-bold shadow-xs'
-                      : 'bg-white border-[#E7D9B5] text-[#374151] hover:bg-[#FFFDF5]'
+                      ? 'bg-[#FFF9ED] border-[#EBC888] text-[#8C5202] font-bold shadow-xs'
+                      : 'bg-white border-[#F2D9A6] text-[#374151] hover:bg-[#FFF9ED]'
                   }`}
                 >
-                  <Icon className="w-5 h-5 text-[#8A6200]" />
+                  <Icon className="w-5 h-5 text-[#B87309]" />
                   <span className="text-xs">{ch.label}</span>
                   {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600" />}
                 </button>
@@ -1150,7 +1150,7 @@ export const AdminAddProduct = () => {
         </div>
 
         {/* Bottom Submission Bar */}
-        <div className="p-4 rounded-3xl bg-white border border-[#E7D9B5] flex items-center justify-between shadow-xs">
+        <div className="p-4 rounded-3xl bg-white border border-[#F2D9A6] flex items-center justify-between shadow-xs">
           <Link
             to="/admin/products"
             className="text-xs font-semibold text-[#374151] hover:text-[#0F172A]"
@@ -1160,13 +1160,13 @@ export const AdminAddProduct = () => {
           <div className="flex items-center gap-3">
             <Link
               to="/admin/products"
-              className="px-4 py-2 rounded-2xl bg-white border border-[#E7D9B5] text-xs font-bold text-[#6B4D00] hover:bg-[#FFF3CE] transition"
+              className="px-4 py-2 rounded-2xl bg-white border border-[#F2D9A6] text-xs font-bold text-[#8C5202] hover:bg-[#FFF3CE] transition"
             >
               Cancel
             </Link>
             <button
               type="submit"
-              className="px-6 py-2 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs shadow-xs transition transform active:scale-95"
+              className="px-6 py-2 rounded-2xl bg-[#B87309] hover:bg-[#8C5202] text-white font-bold text-xs shadow-xs transition transform active:scale-95"
             >
               {existingProduct ? 'Save Product Changes' : 'Publish Product'}
             </button>

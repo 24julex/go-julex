@@ -84,7 +84,7 @@ export const AdminDiscounts = () => {
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight font-serif flex items-center gap-2.5" style={{ color: 'var(--text-primary)' }}>
               <Tag className="w-6 h-6" style={{ color: 'var(--accent)' }} /> Discounts & Coupons
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
               {discounts.filter((d) => d.status === 'Active').length} Active Coupons
             </span>
           </div>
@@ -96,7 +96,7 @@ export const AdminDiscounts = () => {
         <button
           onClick={() => setIsModalOpen(true)}
           className="flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs shadow-xs transition text-black cursor-pointer"
-          style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+          style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}
         >
           <Plus className="w-4 h-4 stroke-[3]" /> Create Discount Rule
         </button>
@@ -136,7 +136,7 @@ export const AdminDiscounts = () => {
             {filteredDiscounts.map((disc) => (
               <tr key={disc.id} className="hover:bg-amber-500/5 transition">
                 <td className="py-3.5 px-4 font-mono font-bold whitespace-nowrap">
-                  <span className="px-2.5 py-1 rounded-xl" style={{ backgroundColor: 'rgba(212,160,23,0.12)', color: 'var(--accent)', border: '1px solid rgba(212,160,23,0.25)' }}>
+                  <span className="px-2.5 py-1 rounded-xl" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
                     {disc.code}
                   </span>
                 </td>
@@ -271,7 +271,7 @@ export const AdminDiscounts = () => {
 
               {/* BUY X GET Y PRODUCT SELECTORS */}
               {formData.type === 'Buy X Get Y (BXGY)' && (
-                <div className="p-3.5 rounded-2xl border space-y-3 animate-fade-in" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'rgba(212,160,23,0.3)' }}>
+                <div className="p-3.5 rounded-2xl border space-y-3 animate-fade-in" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'rgba(216,137,20,0.3)' }}>
                   <div className="flex items-center justify-between pb-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                     <span className="font-bold text-[11px] uppercase tracking-wider text-amber-500 font-mono">
                       ⚡ Product X & Product Y Assignment
@@ -421,7 +421,7 @@ export const AdminDiscounts = () => {
                 <button
                   type="submit"
                   className="px-5 py-2 rounded-2xl font-bold text-black shadow-xs transition cursor-pointer"
-                  style={{ background: 'linear-gradient(135deg, #D4A017, #F5C842)' }}
+                  style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}
                 >
                   Save Discount Rule
                 </button>

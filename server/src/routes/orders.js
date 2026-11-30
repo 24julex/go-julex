@@ -3,9 +3,15 @@ import { prisma } from '../db.js';
 import { randomBytes } from 'node:crypto';
 import { requireAdmin, requireAuth, optionalAuth, tenantScope } from '../middleware/auth.js';
 import { sendMail, invoiceEmailHtml } from '../utils/mailer.js';
-import { generateInvoicePdf } from '../utils/invoicePdf.js';
+import { generateInvoicePdf, invoiceNumberFor } from '../utils/invoicePdf.js';
+import { computeGstBreakdown, resolveSellerState } from '../utils/gst.js';
 
 const router = express.Router();
+
+const parseTaxBreakdown = (raw) => {
+  if (!raw) return null;
+  try { return typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { return null; }
+};
 
 // Helper to format order with parsed JSON fields
 const formatOrder = (ord) => {
@@ -42,7 +48,8 @@ const formatOrder = (ord) => {
     subtotalAmount: ord.subtotalAmount,
     discountAmount: ord.discountAmount,
     shippingFee: ord.shippingFee,
-    taxAmount: ord.taxAmount,
+    taxAmount: ord.taxAmount,                      // GST already INCLUDED in totalAmount (never added on top)
+    taxBreakdown: parseTaxBreakdown(ord.taxBreakdownJson),
     channel: ord.channel,
     customerName: ord.customerName,
     customerEmail: ord.customerEmail,
@@ -179,7 +186,7 @@ const sendOrderInvoiceEmail = async (order) => {
       ? await prisma.masterInvoiceTemplate.findUnique({ where: { id: config.templateId } })
       : null;
     const pdfBuffer = await generateInvoicePdf(order, config, template);
-    const invoiceNo = `INV-${String(order.orderNumber || '').replace(/[^0-9]/g, '') || Date.now().toString().slice(-6)}`;
+    const invoiceNo = invoiceNumberFor(order);
     const storeName = config?.storeTradeName || config?.storeLegalName || order.tenant?.name || 'The Store';
 
     // Send AS the store when its invoice config carries an email — with a
@@ -216,7 +223,7 @@ We will contact you shortly about delivery.
 
 router.post('/', optionalAuth, async (req, res) => {
   try {
-    const { customerName, customerEmail, customerPhone, tenantId, items, shippingAddress, couponCode, paymentMethod, checkoutKey } = req.body || {};
+    const { customerName, customerEmail, customerPhone, tenantId, items, shippingAddress, couponCode, paymentMethod, checkoutKey, channel, notes } = req.body || {};
     const fail = (status, message) => { const error = new Error(message); error.status = status; throw error; };
     const cleanEmail = String(customerEmail || '').trim().toLowerCase();
     const cleanName = String(customerName || '').trim();
@@ -226,7 +233,7 @@ router.post('/', optionalAuth, async (req, res) => {
     if (!cleanName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || !/^\+?[0-9\s-]{10,16}$/.test(cleanPhone)) {
       fail(400, 'Name, valid email and phone number are required.');
     }
-    if (!tenantId || !Array.isArray(items) || items.length === 0 || items.length > 100) fail(400, 'Select products from one store before checking out.');
+    if (!tenantId || typeof tenantId !== 'string' || !Array.isArray(items) || items.length === 0 || items.length > 100) fail(400, 'Select products from one store before checking out.');
     if (!/cash on delivery|\bcod\b/i.test(String(paymentMethod || ''))) fail(400, 'Online payment is not available yet. Choose cash on delivery.');
     const address = typeof shippingAddress === 'string' ? JSON.parse(shippingAddress) : shippingAddress;
     if (!address || !String(address.street || '').trim() || !String(address.city || '').trim() || !String(address.state || '').trim() || !/^\d{6}$/.test(String(address.zipCode || address.postalCode || ''))) {
@@ -239,6 +246,10 @@ router.post('/', optionalAuth, async (req, res) => {
     }
     const tenant = await prisma.tenant.findUnique({ where: { id: tenantId } });
     if (!tenant || !['ACTIVE', 'PUBLISHED'].includes(String(tenant.status).toUpperCase())) fail(400, 'This store is not accepting orders.');
+
+    // Seller state for the GST split: Tenant.state, else the state code of the store GSTIN.
+    const invoiceConfig = await prisma.tenantInvoiceConfig.findUnique({ where: { tenantId } });
+    const sellerState = resolveSellerState(tenant, invoiceConfig);
 
     const createdOrder = await prisma.$transaction(async (tx) => {
       const preparedItems = [];
@@ -276,8 +287,15 @@ router.post('/', optionalAuth, async (req, res) => {
           : Math.round(coupon.discountValue * 100);
         if (coupon.maxDiscountAmount != null) discountPaise = Math.min(discountPaise, Math.round(coupon.maxDiscountAmount * 100));
         discountPaise = Math.max(0, Math.min(subtotalPaise, discountPaise));
-        await tx.coupon.update({ where: { id: coupon.id }, data: { usageCount: { increment: 1 } } });
+        // Redemption is claimed atomically; with a usage limit the update only matches while uses remain.
+        const claimed = await tx.coupon.updateMany({
+          where: { id: coupon.id, ...(coupon.usageLimit != null ? { usageCount: { lt: coupon.usageLimit } } : {}) },
+          data: { usageCount: { increment: 1 } }
+        });
+        if (claimed.count !== 1) fail(400, 'This coupon has reached its usage limit.');
       }
+      // GST contained in the (tax-inclusive) payable total - recorded for the invoice, NOT added to the total.
+      const gst = computeGstBreakdown({ items: preparedItems, discountPaise, sellerState, buyerState: address.state });
       const suffix = `${Date.now().toString(36).toUpperCase()}-${randomBytes(4).toString('hex').toUpperCase()}`;
       return tx.order.create({
         data: {
@@ -292,11 +310,15 @@ router.post('/', optionalAuth, async (req, res) => {
           discountAmount: discountPaise / 100,
           couponCodeApplied: cleanCoupon,
           shippingFee: 0,
-          taxAmount: 0,
+          taxAmount: gst.totalTax,
+          taxBreakdownJson: JSON.stringify(gst),
           totalAmount: (subtotalPaise - discountPaise) / 100,
           paymentStatus: 'PENDING',
           fulfillmentStatus: 'PROCESSING',
           shippingAddress: JSON.stringify(address),
+          // Only the WhatsApp storefront option may be claimed by the client; every other value is a plain web order.
+          channel: String(channel || '').toUpperCase() === 'WHATSAPP' ? 'WHATSAPP' : 'WEB',
+          notes: typeof notes === 'string' && notes.trim() ? notes.trim().slice(0, 500) : null,
           deliveryMethod: 'Standard Courier',
           paymentMethod: 'Cash on Delivery',
           trackingNumber: null,
@@ -355,6 +377,11 @@ router.patch('/:id/status', requireAdmin, async (req, res) => {
     if (previousStatus === 'CANCELLED' && status && status !== 'CANCELLED') {
       return res.status(409).json({ success: false, message: 'A cancelled order cannot be reopened.' });
     }
+    // DELIVERED is terminal: moving a delivered order back to PROCESSING/SHIPPED would let it be
+    // cancelled afterwards (restoring stock for goods already handed over, voiding a COD sale).
+    if (previousStatus === 'DELIVERED' && status && status !== 'DELIVERED') {
+      return res.status(409).json({ success: false, message: 'A delivered order cannot be moved back. Use a separate return or refund process.' });
+    }
     if (status === 'CANCELLED' && (order.paymentStatus === 'PAID' || previousStatus === 'DELIVERED')) {
       return res.status(409).json({ success: false, message: 'A paid or delivered order requires a separate return or refund process.' });
     }
@@ -369,6 +396,13 @@ router.patch('/:id/status', requireAdmin, async (req, res) => {
       if (newlyCancelled) {
         for (const item of order.items) {
           if (item.productId) await tx.product.update({ where: { id: item.productId }, data: { stock: { increment: item.quantity } } });
+        }
+        // Free the coupon use this order consumed (once only: guarded by newlyCancelled; never below 0).
+        if (order.couponCodeApplied) {
+          await tx.coupon.updateMany({
+            where: { code: order.couponCodeApplied, tenantId: order.tenantId, usageCount: { gt: 0 } },
+            data: { usageCount: { decrement: 1 } }
+          });
         }
       }
       return tx.order.findUnique({ where: { id: order.id }, include: { items: true, tenant: { select: { id: true, name: true, subdomain: true } } } });

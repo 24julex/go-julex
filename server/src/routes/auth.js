@@ -1,12 +1,47 @@
 import express from 'express';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomInt } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { prisma } from '../db.js';
-import { generateToken, requireAuth, requireSuperAdmin } from '../middleware/auth.js';
+import { generateToken, requireAuth, requireSuperAdmin, JWT_SECRET } from '../middleware/auth.js';
 import { generateTotpSecret, verifyTotp, totpAuthUrl } from '../utils/totp.js';
 
 const router = express.Router();
+
+// Password policy shared by every place a password is set. Upper bound because
+// bcrypt silently ignores everything past 72 bytes.
+const passwordProblem = (pw) => {
+  if (typeof pw !== 'string' || pw.length < 8) return 'Password must be at least 8 characters.';
+  if (Buffer.byteLength(pw) > 72) return 'Password must be at most 72 characters.';
+  return null;
+};
+
+const DUMMY_HASH = bcrypt.hashSync('not-a-real-password', 10);
+
+// Signup ticket: proof that THIS caller completed the email-OTP step. Issued by
+// /otp/verify, required (and bound to the email) by /signup-store. Short-lived so
+// a verified, store-less shell can never be adopted later by someone who merely
+// knows the address.
+const SIGNUP_TICKET_TTL = '30m';
+const issueSignupTicket = (user) =>
+  jwt.sign({ purpose: 'signup', email: user.email, uid: user.id }, JWT_SECRET, { expiresIn: SIGNUP_TICKET_TTL });
+const readSignupTicket = (ticket, email) => {
+  if (!ticket || typeof ticket !== 'string') return null;
+  try {
+    const payload = jwt.verify(ticket, JWT_SECRET);
+    if (payload.purpose !== 'signup' || payload.email !== email) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+};
+// An account that is NOT an OTP-created, store-less merchant shell is "registered":
+// the signup/OTP endpoints must not reveal (or act on) it.
+const isRegisteredAccount = (user) => Boolean(user) && (Boolean(user.tenantId) || user.role !== 'MERCHANT_OWNER');
+
+// OTP codes are echoed back in the response ONLY for local development: needs
+// ALLOW_DEV_OTP=1 and is hard-disabled whenever NODE_ENV=production.
+const devOtpAllowed = () => process.env.ALLOW_DEV_OTP === '1' && process.env.NODE_ENV !== 'production';
 
 // ----------------------------------------------------
 // 1. Dual Login (Super Admin & Merchant)
@@ -26,7 +61,9 @@ router.post('/login', async (req, res) => {
     });
 
     if (!user) {
-      return res.status(401).json({ success: false, message: 'Invalid credentials. User does not exist.' });
+      // Same answer as a wrong password so the endpoint cannot be used to probe for accounts
+      await bcrypt.compare(String(password), DUMMY_HASH).catch(() => false); // equalise timing with the wrong-password path
+      return res.status(401).json({ success: false, message: 'Invalid credentials. Please verify your email and password.' });
     }
 
     // Strict credential check — no universal password backdoors.
@@ -43,7 +80,7 @@ router.post('/login', async (req, res) => {
     if (user.twoFactorEnabled && user.twoFactorSecret) {
       const challenge = jwt.sign(
         { sub: user.id, purpose: '2fa_challenge' },
-        process.env.JWT_SECRET || 'dev-jwt-secret',
+        JWT_SECRET,
         { expiresIn: '5m' }
       );
       return res.json({ success: true, requiresTwoFactor: true, twoFactorToken: challenge });
@@ -215,6 +252,9 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Name, email, and password are required.' });
     }
 
+    const pwProblem = passwordProblem(password);
+    if (pwProblem) return res.status(400).json({ success: false, message: pwProblem });
+
     const cleanEmail = email.toLowerCase().trim();
     const existing = await prisma.user.findUnique({ where: { email: cleanEmail } });
     if (existing) {
@@ -375,7 +415,8 @@ router.post('/oauth/firebase-google', async (req, res) => {
     });
     const data = await lookupRes.json();
     const user = data && data.users && data.users[0];
-    if (!user || !user.email) {
+    if (!user || !user.email || user.emailVerified !== true) {
+      // An unverified Firebase email can be claimed by anyone - never log into an existing account with it
       return res.status(401).json({ success: false, message: 'Google sign-in could not be verified. Please try again.' });
     }
     const account = await findOrCreateOAuthMerchant({
@@ -459,6 +500,23 @@ router.get('/oauth/:provider/callback', async (req, res) => {
     const profile = await profileRes.json();
     const email = profile.email;
     if (!email) throw new Error('no email in profile');
+    // Google states whether it verified the address; never trust an unverified one
+    if (provider === 'google' && profile.email_verified !== true) throw new Error('email not verified');
+    // Microsoft's `email` claim is NOT proof of mailbox ownership (nOAuth: any
+    // Entra tenant admin can set it to someone else's address). Only trust it when
+    // the ID token carries the explicit "email domain owner verified" signal
+    // (`xms_edov`, an optional claim) and was issued for our own app. Without it we
+    // refuse - no linking to, logging into, or pre-creating an account by that email.
+    if (provider === 'microsoft') {
+      const idc = tokens.id_token ? jwt.decode(tokens.id_token) : null; // straight from Microsoft's token endpoint over TLS
+      const edov = idc && (idc.xms_edov === true || idc.xms_edov === 1 || idc.xms_edov === '1' || idc.xms_edov === 'true');
+      const sameApp = idc && idc.aud === cfg.clientId();
+      const sameEmail = idc && String(idc.email || '').toLowerCase().trim() === String(email).toLowerCase().trim();
+      if (!(edov && sameApp && sameEmail)) {
+        console.warn('Microsoft sign-in refused: email claim is not verified by Microsoft (no xms_edov).');
+        return res.redirect(`${originUrl(req)}/admin/login?oauth_error=unverified`);
+      }
+    }
     const user = await findOrCreateOAuthMerchant({
       email,
       name: profile.name || profile.given_name || email.split('@')[0],
@@ -488,7 +546,7 @@ const OTP_TTL_MIN = 10;
 const OTP_RESEND_COOLDOWN_SEC = 60;
 const OTP_MAX_ATTEMPTS = 5;
 
-const genOtp = () => String(100000 + Math.floor(Math.random() * 900000));
+const genOtp = () => String(randomInt(100000, 1000000)); // CSPRNG, not Math.random
 
 // POST /api/auth/otp/send  { email }
 // Creates/updates the account with a fresh OTP. Rate limited.
@@ -499,11 +557,30 @@ router.post('/otp/send', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
     }
     let user = await prisma.user.findUnique({ where: { email } });
-    if (user?.emailVerified) {
-      return res.json({ success: true, message: 'Email already verified — please sign in.', alreadyVerified: true });
-    }
+    // One response shape for every outcome (unknown email, pending signup, REGISTERED
+    // account) so this endpoint cannot be used to probe who has an account.
+    const sentResponse = (mail, devCode) => res.json({
+      success: true,
+      message: mail.sent
+        ? `Verification code sent to ${email}. It expires in ${OTP_TTL_MIN} minutes.`
+        : 'Could not send the email right now — please try again shortly.',
+      emailSent: mail.sent,
+      ...(devCode ? { devCode } : {})
+    });
     if (user?.otpLastSentAt && (Date.now() - new Date(user.otpLastSentAt).getTime()) < OTP_RESEND_COOLDOWN_SEC * 1000) {
       return res.status(429).json({ success: false, message: 'Please wait a minute before requesting another code.' });
+    }
+    if (isRegisteredAccount(user)) {
+      // Never create/refresh a signup OTP on a real account. The same cooldown
+      // applies (uniform 429) and the genuine owner is told by email instead.
+      await prisma.user.update({ where: { id: user.id }, data: { otpLastSentAt: new Date() } });
+      await bcrypt.hash(randomBytes(8).toString('hex'), 10); // keep timing close to the real path
+      const notice = await sendMail({
+        to: email,
+        subject: 'Go Julex: someone tried to start a store with your email',
+        text: 'Someone asked to start a new Go Julex store using this email address, but it already belongs to an account. Please sign in instead (use "Forgot password" if needed). If this was not you, you can ignore this message.'
+      });
+      return sentResponse(notice);
     }
     const code = genOtp();
     const otpHash = await bcrypt.hash(code, 10);
@@ -526,15 +603,8 @@ router.post('/otp/send', async (req, res) => {
     // flow stays testable. NEVER do this in production — gated by NODE_ENV.
     // Dev-only convenience: reveal the code when SMTP is down AND explicitly
     // enabled via ALLOW_DEV_OTP=1 (never set in production).
-    const devCode = (!mail.sent && process.env.ALLOW_DEV_OTP === '1') ? code : undefined;
-    return res.json({
-      success: true,
-      message: mail.sent
-        ? `Verification code sent to ${email}. It expires in ${OTP_TTL_MIN} minutes.`
-        : 'Could not send the email right now — please try again shortly.',
-      emailSent: mail.sent,
-      ...(devCode ? { devCode } : {})
-    });
+    const devCode = (!mail.sent && devOtpAllowed()) ? code : undefined;
+    return sentResponse(mail, devCode);
   } catch (error) {
     console.error('OTP send error:', error);
     return res.status(500).json({ success: false, message: 'Could not send the verification code.' });
@@ -548,26 +618,25 @@ router.post('/otp/verify', async (req, res) => {
     const email = String(req.body?.email || '').toLowerCase().trim();
     const code = String(req.body?.code || '').trim();
     const user = await prisma.user.findUnique({ where: { email } });
-    if (!user || !user.otpHash || !user.otpExpiresAt) {
-      return res.status(400).json({ success: false, message: 'Request a verification code first.' });
+    // Every failure (no such email, registered account, no pending code, expired,
+    // too many attempts, wrong code) is the same 401 so this endpoint reveals nothing.
+    const bad = () => res.status(401).json({ success: false, message: 'Incorrect or expired code. Request a new one.' });
+    if (!user || isRegisteredAccount(user) || !user.otpHash || !user.otpExpiresAt) {
+      await bcrypt.compare(code, DUMMY_HASH).catch(() => false); // equalise timing
+      return bad();
     }
-    if (user.otpAttempts >= OTP_MAX_ATTEMPTS) {
-      return res.status(429).json({ success: false, message: 'Too many incorrect attempts. Request a new code.' });
-    }
-    if (new Date(user.otpExpiresAt) < new Date()) {
-      return res.status(400).json({ success: false, message: 'This code has expired. Request a new one.' });
-    }
+    if (user.otpAttempts >= OTP_MAX_ATTEMPTS || new Date(user.otpExpiresAt) < new Date()) return bad();
     const ok = await bcrypt.compare(code, user.otpHash);
     if (!ok) {
       await prisma.user.update({ where: { id: user.id }, data: { otpAttempts: { increment: 1 } } });
-      const left = OTP_MAX_ATTEMPTS - (user.otpAttempts + 1);
-      return res.status(401).json({ success: false, message: `Incorrect code. ${left > 0 ? left + ' attempt(s) left.' : 'Request a new code.'}` });
+      return bad();
     }
     await prisma.user.update({
       where: { id: user.id },
       data: { emailVerified: true, otpHash: null, otpExpiresAt: null, otpAttempts: 0 }
     });
-    return res.json({ success: true, message: 'Email verified! Continue creating your store.' });
+    // The ticket (30 min, bound to this email) is what /signup-store requires.
+    return res.json({ success: true, message: 'Email verified! Continue creating your store.', signupTicket: issueSignupTicket(user) });
   } catch (error) {
     console.error('OTP verify error:', error);
     return res.status(500).json({ success: false, message: 'Could not verify the code.' });
@@ -578,8 +647,12 @@ router.post('/otp/verify', async (req, res) => {
 router.post('/otp/status', async (req, res) => {
   try {
     const email = String(req.body?.email || '').toLowerCase().trim();
+    // Only the holder of a valid signup ticket (i.e. someone who just proved the
+    // mailbox) learns the verified state; everyone else always gets `false`,
+    // whether or not the email is known or registered.
+    if (!readSignupTicket(req.body?.signupTicket, email)) return res.json({ success: true, verified: false });
     const user = await prisma.user.findUnique({ where: { email } });
-    return res.json({ success: true, verified: Boolean(user?.emailVerified) });
+    return res.json({ success: true, verified: Boolean(user?.emailVerified) && !isRegisteredAccount(user) });
   } catch (e) {
     return res.json({ success: true, verified: false });
   }
@@ -602,29 +675,42 @@ router.post('/forgot-password', async (req, res) => {
     const genericOk = { success: true, message: `If an account exists for ${email}, a 6-digit reset code is on its way. It expires in ${OTP_TTL_MIN} minutes.` };
     if (!user) return res.json(genericOk);
 
+    // Cooldown is swallowed silently: a 429 here would only ever happen for
+    // EXISTING accounts and so reveal them. Same generic answer, no new code.
     if (user.resetOtpLastSentAt && (Date.now() - new Date(user.resetOtpLastSentAt).getTime()) < OTP_RESEND_COOLDOWN_SEC * 1000) {
-      return res.status(429).json({ success: false, message: 'Please wait a minute before requesting another code.' });
+      return res.json(genericOk);
     }
 
-    const code = genOtp();
-    await prisma.user.update({
-      where: { id: user.id },
-      data: {
-        resetOtpHash: await bcrypt.hash(code, 10),
-        resetOtpExpiresAt: new Date(Date.now() + OTP_TTL_MIN * 60000),
-        resetOtpAttempts: 0,
-        resetOtpLastSentAt: new Date()
-      }
-    });
-    const mail = await sendMail({
-      to: email,
-      subject: `Your Go Julex password reset code: ${code}`,
-      text: `Your Go Julex password reset code is ${code}. It expires in ${OTP_TTL_MIN} minutes. If you didn't request it, ignore this email.`,
-      html: otpEmailHtml(code, 'Use this code to set a new password for your Go Julex account.')
-    });
-    // Dev-only convenience when SMTP is down (same gate as the verify flow).
-    const devCode = (!mail.sent && process.env.ALLOW_DEV_OTP === '1') ? code : undefined;
-    return res.json({ ...genericOk, emailSent: mail.sent, ...(devCode ? { devCode } : {}) });
+    const issueResetCode = async () => {
+      const code = genOtp();
+      await prisma.user.update({
+        where: { id: user.id },
+        data: {
+          resetOtpHash: await bcrypt.hash(code, 10),
+          resetOtpExpiresAt: new Date(Date.now() + OTP_TTL_MIN * 60000),
+          resetOtpAttempts: 0,
+          resetOtpLastSentAt: new Date()
+        }
+      });
+      const mail = await sendMail({
+        to: email,
+        subject: `Your Go Julex password reset code: ${code}`,
+        text: `Your Go Julex password reset code is ${code}. It expires in ${OTP_TTL_MIN} minutes. If you didn't request it, ignore this email.`,
+        html: otpEmailHtml(code, 'Use this code to set a new password for your Go Julex account.')
+      });
+      // Dev-only convenience when SMTP is down (same gate as the verify flow).
+      return (!mail.sent && devOtpAllowed()) ? code : undefined;
+    };
+    if (!devOtpAllowed()) {
+      // Answer immediately (same latency as the unknown-email path) and do the
+      // hashing + mail work afterwards, so response timing cannot reveal the account.
+      res.json(genericOk);
+      issueResetCode().catch((e) => console.error('Forgot password background error:', e));
+      return;
+    }
+    // (no `emailSent` field: the unknown-email answer cannot carry one, so neither does this)
+    const devCode = await issueResetCode();
+    return res.json({ ...genericOk, ...(devCode ? { devCode } : {}) });
   } catch (error) {
     console.error('Forgot password error:', error);
     return res.status(500).json({ success: false, message: 'Could not send the reset code. Please try again.' });
@@ -640,29 +726,28 @@ router.post('/reset-password', async (req, res) => {
     if (!/^\d{6}$/.test(code)) {
       return res.status(400).json({ success: false, message: 'Enter the 6-digit code from your email.' });
     }
-    if (newPassword.length < 6) {
-      return res.status(400).json({ success: false, message: 'New password must be at least 6 characters.' });
+    const resetPwProblem = passwordProblem(newPassword);
+    if (resetPwProblem) {
+      return res.status(400).json({ success: false, message: resetPwProblem });
     }
     const user = await prisma.user.findUnique({ where: { email } });
+    // Same 401 for unknown email / no pending code / expired / locked / wrong code.
+    const badReset = () => res.status(401).json({ success: false, message: 'Incorrect or expired code. Request a new one.' });
     if (!user || !user.resetOtpHash || !user.resetOtpExpiresAt) {
-      return res.status(400).json({ success: false, message: 'Request a reset code first.' });
+      await bcrypt.compare(code, DUMMY_HASH).catch(() => false); // equalise timing
+      return badReset();
     }
-    if (user.resetOtpAttempts >= OTP_MAX_ATTEMPTS) {
-      return res.status(429).json({ success: false, message: 'Too many incorrect attempts. Request a new code.' });
-    }
-    if (new Date(user.resetOtpExpiresAt) < new Date()) {
-      return res.status(400).json({ success: false, message: 'This code has expired. Request a new one.' });
-    }
+    if (user.resetOtpAttempts >= OTP_MAX_ATTEMPTS || new Date(user.resetOtpExpiresAt) < new Date()) return badReset();
     const ok = await bcrypt.compare(code, user.resetOtpHash);
     if (!ok) {
       await prisma.user.update({ where: { id: user.id }, data: { resetOtpAttempts: { increment: 1 } } });
-      const left = OTP_MAX_ATTEMPTS - (user.resetOtpAttempts + 1);
-      return res.status(401).json({ success: false, message: `Incorrect code. ${left > 0 ? left + ' attempt(s) left.' : 'Request a new code.'}` });
+      return badReset();
     }
     await prisma.user.update({
       where: { id: user.id },
       data: {
         passwordHash: await bcrypt.hash(newPassword, 10),
+        tokenVersion: { increment: 1 }, // revoke every session issued before the reset
         resetOtpHash: null,
         resetOtpExpiresAt: null,
         resetOtpAttempts: 0
@@ -715,13 +800,14 @@ router.post('/delete-account/request', requireAuth, async (req, res) => {
       }
     });
     const storeLabel = user.tenant?.name || 'their store';
+    const ownsStore = Boolean(user.tenantId) && user.role === 'MERCHANT_OWNER';
     const mail = await sendMail({
       to: user.email,
       subject: `Go Julex account deletion code: ${code}`,
-      text: `Your Go Julex account deletion code is ${code}. It expires in ${OTP_TTL_MIN} minutes. Entering it on the settings page PERMANENTLY deletes your account${user.tenantId ? ` and your entire store "${storeLabel}"` : ''}. If you didn't request this, ignore this email.`,
-      html: otpEmailHtml(code, `Use this code to PERMANENTLY delete your Go Julex account${user.tenantId ? ` and your store "${storeLabel}" with all products and orders` : ''}.`)
+      text: `Your Go Julex account deletion code is ${code}. It expires in ${OTP_TTL_MIN} minutes. Entering it on the settings page PERMANENTLY deletes your account${ownsStore ? ` and your entire store "${storeLabel}"` : ''}. If you didn't request this, ignore this email.`,
+      html: otpEmailHtml(code, `Use this code to PERMANENTLY delete your Go Julex account${ownsStore ? ` and your store "${storeLabel}" with all products and orders` : ''}.`)
     });
-    const devCode = (!mail.sent && process.env.ALLOW_DEV_OTP === '1') ? code : undefined;
+    const devCode = (!mail.sent && devOtpAllowed()) ? code : undefined;
     return res.json({
       success: true,
       message: mail.sent
@@ -766,12 +852,15 @@ router.post('/delete-account/confirm', requireAuth, async (req, res) => {
 
     // Deleting the store owner's tenant cascades products, orders, coupons,
     // invoice config, subscriptions and the store's other user accounts.
-    const storeName = user.tenant?.name || null;
-    const storeSubdomain = user.tenant?.subdomain || null;
+    const ownedStore = user.role === 'MERCHANT_OWNER' ? user.tenant : null;
+    const storeName = ownedStore?.name || null;
+    const storeSubdomain = ownedStore?.subdomain || null;
     const deletedEmail = user.email;
     const deletedName = user.name;
 
-    if (user.tenantId && user.tenant) {
+    // Only the store OWNER's deletion removes the store; a staff/admin member
+    // deleting their own login must never take the owner's store down with it.
+    if (user.tenantId && user.tenant && user.role === 'MERCHANT_OWNER') {
       await prisma.tenant.delete({ where: { id: user.tenantId } });
     } else {
       await prisma.user.delete({ where: { id: user.id } });
@@ -800,9 +889,15 @@ router.post('/signup-store', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Store name, email and password are required.' });
     }
     const cleanEmail = String(email).toLowerCase().trim();
+    // The caller must hold the 30-minute signup ticket that /otp/verify issued for
+    // THIS email. Knowing the address of a verified shell is not enough.
+    const ticket = readSignupTicket(req.body?.signupTicket, cleanEmail);
+    if (!ticket) {
+      return res.status(403).json({ success: false, message: 'Please verify your email with the OTP code first.', needsVerification: true });
+    }
     // Email must be OTP-verified before an account can be created
     const existingUser = await prisma.user.findUnique({ where: { email: cleanEmail } });
-    if (!existingUser?.emailVerified) {
+    if (!existingUser?.emailVerified || existingUser.id !== ticket.uid) {
       return res.status(403).json({ success: false, message: 'Please verify your email with the OTP code first.', needsVerification: true });
     }
     // One store per account — a retry after a completed signup must not
@@ -810,13 +905,20 @@ router.post('/signup-store', async (req, res) => {
     if (existingUser.tenantId) {
       return res.status(409).json({ success: false, message: 'This account already has a store — please sign in instead.' });
     }
+    // Only the OTP-created merchant shell may be adopted. Any other verified,
+    // store-less account (a customer, a super admin) must never be re-passworded
+    // and handed a session by this unauthenticated endpoint.
+    if (existingUser.role !== 'MERCHANT_OWNER') {
+      return res.status(409).json({ success: false, message: 'An account with this email already exists — please sign in instead.' });
+    }
     // A verified shell (created during OTP) is ADOPTED: set the real password
     // and profile instead of rejecting as duplicate.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       return res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
     }
-    if (String(password).length < 6) {
-      return res.status(400).json({ success: false, message: 'Password must be at least 6 characters.' });
+    const signupPwProblem = passwordProblem(String(password));
+    if (signupPwProblem) {
+      return res.status(400).json({ success: false, message: signupPwProblem });
     }
     const passwordHash = await bcrypt.hash(String(password), 10);
     if (existingUser) {
@@ -942,8 +1044,9 @@ router.put('/password', requireAuth, async (req, res) => {
       return res.status(400).json({ success: false, message: 'Both current and new password are required.' });
     }
 
-    if (newPassword.length < 6) {
-      return res.status(400).json({ success: false, message: 'New password must be at least 6 characters.' });
+    const changePwProblem = passwordProblem(newPassword);
+    if (changePwProblem) {
+      return res.status(400).json({ success: false, message: changePwProblem });
     }
 
     const user = await prisma.user.findUnique({ where: { id: req.user.id } });
@@ -954,12 +1057,14 @@ router.put('/password', requireAuth, async (req, res) => {
     }
 
     const newHash = await bcrypt.hash(newPassword, 10);
-    await prisma.user.update({
+    // Bump the session generation: every other device/token is signed out. The
+    // caller gets a fresh token so THIS session stays signed in.
+    const updated = await prisma.user.update({
       where: { id: req.user.id },
-      data: { passwordHash: newHash }
+      data: { passwordHash: newHash, tokenVersion: { increment: 1 } }
     });
 
-    return res.json({ success: true, message: 'Password changed successfully.' });
+    return res.json({ success: true, message: 'Password changed successfully.', token: generateToken(updated, req.impersonatedTenantId || null) });
   } catch (error) {
     console.error('Password change error:', error);
     return res.status(500).json({ success: false, message: 'Failed to change password.' });
@@ -1006,9 +1111,9 @@ router.post('/2fa/enable', requireAuth, async (req, res) => {
     if (!verifyTotp(user.twoFactorSecret, req.body?.code)) {
       return res.status(401).json({ success: false, message: 'That code is not valid. Check your authenticator app and try again.' });
     }
-    await prisma.user.update({
+    const secured = await prisma.user.update({
       where: { id: user.id },
-      data: { twoFactorEnabled: true }
+      data: { twoFactorEnabled: true, tokenVersion: { increment: 1 } }
     });
     await prisma.auditLog.create({
       data: {
@@ -1020,7 +1125,7 @@ router.post('/2fa/enable', requireAuth, async (req, res) => {
         ipAddress: req.ip || '127.0.0.1'
       }
     });
-    return res.json({ success: true, message: 'Two-factor authentication is now active on your account.' });
+    return res.json({ success: true, message: 'Two-factor authentication is now active on your account.', token: generateToken(secured, req.impersonatedTenantId || null) });
   } catch (error) {
     console.error('2FA enable error:', error);
     return res.status(500).json({ success: false, message: 'Could not enable 2FA.' });
@@ -1037,9 +1142,9 @@ router.post('/2fa/disable', requireAuth, async (req, res) => {
     if (!verifyTotp(user.twoFactorSecret, req.body?.code)) {
       return res.status(401).json({ success: false, message: 'That code is not valid. Check your authenticator app and try again.' });
     }
-    await prisma.user.update({
+    const relaxed = await prisma.user.update({
       where: { id: user.id },
-      data: { twoFactorEnabled: false, twoFactorSecret: null }
+      data: { twoFactorEnabled: false, twoFactorSecret: null, tokenVersion: { increment: 1 } }
     });
     await prisma.auditLog.create({
       data: {
@@ -1051,7 +1156,7 @@ router.post('/2fa/disable', requireAuth, async (req, res) => {
         ipAddress: req.ip || '127.0.0.1'
       }
     });
-    return res.json({ success: true, message: 'Two-factor authentication has been turned off.' });
+    return res.json({ success: true, message: 'Two-factor authentication has been turned off.', token: generateToken(relaxed, req.impersonatedTenantId || null) });
   } catch (error) {
     console.error('2FA disable error:', error);
     return res.status(500).json({ success: false, message: 'Could not disable 2FA.' });
@@ -1070,7 +1175,7 @@ router.post('/2fa/login', async (req, res) => {
     }
     let payload;
     try {
-      payload = jwt.verify(twoFactorToken, process.env.JWT_SECRET || 'dev-jwt-secret');
+      payload = jwt.verify(twoFactorToken, JWT_SECRET);
     } catch (e) {
       return res.status(401).json({ success: false, message: 'This sign-in attempt expired. Please sign in again.' });
     }
@@ -1129,6 +1234,11 @@ router.get('/users', requireAuth, async (req, res) => {
       return res.status(403).json({ success: false, message: 'Admin access required.' });
     }
 
+    // A store-less merchant shell must not fall through to `tenantId: null`,
+    // which would list every customer and platform admin account.
+    if (req.user.role !== 'SUPER_ADMIN' && !req.tenantId) {
+      return res.status(403).json({ success: false, message: 'No store is linked to this account.' });
+    }
     const where = req.user.role === 'SUPER_ADMIN' ? {} : { tenantId: req.tenantId };
     const users = await prisma.user.findMany({
       where,

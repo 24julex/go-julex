@@ -57,8 +57,8 @@ export const ForgotPasswordModal = ({ open, onClose, initialEmail = '', onResetS
       setError('Enter the 6-digit code from your email.');
       return;
     }
-    if (newPassword.length < 6) {
-      setError('New password must be at least 6 characters.');
+    if (newPassword.length < 8) {
+      setError('New password must be at least 8 characters.');
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -196,10 +196,10 @@ export const ForgotPasswordModal = ({ open, onClose, initialEmail = '', onResetS
                     <input
                       type="password"
                       required
-                      minLength={6}
+                      minLength={8}
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="At least 6 characters"
+                      placeholder="At least 8 characters"
                       className={inputCls}
                     />
                   </div>
@@ -211,7 +211,7 @@ export const ForgotPasswordModal = ({ open, onClose, initialEmail = '', onResetS
                     <input
                       type="password"
                       required
-                      minLength={6}
+                      minLength={8}
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter the new password"

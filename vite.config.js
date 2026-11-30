@@ -53,11 +53,12 @@ function landingAtRoot() {
 export default defineConfig({
   root: projectDir,
   plugins: [react(), landingAtRoot()],
-  // Minifiers (esbuild AND terser) create a false TDZ with the current module
-  // graph ("Cannot access 'j'/'g' before initialization"). Unminified builds
-  // load perfectly — deploy readable code until the root cause is fixed.
+  // Minified (esbuild) builds are verified working with route-level code
+  // splitting in App.jsx (landing, storefront, admin, theme builder and
+  // super-admin all load without the old "before initialization" TDZ error).
   build: {
-    minify: false,
+    minify: 'esbuild',
+    chunkSizeWarningLimit: 900,
     // The SPA entry is app.html (root index.html is the static landing).
     // Input key "index" so the bundle still emits dist/index.html for the
     // nginx SPA fallback.

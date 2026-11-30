@@ -1,4 +1,5 @@
 import PDFDocument from 'pdfkit';
+import { gstBreakdownForOrder } from './gst.js';
 
 // ----------------------------------------------------
 // TAX INVOICE PDF — server-side twin of the merchant's
@@ -16,6 +17,14 @@ import PDFDocument from 'pdfkit';
 
 const parseJson = (raw, fallback = {}) => {
   try { const v = typeof raw === 'string' ? JSON.parse(raw) : raw; return v && typeof v === 'object' ? v : fallback; } catch { return fallback; }
+};
+
+// One invoice number per order, shared by the PDF, the render endpoint and the email.
+// Derived from the full (unique) order number: stripping all non-digits used to map
+// different orders (ORD-<base36 time>-<hex>) onto the same "INV-<digits>".
+export const invoiceNumberFor = (order) => {
+  const suffix = String(order?.orderNumber || '').replace(/^ORD-/i, '').replace(/[^A-Za-z0-9-]/g, '');
+  return `INV-${suffix || Date.now().toString().slice(-6)}`;
 };
 
 const inr = (n) => `Rs. ${Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -59,13 +68,18 @@ export const generateInvoicePdf = async (order, config, template) => {
   let shipAddr = {};
   try { shipAddr = typeof order.shippingAddress === 'string' ? JSON.parse(order.shippingAddress) : (order.shippingAddress || {}); } catch (e) {}
 
-  const invoiceNo = `INV-${String(order.orderNumber || '').replace(/[^0-9]/g, '') || Date.now().toString().slice(-6)}`;
+  const invoiceNo = invoiceNumberFor(order);
   const invoiceDate = new Date(order.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
   const subtotal = order.subtotalAmount || (order.items || []).reduce((s, i) => s + (i.priceAtPurchase * i.quantity), 0);
   const discount = order.discountAmount || 0;
   const shipping = order.shippingFee || 0;
   const total = Number(order.totalAmount || subtotal - discount + shipping);
+
+  // GST split (tax-inclusive pricing): the checkout snapshot when present, else computed from the lines.
+  let gst = null;
+  try { gst = gstBreakdownForOrder(order, order.tenant, config); } catch { gst = null; }
+  const isPaid = String(order.paymentStatus || '').toUpperCase() === 'PAID';
 
   const signatureBuffer = await fetchImageBuffer(config?.authorizedSignatoryUrl);
 
@@ -80,6 +94,15 @@ export const generateInvoicePdf = async (order, config, template) => {
       const left = doc.page.margins.left;
       const right = doc.page.width - doc.page.margins.right;
       const W = right - left;
+
+      // Longest font size (<= size) at which txt fits maxW on one line — the invoice number is
+      // now the full unique order suffix, so it must never wrap onto the lines below it.
+      const fitSize = (txt, font, size, maxW, min = 6) => {
+        let s = size;
+        doc.font(font);
+        while (s > min && doc.fontSize(s).widthOfString(txt) > maxW) s -= 0.25;
+        return s;
+      };
 
       const F = {
         head: serif ? 'Times-Bold' : 'Helvetica-Bold',
@@ -104,7 +127,7 @@ export const generateInvoicePdf = async (order, config, template) => {
         doc.font(F.head).fontSize(7.5).fill(accent);
         doc.roundedRect(right - 150, y + 12, 132, 15, 4).fill('#FFFFFF');
         doc.fill(accent).font(F.head).fontSize(7).text('ORIGINAL TAX INVOICE', right - 150, y + 16.5, { width: 132, align: 'center' });
-        doc.fill('#FFFFFF').font(F.head).fontSize(10).text(`#${invoiceNo}`, right - 150, y + 34, { width: 132, align: 'right' });
+        doc.fill('#FFFFFF').font(F.head).fontSize(fitSize(`#${invoiceNo}`, F.head, 10, 132)).text(`#${invoiceNo}`, right - 150, y + 34, { width: 132, align: 'right', lineBreak: false });
         doc.font(F.body).fontSize(8).fill('#FFFFFF').text(invoiceDate, right - 150, y + 48, { width: 132, align: 'right' });
         y += bandH + 18;
       } else if (headerStyle === 'centered_minimal') {
@@ -115,7 +138,7 @@ export const generateInvoicePdf = async (order, config, template) => {
         y += 16 * scale + 6;
         const pillW = 220;
         doc.roundedRect((doc.page.width - pillW) / 2, y, pillW, 17, 8).fill(accent);
-        doc.fill('#FFFFFF').font(F.head).fontSize(7.5).text(`TAX INVOICE #${invoiceNo}`, (doc.page.width - pillW) / 2, y + 5, { width: pillW, align: 'center' });
+        doc.fill('#FFFFFF').font(F.head).fontSize(fitSize(`TAX INVOICE #${invoiceNo}`, F.head, 7.5, pillW - 8)).text(`TAX INVOICE #${invoiceNo}`, (doc.page.width - pillW) / 2, y + 5, { width: pillW, align: 'center', lineBreak: false });
         y += 17 + 14;
       } else {
         // split_left_right (default) — left store block and right invoice
@@ -139,7 +162,7 @@ export const generateInvoicePdf = async (order, config, template) => {
         const rw = W * 0.36;
         doc.roundedRect(rw + left > right - 132 ? right - 132 : rx, h0 + 2, 132, 15, 3).fill(accent);
         doc.fill('#FFFFFF').font(F.head).fontSize(6.8).text('ORIGINAL TAX INVOICE', right - 132, h0 + 6.5, { width: 132, align: 'center' });
-        doc.fill(INK).font('Helvetica-Bold').fontSize(10).text(`Invoice No: #${invoiceNo}`, rx, h0 + 24, { width: rw, align: 'right' });
+        doc.fill(INK).font('Helvetica-Bold').fontSize(fitSize(`Invoice No: #${invoiceNo}`, 'Helvetica-Bold', 10, rw)).text(`Invoice No: #${invoiceNo}`, rx, h0 + 24, { width: rw, align: 'right', lineBreak: false });
         doc.fill(SLATE).font(F.body).fontSize(8.5).text(`Date: ${invoiceDate}`, rx, h0 + 39, { width: rw, align: 'right' });
         doc.fill(SLATE).font(F.body).fontSize(8.5).text(`Payment: ${order.paymentMethod || 'Not recorded'}`, rx, h0 + 53, { width: rw, align: 'right' });
 
@@ -204,7 +227,7 @@ export const generateInvoicePdf = async (order, config, template) => {
 
       // ================= PAYMENT BOX + TOTALS BOX =================
       if (y > doc.page.height - 280) { doc.addPage(); y = doc.page.margins.top; }
-      const boxH = 118;
+      const boxH = 128;
       // Left: payment summary
       doc.roundedRect(left, y, W * 0.42, boxH, 8).fill('#FFFDF5').lineWidth(0.8).strokeColor('#E7D9B5');
       doc.fill(INK).font(F.head).fontSize(8.5 * scale).text('Payment', left + 14, y + 10);
@@ -227,8 +250,58 @@ export const generateInvoicePdf = async (order, config, template) => {
       totRow('(+) Shipping:', shipping > 0 ? inr(shipping) : 'FREE', y + (discount > 0 ? 42 : 26));
       doc.moveTo(tX + 14, y + 62).lineTo(right - 14, y + 62).strokeColor(LINE).stroke();
       doc.fill(SLATE).font(F.body).fontSize(7 * scale).text('Prices are inclusive of applicable taxes.', tX + 14, y + 66, { width: tW - 28 });
-      totRow('TOTAL PAID:', inr(total), y + boxH - 34, { bold: true, big: true, accent: true });
+      if (gst && gst.totalTax > 0) doc.fill(SLATE).font(F.body).fontSize(7 * scale).text(`GST included in total: ${inr(gst.totalTax)}`, tX + 14, y + 77, { width: tW - 28 });
+      // "PAID" only once cash/payment was actually recorded; an unpaid COD invoice states what is still DUE.
+      totRow(isPaid ? 'TOTAL PAID:' : 'TOTAL DUE:', inr(total), y + boxH - 34, { bold: true, big: true, accent: true });
       y += boxH + 16;
+
+      // ================= GST SUMMARY (included in the total, never added on top) =================
+      if (gst && Array.isArray(gst.byRate) && gst.byRate.some((r) => r.rate > 0)) {
+        const intra = gst.supplyType === 'INTRA';
+        const inter = gst.supplyType === 'INTER';
+        const rows = gst.byRate;
+        const rowH2 = 15;
+        const needed = 20 + rows.length * rowH2 + 18 + (intra || inter ? 0 : 14);
+        if (y + needed > doc.page.height - 190) { doc.addPage(); y = doc.page.margins.top; }
+        const gcols = intra
+          ? [{ k: 'GST RATE', w: 0.34, a: 'left' }, { k: 'TAXABLE VALUE', w: 0.19, a: 'right' }, { k: 'CGST', w: 0.15, a: 'right' }, { k: 'SGST', w: 0.15, a: 'right' }, { k: 'TOTAL GST', w: 0.17, a: 'right' }]
+          : inter
+            ? [{ k: 'GST RATE', w: 0.28, a: 'left' }, { k: 'TAXABLE VALUE', w: 0.26, a: 'right' }, { k: 'IGST', w: 0.23, a: 'right' }, { k: 'TOTAL GST', w: 0.23, a: 'right' }]
+            : [{ k: 'GST RATE', w: 0.34, a: 'left' }, { k: 'TAXABLE VALUE', w: 0.33, a: 'right' }, { k: 'GST INCLUDED', w: 0.33, a: 'right' }];
+        let gx = left;
+        gcols.forEach((c) => { c.x = gx + 6; c.cw = W * c.w - 12; gx += W * c.w; });
+        doc.rect(left, y, W, 18).fill('#F1F5F9');
+        doc.fill(SLATE).font(F.head).fontSize(7);
+        gcols.forEach((c) => doc.text(c.k, c.x, y + 6, { width: c.cw, align: c.a }));
+        y += 18;
+        const fmtRate = (n) => `${Number(n.toFixed(2))}%`;
+        rows.forEach((r) => {
+          const vals = intra
+            ? [`${fmtRate(r.rate)} (CGST ${fmtRate(r.rate / 2)} + SGST ${fmtRate(r.rate / 2)})`, inr(r.taxableValue), inr(r.cgst), inr(r.sgst), inr(r.tax)]
+            : inter
+              ? [`${fmtRate(r.rate)} (IGST ${fmtRate(r.rate)})`, inr(r.taxableValue), inr(r.igst), inr(r.tax)]
+              : [fmtRate(r.rate), inr(r.taxableValue), inr(r.tax)];
+          doc.fill(INK).font(F.body).fontSize(7.5);
+          gcols.forEach((c, i) => doc.text(vals[i], c.x, y + 4, { width: c.cw, align: c.a, lineBreak: false }));
+          y += rowH2;
+          doc.moveTo(left, y).lineTo(right, y).strokeColor('#EEF2F6').lineWidth(0.5).stroke();
+        });
+        const tv = intra
+          ? ['TOTAL', inr(gst.taxableValue), inr(gst.cgst), inr(gst.sgst), inr(gst.totalTax)]
+          : inter ? ['TOTAL', inr(gst.taxableValue), inr(gst.igst), inr(gst.totalTax)]
+            : ['TOTAL', inr(gst.taxableValue), inr(gst.totalTax)];
+        doc.fill(INK).font(F.head).fontSize(7.5);
+        gcols.forEach((c, i) => doc.text(tv[i], c.x, y + 4, { width: c.cw, align: c.a, lineBreak: false }));
+        y += 18;
+        if (gst.supplyType === 'UNKNOWN') {
+          doc.fill(SLATE).font(F.italic).fontSize(7).text(gst.note || 'GST included in the total.', left + 6, y, { width: W - 12 });
+          y += 14;
+        } else {
+          doc.fill(MUTED).font(F.body).fontSize(6.5).text(`Place of supply: ${gst.placeOfSupply || '-'}${gst.sellerState ? `   |   Seller state: ${gst.sellerState}` : ''}   |   Tax shown is included in the amounts above.`, left + 6, y, { width: W - 12 });
+          y += 12;
+        }
+        y += 6;
+      }
 
       // ================= TERMS =================
       if (termsText) {
@@ -262,6 +335,7 @@ export const generateInvoicePdf = async (order, config, template) => {
       const range = doc.bufferedPageRange();
       for (let i = range.start; i < range.start + range.count; i++) {
         doc.switchToPage(i);
+        doc.page.margins.bottom = 0; // footer sits inside the bottom margin: without this pdfkit spills it onto a blank extra page
         doc.fill(MUTED).font(F.body).fontSize(6.5)
           .text(`${legalName} — system-generated tax invoice for order ${order.orderNumber}. Page ${i - range.start + 1} of ${range.count}`, left, doc.page.height - 34, { width: W, align: 'center' });
       }

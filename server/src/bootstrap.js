@@ -15,6 +15,35 @@ async function bootstrap() {
       featuresJson: JSON.stringify(['Store draft', 'Theme preview', 'Product setup'])
     }
   });
+  // Paid monthly plans. `update: {}` so a Super Admin's later edits (price,
+  // features, limits) are never overwritten by a restart.
+  const paidPlans = [
+    {
+      id: 'plan_starter', name: 'Starter', priceInr: 999, sortOrder: 1,
+      description: 'Everything you need to launch your first online store.',
+      productLimit: 100, customDomain: false, isPopular: false, badge: null,
+      features: ['Publish your store live', '0% platform & transaction fee', 'Up to 100 products', 'Free go.julex.shop subdomain', 'Full storefront theme builder', 'Cash on delivery checkout']
+    },
+    {
+      id: 'plan_business', name: 'Business', priceInr: 1999, sortOrder: 2,
+      description: 'For growing brands that want their own domain and more room.',
+      productLimit: 1000, customDomain: true, isPopular: true, badge: 'Most Popular',
+      features: ['Everything in Starter', 'Up to 1,000 products', 'Custom domain support', 'Coupons & discount campaigns', 'GST invoice templates', 'Priority support']
+    },
+    {
+      id: 'plan_pro_enterprise', name: 'Pro Enterprise', priceInr: 3499, sortOrder: 3,
+      description: 'High-volume stores with unlimited catalogue and premium support.',
+      productLimit: null, customDomain: true, isPopular: false, badge: 'Best for Scale',
+      features: ['Everything in Business', 'Unlimited products', 'Custom domain support', 'Advanced analytics', 'Team accounts', 'Dedicated onboarding & support']
+    }
+  ];
+  for (const { features, ...p } of paidPlans) {
+    await prisma.plan.upsert({
+      where: { id: p.id },
+      update: {},
+      create: { ...p, billingPeriod: 'MONTHLY', allowsPublish: true, isActive: true, featuresJson: JSON.stringify(features) }
+    });
+  }
   await prisma.masterInvoiceTemplate.upsert({
     where: { id: 'tpl_classic_tax_a4' },
     // Align the slug with seed.js / the frontend catalog on volumes created

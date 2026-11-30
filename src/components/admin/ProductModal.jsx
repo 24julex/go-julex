@@ -168,11 +168,11 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0F172A]/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 text-[#0F172A]">
-      <div className="relative w-full max-w-3xl bg-white border border-[#E7D9B5] rounded-3xl shadow-2xl overflow-hidden animate-fade-in flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-3xl bg-white border border-[#F2D9A6] rounded-3xl shadow-2xl overflow-hidden animate-fade-in flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="p-6 border-b border-[#E7D9B5] bg-white flex items-center justify-between shrink-0">
+        <div className="p-6 border-b border-[#F2D9A6] bg-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFFDF5] border border-[#DCC78B] flex items-center justify-center text-[#D4A017]">
+            <div className="w-10 h-10 rounded-2xl bg-[#FFF9ED] border border-[#EBC888] flex items-center justify-center text-[#D88914]">
               <Layers className="w-5 h-5" />
             </div>
             <div>
@@ -181,7 +181,7 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
               </h2>
               <p className="text-xs text-[#374151]">
                 Configured with dynamic variant schema for{' '}
-                <span className="font-semibold text-[#D4A017]">{currentStore.categoryLabel}</span>
+                <span className="font-semibold text-[#D88914]">{currentStore.categoryLabel}</span>
               </p>
             </div>
           </div>
@@ -209,7 +209,7 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. Antique Gold Heritage Choker / Running Shoes / Foxtail Millet"
                 required
-                className="w-full px-3.5 py-2.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#A87A00] font-medium"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#C77502] font-medium"
               />
             </div>
 
@@ -221,7 +221,7 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                   placeholder="e.g. Bridal Sets / Formal Footwear / Organic Flours"
-                  className="w-full px-3 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#A87A00]"
+                  className="w-full px-3 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#C77502]"
                 />
               </div>
 
@@ -232,7 +232,7 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                   min="0"
                   value={formData.stockQuantity}
                   onChange={(e) => setFormData({ ...formData, stockQuantity: e.target.value })}
-                  className="w-full px-3 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#A87A00]"
+                  className="w-full px-3 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#C77502]"
                 />
                 <span className="text-[10px] text-[#374151]">
                   Auto-Stock Rule: 0 quantity automatically marks product Out of Stock.
@@ -247,13 +247,13 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="Detailed specifications, material sourcing, care instructions..."
-                className="w-full px-3.5 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#A87A00]"
+                className="w-full px-3.5 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] placeholder-stone-400 focus:outline-none focus:border-[#C77502]"
               />
             </div>
           </div>
 
           {/* Pricing Block */}
-          <div className="p-4 rounded-3xl bg-white border border-[#E7D9B5] space-y-3 shadow-xs">
+          <div className="p-4 rounded-3xl bg-white border border-[#F2D9A6] space-y-3 shadow-xs">
             <span className="font-bold text-[#0F172A] block uppercase tracking-wider text-[11px] flex items-center gap-2 font-serif">
               <IndianRupee className="w-4 h-4 text-emerald-700" /> 2. Pricing & Taxes (0% Fee SaaS)
             </span>
@@ -268,7 +268,7 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                   onChange={(e) => setFormData({ ...formData, sellingPriceINR: e.target.value })}
                   placeholder="e.g. 84500"
                   required
-                  className="w-full px-3 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-emerald-800 font-mono font-bold focus:outline-none focus:border-[#A87A00]"
+                  className="w-full px-3 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-emerald-800 font-mono font-bold focus:outline-none focus:border-[#C77502]"
                 />
               </div>
 
@@ -280,12 +280,12 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                   value={formData.comparePriceINR}
                   onChange={(e) => setFormData({ ...formData, comparePriceINR: e.target.value })}
                   placeholder="e.g. 98000"
-                  className="w-full px-3 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-[#374151] font-mono focus:outline-none focus:border-[#A87A00]"
+                  className="w-full px-3 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-[#374151] font-mono focus:outline-none focus:border-[#C77502]"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-[#E7D9B5]">
+            <div className="flex items-center justify-between pt-2 border-t border-[#F2D9A6]">
               <div>
                 <p className="font-semibold text-[#0F172A]">Charge Applicable GST on Product</p>
                 <p className="text-[10px] text-[#374151]">Automates CGST / SGST split at checkout and in invoices.</p>
@@ -294,7 +294,7 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                 type="button"
                 onClick={() => setFormData({ ...formData, chargeTax: !formData.chargeTax })}
                 className={`w-11 h-6 rounded-full transition-colors flex items-center p-0.5 ${
-                  formData.chargeTax ? 'bg-[#D4A017] justify-end' : 'bg-stone-300 justify-start'
+                  formData.chargeTax ? 'bg-[#D88914] justify-end' : 'bg-stone-300 justify-start'
                 }`}
               >
                 <div className="w-5 h-5 rounded-full bg-white shadow-xs" />
@@ -303,11 +303,11 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
           </div>
 
           {/* Dynamic Variant Builder */}
-          <div className="p-4 rounded-3xl bg-white border border-[#E7D9B5] space-y-3 shadow-xs">
+          <div className="p-4 rounded-3xl bg-white border border-[#F2D9A6] space-y-3 shadow-xs">
             <div className="flex items-center justify-between">
               <div>
                 <span className="font-bold text-[#0F172A] block uppercase tracking-wider text-[11px] flex items-center gap-2 font-serif">
-                  <Tag className="w-4 h-4 text-[#D4A017]" /> 3. Dynamic Variant Builder ({currentStore.categoryLabel})
+                  <Tag className="w-4 h-4 text-[#D88914]" /> 3. Dynamic Variant Builder ({currentStore.categoryLabel})
                 </span>
                 <p className="text-[10px] text-[#374151]">
                   Customizable attributes tailored to this vertical.
@@ -316,7 +316,7 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
               <button
                 type="button"
                 onClick={addVariantRow}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FFFDF5] hover:bg-[#F8E8BD] text-[#6B4D00] font-bold text-[11px] border border-[#DCC78B] transition"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FFF9ED] hover:bg-[#FAE4B0] text-[#8C5202] font-bold text-[11px] border border-[#EBC888] transition"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Attribute
               </button>
@@ -330,19 +330,19 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                     value={variant.name}
                     onChange={(e) => handleVariantChange(idx, 'name', e.target.value)}
                     placeholder="Attribute Name (e.g. Size, Metal, Weight)"
-                    className="w-1/3 px-3 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#A87A00]"
+                    className="w-1/3 px-3 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#C77502]"
                   />
                   <input
                     type="text"
                     value={variant.value}
                     onChange={(e) => handleVariantChange(idx, 'value', e.target.value)}
                     placeholder="Specification (e.g. 22K Gold, UK 9, 1 kg)"
-                    className="flex-1 px-3 py-2 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#A87A00]"
+                    className="flex-1 px-3 py-2 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] focus:outline-none focus:border-[#C77502]"
                   />
                   <button
                     type="button"
                     onClick={() => removeVariantRow(idx)}
-                    className="p-2 rounded-2xl bg-white hover:bg-rose-100 text-slate-400 hover:text-rose-600 border border-[#E7D9B5] transition"
+                    className="p-2 rounded-2xl bg-white hover:bg-rose-100 text-slate-400 hover:text-rose-600 border border-[#F2D9A6] transition"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -354,10 +354,10 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
           {/* Media Upload & URL Simulation */}
           <div className="space-y-2">
             <span className="font-bold text-[#0F172A] block uppercase tracking-wider text-[11px] flex items-center gap-2 font-serif">
-              <Upload className="w-4 h-4 text-[#D4A017]" /> 4. Media & High-Resolution Image URL
+              <Upload className="w-4 h-4 text-[#D88914]" /> 4. Media & High-Resolution Image URL
             </span>
 
-            <div className="p-4 rounded-3xl border-2 border-dashed border-[#E7D9B5] bg-[#FFFDF5]/50 hover:border-[#A87A00] transition flex flex-col items-center justify-center text-center space-y-2">
+            <div className="p-4 rounded-3xl border-2 border-dashed border-[#F2D9A6] bg-[#FFF9ED]/50 hover:border-[#C77502] transition flex flex-col items-center justify-center text-center space-y-2">
               <Upload className="w-6 h-6 text-slate-400" />
               <p className="font-semibold text-[#0F172A]">Drag & Drop product images or video clips</p>
               <p className="text-[10px] text-[#374151]">Supports JPG, PNG, WEBP, MP4 up to 50MB (CDN Hosted)</p>
@@ -366,7 +366,7 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                 value={formData.imageUrl}
                 onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
                 placeholder="Or paste Direct Image URL (https://images.unsplash.com/...)"
-                className="w-full max-w-md px-3 py-1.5 bg-white border border-[#E7D9B5] rounded-2xl text-[#0F172A] text-[11px] focus:outline-none focus:border-[#A87A00]"
+                className="w-full max-w-md px-3 py-1.5 bg-white border border-[#F2D9A6] rounded-2xl text-[#0F172A] text-[11px] focus:outline-none focus:border-[#C77502]"
               />
             </div>
           </div>
@@ -392,8 +392,8 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
                     onClick={() => toggleChannel(channel.id)}
                     className={`p-3 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition ${
                       isSelected
-                        ? 'bg-[#FFFDF5] border-[#DCC78B] text-[#6B4D00] font-bold shadow-xs'
-                        : 'bg-white border-[#E7D9B5] text-[#374151] hover:bg-[#FFFDF5]'
+                        ? 'bg-[#FFF9ED] border-[#EBC888] text-[#8C5202] font-bold shadow-xs'
+                        : 'bg-white border-[#F2D9A6] text-[#374151] hover:bg-[#FFF9ED]'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -405,17 +405,17 @@ export const ProductModal = ({ isOpen, onClose, editingProduct = null }) => {
           </div>
 
           {/* Action Buttons */}
-          <div className="pt-4 border-t border-[#E7D9B5] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#F2D9A6] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FFF3CE] border border-[#E7D9B5] text-[#6B4D00] font-bold transition"
+              className="px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FFF3CE] border border-[#F2D9A6] text-[#8C5202] font-bold transition"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-2xl bg-[#D4A017] hover:bg-[#6B4D00] text-white font-bold shadow-xs transition"
+              className="px-6 py-2.5 rounded-2xl bg-[#D88914] hover:bg-[#8C5202] text-white font-bold shadow-xs transition"
             >
               {editingProduct ? 'Save Changes' : 'Publish Product'}
             </button>

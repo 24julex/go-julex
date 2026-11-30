@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { api } from '@/services/api';
 import { PlansGateModal } from '@/components/common/PlansGateModal';
+import { DISPLAY_FONT, FOCUS_RING, GLASS_CARD } from '@/components/common/amberUi';
 
 // ============================================================================
 // NEW STORE ONBOARDING WIZARD — identity → subdomain → plans → dashboard.
@@ -14,6 +15,11 @@ const CATEGORIES = [
   'Home & Living', 'Electronics & Audio', 'Books & Stationery', 'Toys & Gifts',
   'Handicrafts & Artisan', 'Other'
 ];
+
+const FIELD = 'w-full px-3.5 py-2.5 rounded-2xl text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D88914]';
+const FIELD_STYLE = { backgroundColor: 'var(--bg-input)', border: '1px solid var(--border-input)', color: 'var(--text-primary)' };
+const LABEL = 'text-xs font-bold block mb-1';
+const HINT = 'text-[11px] font-normal';
 
 export const StoreOnboardingPage = () => {
   const navigate = useNavigate();
@@ -30,7 +36,7 @@ export const StoreOnboardingPage = () => {
   const [logoUrl, setLogoUrl] = useState('');
   const [profileUrl, setProfileUrl] = useState('');
 
-  const makeSlug = (name) => String(name || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '').slice(0, 40);
+  const makeSlug = (name) => String(name || '').toLowerCase().replace(/[‘’']/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '').slice(0, 40);
   const [slug, setSlug] = useState('');
   const [slugInfo, setSlugInfo] = useState(null);
   const [plansOpen, setPlansOpen] = useState(false);
@@ -78,68 +84,84 @@ export const StoreOnboardingPage = () => {
 
   const finish = () => navigate('/admin');
 
+  const uploadBtn = 'px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer lp-glass-pill focus-within:ring-2 focus-within:ring-[#D88914]';
+  const removeBtn = `text-[11px] font-bold cursor-pointer rounded px-1 hover:underline ${FOCUS_RING}`;
+
   return (
-    <div className="min-h-screen bg-[#FFF9F6] text-[#0F172A] py-10 px-4">
-      <div className="max-w-2xl mx-auto space-y-6">
+    <div className="amber-shell relative overflow-hidden min-h-screen py-10 px-4" style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}>
+      <div className="amber-orb -top-28 -left-28 w-[460px] h-[460px] bg-gradient-to-br from-[#FFE3A8]/60 via-[#FDD383]/40 to-transparent" aria-hidden="true" />
+      <div className="amber-orb top-1/3 -right-32 w-[480px] h-[480px] bg-gradient-to-bl from-[#F6BA47]/25 via-[#FFE8B8]/40 to-transparent" aria-hidden="true" />
+
+      <div className="relative z-10 max-w-2xl mx-auto space-y-6">
         <div className="text-center space-y-1">
-          <h1 className="font-serif text-2xl font-black">Set up your store</h1>
-          <p className="text-xs text-[#475569]">Everything saves as you go. Your store stays private (DRAFT) until you choose a plan and publish.</p>
+          <h1 className="text-2xl sm:text-3xl font-black" style={{ ...DISPLAY_FONT, color: 'var(--text-primary)' }}>Set up your store</h1>
+          <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>Everything saves as you go. Your store stays private (DRAFT) until you choose a plan and publish.</p>
         </div>
 
-        <div className="flex items-center justify-center gap-2 text-[11px] font-bold">
-          {['Store Identity', 'Domain', 'Plan'].map((label, i) => (
-            <div key={label} className={'px-3 py-1.5 rounded-full border ' + (step === i + 1 ? 'bg-[#8A6200] text-white border-[#8A6200]' : 'bg-white text-[#6B4D00] border-[#E7D9B5]')}>{i + 1}. {label}</div>
-          ))}
-        </div>
+        <ol className="flex items-center justify-center gap-2 text-[11px] font-bold flex-wrap" aria-label="Setup progress">
+          {['Store Identity', 'Domain', 'Plan'].map((label, i) => {
+            const active = step === i + 1;
+            return (
+              <li
+                key={label}
+                aria-current={active ? 'step' : undefined}
+                className={'px-3 py-1.5 rounded-full ' + (active ? 'lp-gold-btn' : 'lp-glass-pill')}
+                style={active ? undefined : { color: '#8C5202' }}
+              >
+                {i + 1}. {label}
+              </li>
+            );
+          })}
+        </ol>
 
-        <div className="bg-white rounded-3xl border border-[#E7D9B5] p-6 space-y-4 shadow-sm">
+        <div className="rounded-3xl p-6 space-y-4" style={GLASS_CARD}>
           {step === 1 && (
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold block mb-1">Store Name *</label>
-                <input value={storeName} onChange={(e) => setStoreName(e.target.value)} placeholder="e.g. Bee's Sweets & Snacks" className="w-full px-3.5 py-2.5 border border-[#E7D9B5] rounded-2xl font-bold" />
+                <label htmlFor="ob-store-name" className={LABEL}>Store Name *</label>
+                <input id="ob-store-name" value={storeName} onChange={(e) => setStoreName(e.target.value)} placeholder="e.g. Bee's Sweets & Snacks" className={FIELD + ' font-bold'} style={FIELD_STYLE} />
               </div>
               <div>
-                <label className="text-xs font-bold block mb-1">Category</label>
-                <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full px-3.5 py-2.5 border border-[#E7D9B5] rounded-2xl bg-white">
+                <label htmlFor="ob-category" className={LABEL}>Category</label>
+                <select id="ob-category" value={category} onChange={(e) => setCategory(e.target.value)} className={FIELD} style={FIELD_STYLE}>
                   {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
                 </select>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold block mb-1">WhatsApp Number <span className="text-[9px] font-normal text-stone-400">(saved, not "connected")</span></label>
-                  <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} placeholder="+91 98765 43210" className="w-full px-3 py-2 border border-[#E7D9B5] rounded-2xl" />
+                  <label htmlFor="ob-whatsapp" className={LABEL}>WhatsApp Number <span className={HINT} style={{ color: 'var(--text-muted)' }}>(saved, not "connected")</span></label>
+                  <input id="ob-whatsapp" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} placeholder="+91 98765 43210" inputMode="tel" className={FIELD} style={FIELD_STYLE} />
                 </div>
                 <div>
-                  <label className="text-xs font-bold block mb-1">Instagram Handle <span className="text-[9px] font-normal text-stone-400">(saved, not "connected")</span></label>
-                  <input value={instagram} onChange={(e) => setInstagram(e.target.value)} placeholder="@yourstore" className="w-full px-3 py-2 border border-[#E7D9B5] rounded-2xl" />
+                  <label htmlFor="ob-instagram" className={LABEL}>Instagram Handle <span className={HINT} style={{ color: 'var(--text-muted)' }}>(saved, not "connected")</span></label>
+                  <input id="ob-instagram" value={instagram} onChange={(e) => setInstagram(e.target.value)} placeholder="@yourstore" className={FIELD} style={FIELD_STYLE} />
                 </div>
               </div>
               <div>
-                <label className="text-xs font-bold block mb-1">Owner Phone</label>
-                <input value={ownerPhone} onChange={(e) => setOwnerPhone(e.target.value)} placeholder="+91 ..." className="w-full px-3 py-2 border border-[#E7D9B5] rounded-2xl" />
+                <label htmlFor="ob-owner-phone" className={LABEL}>Owner Phone</label>
+                <input id="ob-owner-phone" value={ownerPhone} onChange={(e) => setOwnerPhone(e.target.value)} placeholder="+91 ..." inputMode="tel" className={FIELD} style={FIELD_STYLE} />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold block">Store Logo</label>
-                  {logoUrl ? <img src={logoUrl} alt="logo" className="h-16 w-16 rounded-2xl object-cover border border-[#E7D9B5]" /> : null}
-                  <div className="flex gap-2">
-                    <label className="px-3 py-1.5 rounded-xl bg-[#FFFDF5] border border-[#DCC78B] text-[#6B4D00] text-[11px] font-bold cursor-pointer">
+                  <span className="text-xs font-bold block">Store Logo</span>
+                  {logoUrl ? <img src={logoUrl} alt="Store logo preview" className="h-16 w-16 rounded-2xl object-cover" style={{ border: '1px solid var(--border-card)' }} /> : null}
+                  <div className="flex gap-2 items-center">
+                    <label className={uploadBtn} style={{ color: '#8C5202' }}>
                       {logoUrl ? 'Replace' : 'Upload'}
-                      <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f, setLogoUrl); }} />
+                      <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f, setLogoUrl); }} />
                     </label>
-                    {logoUrl && <button onClick={() => setLogoUrl('')} className="text-[11px] font-bold text-stone-500 hover:text-[#6B4D00] cursor-pointer">Remove</button>}
+                    {logoUrl && <button type="button" onClick={() => setLogoUrl('')} className={removeBtn} style={{ color: 'var(--text-muted)' }}>Remove</button>}
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold block">Store Profile Picture</label>
-                  {profileUrl ? <img src={profileUrl} alt="profile" className="h-16 w-16 rounded-full object-cover border border-[#E7D9B5]" /> : null}
-                  <div className="flex gap-2">
-                    <label className="px-3 py-1.5 rounded-xl bg-[#FFFDF5] border border-[#DCC78B] text-[#6B4D00] text-[11px] font-bold cursor-pointer">
+                  <span className="text-xs font-bold block">Store Profile Picture</span>
+                  {profileUrl ? <img src={profileUrl} alt="Store profile picture preview" className="h-16 w-16 rounded-full object-cover" style={{ border: '1px solid var(--border-card)' }} /> : null}
+                  <div className="flex gap-2 items-center">
+                    <label className={uploadBtn} style={{ color: '#8C5202' }}>
                       {profileUrl ? 'Replace' : 'Upload'}
-                      <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f, setProfileUrl); }} />
+                      <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f, setProfileUrl); }} />
                     </label>
-                    {profileUrl && <button onClick={() => setProfileUrl('')} className="text-[11px] font-bold text-stone-500 hover:text-[#6B4D00] cursor-pointer">Remove</button>}
+                    {profileUrl && <button type="button" onClick={() => setProfileUrl('')} className={removeBtn} style={{ color: 'var(--text-muted)' }}>Remove</button>}
                   </div>
                 </div>
               </div>
@@ -149,41 +171,47 @@ export const StoreOnboardingPage = () => {
           {step === 2 && (
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold block mb-1">Your Go Julex subdomain</label>
-                <div className="flex items-center border border-[#E7D9B5] rounded-2xl px-3 py-2 bg-white">
-                  <span className="text-stone-400 font-mono text-[11px]">https://</span>
-                  <input value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]/g, ''))} className="flex-1 bg-transparent px-1 font-mono font-bold text-[#8A6200]" />
-                  <span className="text-stone-400 font-mono text-[11px]">.go.julex.shop</span>
+                <label htmlFor="ob-slug" className={LABEL}>Your Go Julex subdomain</label>
+                <div className="flex items-center rounded-2xl px-3 py-2 focus-within:ring-2 focus-within:ring-[#D88914]" style={FIELD_STYLE}>
+                  <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>https://</span>
+                  <input id="ob-slug" value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]/g, ''))} className="flex-1 min-w-0 bg-transparent px-1 font-mono font-bold focus:outline-none" style={{ color: 'var(--accent)', backgroundColor: 'transparent' }} />
+                  <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>.go.julex.shop</span>
                 </div>
                 {slugInfo && (
-                  <p className={'text-[10.5px] mt-1 font-semibold ' + (slugInfo.available ? 'text-emerald-600' : 'text-[#8A6200]')}>{slugInfo.message}</p>
+                  <p role="status" className="text-[11px] mt-1 font-semibold" style={{ color: slugInfo.available ? '#059669' : 'var(--accent)' }}>{slugInfo.message}</p>
                 )}
               </div>
-              <p className="text-[11px] text-stone-500">Auto-generated from your store name — edit it if you like. Availability is checked live against the platform. Your domain is reserved now and goes public when your store is published.</p>
+              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Auto-generated from your store name — edit it if you like. Availability is checked live against the platform. Your domain is reserved now and goes public when your store is published.</p>
             </div>
           )}
 
           {step === 3 && (
             <div className="space-y-4">
               <p className="text-sm font-bold">Choose a plan for your store</p>
-              <p className="text-xs text-[#475569]">You can explore and build your entire store first — payment is only needed to publish. Plans load live from Go Julex.</p>
-              <button onClick={() => setPlansOpen(true)} className="px-5 py-3 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white font-bold text-xs transition cursor-pointer">View Go Julex Plans</button>
-              <p className="text-[10.5px] text-stone-500">The payment gateway is currently being configured — selecting a plan now records your choice and keeps your store saved as a draft.</p>
+              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>You can explore and build your entire store first — payment is only needed to publish. Plans load live from Go Julex.</p>
+              <button type="button" onClick={() => setPlansOpen(true)} className={`lp-gold-btn px-5 py-3 rounded-full text-white font-bold text-xs cursor-pointer ${FOCUS_RING}`}>View Go Julex Plans</button>
+              <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>The payment gateway is currently being configured — selecting a plan now records your choice and keeps your store saved as a draft.</p>
             </div>
           )}
 
-          {error && <p className="text-xs font-bold text-[#8A6200]">{error}</p>}
+          {error && <p role="alert" className="text-xs font-bold" style={{ color: '#B91C1C' }}>{error}</p>}
 
-          <div className="flex justify-between pt-2 border-t border-[#E7D9B5]">
-            <button onClick={() => (step > 1 ? setStep(step - 1) : navigate('/admin'))} className="px-4 py-2 rounded-2xl bg-white border border-[#E7D9B5] text-[#6B4D00] text-xs font-bold cursor-pointer">Back</button>
+          <div className="flex justify-between pt-3" style={{ borderTop: '1px solid var(--border-card)' }}>
+            <button
+              type="button"
+              onClick={() => (step > 1 ? setStep(step - 1) : navigate('/admin'))}
+              className={`lp-glass-pill px-5 py-2 rounded-full text-xs font-bold cursor-pointer ${FOCUS_RING}`}
+              style={{ color: '#8C5202' }}
+            >Back</button>
             {step < 3 ? (
               <button
+                type="button"
                 onClick={async () => { const ok = step === 1 ? await saveIdentity() : true; if (ok) setStep(step + 1); }}
                 disabled={saving}
-                className="px-5 py-2 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white text-xs font-bold disabled:opacity-60 cursor-pointer"
+                className={`lp-gold-btn px-6 py-2 rounded-full text-white text-xs font-bold disabled:opacity-60 cursor-pointer ${FOCUS_RING}`}
               >{saving ? 'Saving…' : 'Continue'}</button>
             ) : (
-              <button onClick={finish} className="px-5 py-2 rounded-2xl bg-[#8A6200] hover:bg-[#6B4D00] text-white text-xs font-bold cursor-pointer">Go to Dashboard</button>
+              <button type="button" onClick={finish} className={`lp-gold-btn px-6 py-2 rounded-full text-white text-xs font-bold cursor-pointer ${FOCUS_RING}`}>Go to Dashboard</button>
             )}
           </div>
         </div>

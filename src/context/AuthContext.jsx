@@ -253,6 +253,14 @@ export const AuthProvider = ({ children }) => {
     return true;
   };
 
+  // Password change / 2FA change revokes every older session server-side and
+  // returns a fresh token for THIS device — adopt it or the user is signed out.
+  const adoptFreshToken = (token) => {
+    if (!token) return false;
+    try { localStorage.setItem('gojulex_jwt_token', token); } catch { return false; }
+    return true;
+  };
+
   // Register Customer Account — real backend account via POST /auth/register
   const registerUser = async ({ name, email, password, phone }) => {
     setLoading(true);
@@ -339,6 +347,7 @@ export const AuthProvider = ({ children }) => {
         loginUser: login,
         registerUser,
         adoptBackendSession,
+        adoptFreshToken,
         refreshSession,
         logout,
         logoutAdmin: logout,

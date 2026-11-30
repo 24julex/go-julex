@@ -58,3 +58,7 @@ settings-live.png
 /test_*.html
 /update_*.js
 /verify_*.js
+
+# DB backups and local build output
+server/backups/
+dist-min/

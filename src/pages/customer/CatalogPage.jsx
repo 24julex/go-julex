@@ -10,6 +10,8 @@ import { HARMONIOUS_THEME_PRESETS } from '../admin/channels/AdminThemeBuilder';
 import { api } from '../../services/api';
 import { BOTAN, BOTAN_SERIF, BOTAN_SANS } from '../../data/botanicalTheme';
 import { SlidersHorizontal, ArrowUpDown, X, Store } from 'lucide-react';
+import { DISPLAY_FONT, FOCUS_RING } from '../../components/common/amberUi';
+import { AmberFocusStyles } from '../../components/common/AmberFocusStyles';
 
 export const CatalogPage = () => {
   const { products: globalProducts, categories, brands } = useProducts();
@@ -108,7 +110,7 @@ export const CatalogPage = () => {
 
   const accentButtonStyle = themeVars['--accent']
     ? { backgroundColor: themeVars['--accent'], color: '#FFFFFF' }
-    : { background: 'linear-gradient(135deg, #D4A017, #F5C842)' };
+    : { background: 'linear-gradient(180deg, #F7BA35 0%, #E29315 50%, #C77502 100%)', color: '#FFFFFF', boxShadow: '0 8px 24px rgba(216,137,20,0.35)' };
 
   // Layout identity of the active theme — the catalog mirrors the storefront's structure
   const layoutStyle = themeStyles?.layoutStyle || 'haute_atelier';
@@ -279,7 +281,8 @@ export const CatalogPage = () => {
       ? visible.filter(p => String(p.name || '').toLowerCase().includes(searchQuery.toLowerCase()))
       : visible;
     return (
-      <div className="min-h-screen" style={{ backgroundColor: BOTAN.bg, color: BOTAN.olive, fontFamily: BOTAN_SANS }}>
+      <div className="min-h-screen jx-a11y" style={{ backgroundColor: BOTAN.bg, color: BOTAN.olive, fontFamily: BOTAN_SANS }}>
+        <AmberFocusStyles />
         <StorefrontModeToggle accent={BOTAN.olive} />
         {/* Glass nav — same as the storefront home */}
         <header className="sticky top-0 z-40 border-b" style={{ backgroundColor: 'rgba(226,219,210,0.88)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderColor: 'rgba(215,207,190,0.5)' }}>
@@ -308,15 +311,16 @@ export const CatalogPage = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search the collection…"
-              className="w-full md:w-72 rounded-full px-5 py-3 text-xs focus:outline-none focus:ring-1"
+              aria-label="Search the collection"
+              className="w-full md:w-72 rounded-full px-5 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-[#D88914]"
               style={{ backgroundColor: BOTAN.bgLight, border: `1px solid ${BOTAN.sand}`, color: BOTAN.olive }}
             />
           </div>
 
           <div className="flex flex-wrap gap-2 text-xs tracking-widest uppercase mb-12">
-            <button onClick={() => setSelectedCategory('')} className="px-4 py-2 rounded-full border transition-all cursor-pointer" style={selectedCategory === '' ? { backgroundColor: BOTAN.olive, color: BOTAN.bg, borderColor: BOTAN.olive } : { borderColor: 'rgba(40,70,39,0.4)', color: BOTAN.olive }}>All Editions</button>
+            <button type="button" onClick={() => setSelectedCategory('')} className={`px-4 py-2 rounded-full border transition-all cursor-pointer ${FOCUS_RING}`} style={selectedCategory === '' ? { backgroundColor: BOTAN.olive, color: BOTAN.bg, borderColor: BOTAN.olive } : { borderColor: 'rgba(40,70,39,0.4)', color: BOTAN.olive }}>All Editions</button>
             {storeCategories.filter(c => c && c !== 'Fashion & Apparel').map((c) => (
-              <button key={c} onClick={() => setSelectedCategory(selectedCategory === c ? '' : c)} className="px-4 py-2 rounded-full border transition-all cursor-pointer" style={selectedCategory === c ? { backgroundColor: BOTAN.olive, color: BOTAN.bg, borderColor: BOTAN.olive } : { borderColor: 'rgba(40,70,39,0.4)', color: BOTAN.olive }}>{c}</button>
+              <button type="button" key={c} onClick={() => setSelectedCategory(selectedCategory === c ? '' : c)} className={`px-4 py-2 rounded-full border transition-all cursor-pointer ${FOCUS_RING}`} style={selectedCategory === c ? { backgroundColor: BOTAN.olive, color: BOTAN.bg, borderColor: BOTAN.olive } : { borderColor: 'rgba(40,70,39,0.4)', color: BOTAN.olive }}>{c}</button>
             ))}
           </div>
 
@@ -329,10 +333,10 @@ export const CatalogPage = () => {
                   <div className="relative aspect-[4/5] rounded-2xl overflow-hidden mb-4" style={{ backgroundColor: 'rgba(215,207,190,0.4)' }}>
                     <img src={(p.images && p.images[0]) || p.imageUrl || p.image} alt={p.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     {(p.tag || p.category) && (
-                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] tracking-wider uppercase backdrop-blur-sm" style={{ backgroundColor: 'rgba(226,219,210,0.9)', color: BOTAN.olive }}>{p.tag || p.category}</span>
+                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] tracking-wider uppercase backdrop-blur-sm" style={{ backgroundColor: 'rgba(226,219,210,0.9)', color: BOTAN.olive }}>{p.tag || p.category}</span>
                     )}
                     {p.discountPercent > 0 && (
-                      <span className="absolute bottom-4 left-4 px-3 py-1 rounded-full text-[10px] tracking-wider uppercase" style={{ backgroundColor: BOTAN.olive, color: BOTAN.bg }}>{p.discountPercent}% OFF</span>
+                      <span className="absolute bottom-4 left-4 px-3 py-1 rounded-full text-[11px] tracking-wider uppercase" style={{ backgroundColor: BOTAN.olive, color: BOTAN.bg }}>{p.discountPercent}% OFF</span>
                     )}
                   </div>
                   <div className="flex justify-between items-baseline">
@@ -353,9 +357,10 @@ export const CatalogPage = () => {
 
   return (
     <div
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 min-h-screen"
+      className="jx-a11y max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 min-h-screen"
       style={{ ...themeVars, backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)', fontFamily: themeStyles?.bodyFont || undefined }}
     >
+      <AmberFocusStyles />
       <StorefrontModeToggle accent="#D4A017" />
       {/* Header Banner */}
       <div className="pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -446,8 +451,11 @@ export const CatalogPage = () => {
         {/* Sort Controls & Mobile Filter Trigger */}
         <div className="flex items-center gap-3">
           <button
+            type="button"
             onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-            className="lg:hidden px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 border cursor-pointer"
+            aria-expanded={mobileFilterOpen}
+            aria-label="Open filters"
+            className={`lg:hidden px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 border cursor-pointer ${FOCUS_RING}`}
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', color: 'var(--text-primary)' }}
           >
             <SlidersHorizontal className="w-4 h-4" style={{ color: 'var(--accent)' }} />
@@ -461,9 +469,10 @@ export const CatalogPage = () => {
             <ArrowUpDown className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
             <span style={{ color: 'var(--text-muted)' }} className="hidden sm:inline">Sort:</span>
             <select
+              aria-label="Sort products"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-transparent font-semibold focus:outline-none cursor-pointer"
+              className={`bg-transparent font-semibold cursor-pointer rounded ${FOCUS_RING}`}
               style={{ color: 'var(--text-primary)' }}
             >
               <option value="featured" style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}>Featured & Curated</option>
@@ -500,9 +509,10 @@ export const CatalogPage = () => {
 
         {/* Mobile Drawer Sidebar */}
         {mobileFilterOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Filter catalog">
             <div
               className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+              aria-hidden="true"
               onClick={() => setMobileFilterOpen(false)}
             />
             <div
@@ -510,10 +520,12 @@ export const CatalogPage = () => {
               style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', color: 'var(--text-primary)' }}
             >
               <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: 'var(--border-subtle)' }}>
-                <h3 className="font-serif text-lg font-bold" style={{ color: 'var(--text-primary)' }}>Filter Catalog</h3>
+                <h3 className="text-lg font-bold" style={{ ...DISPLAY_FONT, color: 'var(--text-primary)' }}>Filter Catalog</h3>
                 <button
+                  type="button"
                   onClick={() => setMobileFilterOpen(false)}
-                  className="p-1 rounded-lg cursor-pointer"
+                  aria-label="Close filters"
+                  className={`p-2 rounded-lg cursor-pointer ${FOCUS_RING}`}
                   style={{ color: 'var(--text-muted)' }}
                 >
                   <X className="w-5 h-5" />
@@ -537,8 +549,9 @@ export const CatalogPage = () => {
               />
 
               <button
+                type="button"
                 onClick={() => setMobileFilterOpen(false)}
-                className="w-full py-3 rounded-2xl font-bold text-xs shadow-md cursor-pointer"
+                className={`w-full py-3 rounded-full font-bold text-xs shadow-md cursor-pointer ${FOCUS_RING}`}
                 style={accentButtonStyle}
               >
                 Apply Filters ({filteredProducts.length})
@@ -555,13 +568,14 @@ export const CatalogPage = () => {
               style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}
             >
               <Store className="w-12 h-12 mx-auto" style={{ color: 'var(--text-muted)' }} />
-              <h3 className="font-serif text-xl font-bold" style={{ color: 'var(--text-primary)' }}>No Creations Found</h3>
+              <h3 className="text-xl font-bold" style={{ ...DISPLAY_FONT, color: 'var(--text-primary)' }}>No Creations Found</h3>
               <p className="text-sm max-w-md mx-auto" style={{ color: 'var(--text-secondary)' }}>
                 No items match your active filters. Try expanding your search criteria or reset filters.
               </p>
               <button
+                type="button"
                 onClick={resetFilters}
-                className="px-6 py-2.5 rounded-2xl font-bold text-xs shadow-xs cursor-pointer"
+                className={`px-6 py-2.5 rounded-full font-bold text-xs shadow-xs cursor-pointer ${FOCUS_RING}`}
                 style={accentButtonStyle}
               >
                 Reset All Filters

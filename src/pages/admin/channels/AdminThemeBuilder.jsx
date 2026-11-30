@@ -832,7 +832,7 @@ export const AdminThemeBuilder = () => {
   const { currentStore, products, addProduct, updateProduct, deleteProduct, showToast } = useMerchantAdmin();
   const navigate = useNavigate();
 
-  const cleanSubdomain = (currentStore?.subdomain || 'auraliving').toLowerCase()
+  const cleanSubdomain = (currentStore?.subdomain || '').toLowerCase()
     .replace(/\.go\.julex\.shop$/, '')
     .replace(/\.gojulex\.com$/, '')
     .replace(/^store_/, '');

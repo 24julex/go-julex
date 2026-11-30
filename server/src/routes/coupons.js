@@ -15,6 +15,14 @@ const findTenantBySub = async (sub) => {
   return all.find((t) => norm(t.subdomain) === clean || norm(t.id) === clean) || null;
 };
 
+// usageLimit: null / '' / undefined -> unlimited; otherwise a positive whole number. Returns { ok, value }.
+const parseUsageLimit = (raw) => {
+  if (raw === undefined || raw === null || raw === '') return { ok: true, value: null };
+  const n = Number(raw);
+  if (typeof raw === 'object' || typeof raw === 'boolean' || !Number.isSafeInteger(n) || n < 1) return { ok: false };
+  return { ok: true, value: n };
+};
+
 // GET /api/coupons?subdomain=xyz (Active coupons — scoped to ONE store when
 // a subdomain is given; coupons are per-store, never platform-wide)
 router.get('/', optionalAuth, async (req, res) => {
@@ -96,7 +104,8 @@ router.post('/', requireAdmin, async (req, res) => {
       minOrderAmount,
       maxDiscountAmount,
       expiresAt,
-      isActive
+      isActive,
+      usageLimit
     } = req.body;
 
     const cleanCode = code?.trim().toUpperCase();
@@ -115,6 +124,11 @@ router.post('/', requireAdmin, async (req, res) => {
 
     if (discountType === 'PERCENT' && value > 90) {
       return res.status(400).json({ success: false, message: 'Percentage discount cannot exceed 90%.' });
+    }
+
+    const limit = parseUsageLimit(usageLimit);
+    if (!limit.ok) {
+      return res.status(400).json({ success: false, message: 'Usage limit must be a whole number of at least 1 (leave empty for unlimited).' });
     }
 
     const existing = await prisma.coupon.findUnique({
@@ -138,7 +152,8 @@ router.post('/', requireAdmin, async (req, res) => {
         minOrderAmount: Number(minOrderAmount) || 0,
         maxDiscountAmount: maxDiscountAmount ? Number(maxDiscountAmount) : null,
         expiresAt: expiresAt ? new Date(expiresAt) : null,
-        isActive: isActive !== undefined ? Boolean(isActive) : true
+        isActive: isActive !== undefined ? Boolean(isActive) : true,
+        usageLimit: limit.value
       }
     });
 
@@ -165,7 +180,8 @@ router.put('/:id', requireAdmin, async (req, res) => {
       minOrderAmount,
       maxDiscountAmount,
       expiresAt,
-      isActive
+      isActive,
+      usageLimit
     } = req.body;
 
     const existing = await prisma.coupon.findFirst({
@@ -181,7 +197,31 @@ router.put('/:id', requireAdmin, async (req, res) => {
       return res.status(404).json({ success: false, message: 'Coupon not found.' });
     }
 
+    // Same rules as POST: numeric value > 0, percent capped at 90. The type may change in the
+    // same request, so a percent cap is checked against the EFFECTIVE type + value.
+    const bad = (message) => res.status(400).json({ success: false, message });
+    const effectiveType = discountType ? (discountType === 'FIXED' ? 'FIXED' : 'PERCENT') : existing.discountType;
+    if (discountValue !== undefined) {
+      const value = typeof discountValue === 'string' && !discountValue.trim() ? NaN : Number(discountValue);
+      if (typeof discountValue === 'object' || typeof discountValue === 'boolean' || !Number.isFinite(value) || value <= 0) {
+        return bad('Discount value must be greater than 0.');
+      }
+    }
+    if ((discountValue !== undefined || discountType) && effectiveType === 'PERCENT') {
+      const value = discountValue !== undefined ? Number(discountValue) : existing.discountValue;
+      if (value > 90) return bad('Percentage discount cannot exceed 90%.');
+    }
+    if (minOrderAmount !== undefined && minOrderAmount !== null && minOrderAmount !== '' && (typeof minOrderAmount === 'object' || !Number.isFinite(Number(minOrderAmount)) || Number(minOrderAmount) < 0)) {
+      return bad('Minimum order amount must be a number of 0 or more.');
+    }
+    if (maxDiscountAmount !== undefined && maxDiscountAmount !== null && maxDiscountAmount !== '' && (typeof maxDiscountAmount === 'object' || !Number.isFinite(Number(maxDiscountAmount)) || Number(maxDiscountAmount) < 0)) {
+      return bad('Maximum discount must be a number of 0 or more.');
+    }
+    const limit = parseUsageLimit(usageLimit);
+    if (!limit.ok) return bad('Usage limit must be a whole number of at least 1 (leave empty for unlimited).');
+
     const updateData = {};
+    if (usageLimit !== undefined) updateData.usageLimit = limit.value;
     if (code) updateData.code = code.trim().toUpperCase();
     if (description !== undefined) updateData.description = description.trim();
     if (discountType) updateData.discountType = discountType === 'FIXED' ? 'FIXED' : 'PERCENT';
@@ -281,20 +321,19 @@ router.post('/validate', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Please provide a coupon code.' });
     }
 
-    // Coupons belong to a store: when the checkout names its store, only
-    // that store's own coupon is valid there.
-    let tenantIdFilter = null;
-    if (subdomain) {
-      const tenant = await findTenantBySub(subdomain);
-      tenantIdFilter = tenant ? tenant.id : '__none__';
+    // Coupons belong to a store: the store context is REQUIRED and the lookup is
+    // scoped to that tenant. Without it a caller could probe every store's codes.
+    if (!subdomain) {
+      return res.status(400).json({ success: false, message: 'Store context is required to apply a promo code.' });
     }
+    const tenant = await findTenantBySub(subdomain);
+    const tenantIdFilter = tenant ? tenant.id : '__none__';
 
+    // Code strings are globally unique, so another store's code is simply not
+    // found here: "unknown code", "other store's code" and "unknown store" all
+    // produce the byte-identical 404 below.
     const coupon = await prisma.coupon.findFirst({
-      where: {
-        code: cleanCode,
-        isActive: true,
-        ...(tenantIdFilter ? { tenantId: tenantIdFilter } : {})
-      }
+      where: { code: cleanCode, isActive: true, tenantId: tenantIdFilter }
     });
 
     if (!coupon) {
@@ -311,7 +350,14 @@ router.post('/validate', async (req, res) => {
       });
     }
 
-    const currentTotal = Number(cartTotal) || 0;
+    if (coupon.usageLimit != null && coupon.usageCount >= coupon.usageLimit) {
+      return res.status(400).json({
+        success: false,
+        message: `Promo code "${cleanCode}" has reached its usage limit.`
+      });
+    }
+
+    const currentTotal = Math.max(0, Number(cartTotal) || 0);
     if (coupon.minOrderAmount > 0 && currentTotal < coupon.minOrderAmount) {
       const needed = coupon.minOrderAmount - currentTotal;
       return res.status(400).json({

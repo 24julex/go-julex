@@ -87,6 +87,9 @@ export const DynamicStorefrontPage = () => {
   const cleanSubdomain = (subdomain || 'luxestudio').toLowerCase().replace(/\.go\.julex\.shop$/, '').replace(/\.gojulex\.com$/, '');
 
   // 1. Identify Store / Tenant Profile (check custom profiles first)
+  // Real store name from the API (see storePublicStatus below); used when the
+  // slug has no saved profile or demo match.
+  const [liveStoreName, setLiveStoreName] = useState(null);
   const savedProfile = (() => {
     try {
       const raw = localStorage.getItem(`gojulex_store_profile_${cleanSubdomain}`) ||
@@ -104,7 +107,7 @@ export const DynamicStorefrontPage = () => {
       s.name?.toLowerCase().replace(/[^a-z0-9]/g, '').includes(cleanSubdomain.replace(/[^a-z0-9]/g, ''))
   ) || {
     id: 'store_' + cleanSubdomain,
-    name: cleanSubdomain.charAt(0).toUpperCase() + cleanSubdomain.slice(1) + ' Store',
+    name: liveStoreName || (cleanSubdomain.charAt(0).toUpperCase() + cleanSubdomain.slice(1) + ' Store'),
     subdomain: cleanSubdomain + '.gojulex.com',
     categoryLabel: 'Bespoke D2C Store',
     customDomain: `${cleanSubdomain}.in`
@@ -212,7 +215,13 @@ export const DynamicStorefrontPage = () => {
     const ownerPreview = isJulexEditMode || isJulexDraftPreview || themePreview;
     if (ownerPreview) { setStoreNotLive(false); return; undefined; }
     api.storePublicStatus ? api.storePublicStatus(cleanSubdomain)
-      .then((res) => { if (!cancelled) setStoreNotLive(!(res?.success && res.data?.published)); })
+      .then((res) => {
+        if (cancelled) return;
+        setStoreNotLive(!(res?.success && res.data?.published));
+        // The merchant's real store name (set at signup) beats the
+        // slug-prettified fallback in the tab title and banner.
+        if (res?.success && res.data?.name) setLiveStoreName(res.data.name);
+      })
       .catch(() => { if (!cancelled) setStoreNotLive(false); })
       : setStoreNotLive(false);
     return () => { cancelled = true; };

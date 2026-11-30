@@ -1,8 +1,29 @@
 import express from 'express';
 import { prisma } from '../db.js';
-import { requireAdmin, requireAuth } from '../middleware/auth.js';
+import { requireAdmin, requireAuth, optionalAuth } from '../middleware/auth.js';
 
 const router = express.Router();
+
+// Only products of publicly LIVE stores are visible to the public. A store that
+// is DRAFT (unpublished) or SUSPENDED must not leak its catalogue to anonymous
+// callers (or to other merchants / customers). The owning merchant/staff still
+// sees their own store's products (their token rides along on every storefront
+// call, so the merchant's preview of an unpublished store keeps working), and a
+// super admin sees everything. Same live definition as /store/public-status and
+// order placement. Products with no tenant are platform-level and stay public.
+const LIVE_STORE_STATUSES = ['ACTIVE', 'PUBLISHED'];
+const MERCHANT_ROLES = ['MERCHANT_OWNER', 'MERCHANT_STAFF', 'ADMIN'];
+const visibleProducts = (req) => {
+  if (req.user?.role === 'SUPER_ADMIN') return {};
+  const own = req.user && MERCHANT_ROLES.includes(req.user.role) ? req.tenantId : null;
+  return {
+    OR: [
+      { tenantId: null },
+      { tenant: { is: { status: { in: LIVE_STORE_STATUSES } } } },
+      ...(own ? [{ tenantId: own }] : [])
+    ]
+  };
+};
 
 // Helper to format product with parsed JSON specs and images
 const formatProduct = (p) => {
@@ -58,9 +79,10 @@ const formatProduct = (p) => {
 };
 
 // GET /api/products/categories (Fetch all unique categories with counts)
-router.get('/categories', async (req, res) => {
+router.get('/categories', optionalAuth, async (req, res) => {
   try {
     const products = await prisma.product.findMany({
+      where: visibleProducts(req),
       select: { category: true }
     });
 
@@ -83,13 +105,14 @@ router.get('/categories', async (req, res) => {
 });
 
 // GET /api/products/featured (Curated showcase groups)
-router.get('/featured', async (req, res) => {
+router.get('/featured', optionalAuth, async (req, res) => {
   try {
+    const vis = visibleProducts(req);
     const [featured, newArrivals, bestSellers, discounted] = await Promise.all([
-      prisma.product.findMany({ where: { isFeatured: true }, take: 4 }),
-      prisma.product.findMany({ where: { isNewArrival: true }, take: 4 }),
-      prisma.product.findMany({ where: { isBestSeller: true }, take: 4 }),
-      prisma.product.findMany({ where: { discountPercent: { gt: 0 } }, take: 4 })
+      prisma.product.findMany({ where: { AND: [{ isFeatured: true }, vis] }, take: 4 }),
+      prisma.product.findMany({ where: { AND: [{ isNewArrival: true }, vis] }, take: 4 }),
+      prisma.product.findMany({ where: { AND: [{ isBestSeller: true }, vis] }, take: 4 }),
+      prisma.product.findMany({ where: { AND: [{ discountPercent: { gt: 0 } }, vis] }, take: 4 })
     ]);
 
     return res.json({
@@ -107,11 +130,11 @@ router.get('/featured', async (req, res) => {
 });
 
 // GET /api/products (Fetch products with rich filters and multi-tenant scoping)
-router.get('/', async (req, res) => {
+router.get('/', optionalAuth, async (req, res) => {
   try {
     const { tenantId, subdomain, search, brand, category, discount, minPrice, maxPrice, inStock, isFeatured, isNewArrival, isBestSeller, sort } = req.query;
 
-    const where = {};
+    const where = { AND: [visibleProducts(req)] };
     if (tenantId && tenantId !== 'all') {
       where.tenantId = tenantId;
     }
@@ -196,10 +219,10 @@ router.get('/', async (req, res) => {
 });
 
 // GET /api/products/:id (Single product details with reviews)
-router.get('/:id', async (req, res) => {
+router.get('/:id', optionalAuth, async (req, res) => {
   try {
-    const product = await prisma.product.findUnique({
-      where: { id: req.params.id },
+    const product = await prisma.product.findFirst({
+      where: { AND: [{ id: req.params.id }, visibleProducts(req)] },
       include: {
         reviews: {
           orderBy: { createdAt: 'desc' }
@@ -521,7 +544,10 @@ router.patch('/:id/stock', requireAdmin, async (req, res) => {
     const updated = await prisma.product.update({
       where: { id: req.params.id },
       data: {
-        stock: Math.max(0, Number(stock) || 0)
+        stock: Math.max(0, Number(stock) || 0),
+        // Same rule as the full PUT: a product is orderable exactly when it has stock,
+        // so restocking from 0 via this quick modifier makes it available again.
+        status: Math.max(0, Number(stock) || 0) > 0
       }
     });
 
@@ -579,10 +605,10 @@ router.delete('/:id', requireAdmin, async (req, res) => {
 });
 
 // GET /api/products/:id/reviews (Fetch reviews for a product)
-router.get('/:id/reviews', async (req, res) => {
+router.get('/:id/reviews', optionalAuth, async (req, res) => {
   try {
     const reviews = await prisma.review.findMany({
-      where: { productId: req.params.id },
+      where: { productId: req.params.id, product: { is: visibleProducts(req) } },
       orderBy: { createdAt: 'desc' }
     });
 

@@ -91,7 +91,9 @@ router.get('/public-status/:subdomain', async (req, res) => {
     const tenant = await findTenantBySub(req.params.subdomain);
     if (!tenant) return res.json({ success: true, data: { exists: false, published: false } });
     const published = ['ACTIVE', 'PUBLISHED'].includes(String(tenant.status || '').toUpperCase());
-    return res.json({ success: true, data: { exists: true, published, name: tenant.name } });
+    // The merchant's business WhatsApp number is shown on their public storefront (WhatsApp ordering),
+    // but only once the store is live.
+    return res.json({ success: true, data: { exists: true, published, name: tenant.name, ...(published && tenant.whatsappNumber ? { whatsappNumber: tenant.whatsappNumber } : {}) } });
   } catch (error) {
     return res.json({ success: true, data: { exists: false, published: false } });
   }
@@ -169,7 +171,7 @@ router.post('/super-admin/activate', requireSuperAdmin, async (req, res) => {
       tenantId,
       paymentProvider: 'SUPER_ADMIN',
       paymentRef: `manual:${req.user?.email || 'super-admin'}:${Date.now()}`,
-      months: months || (plan.billingPeriod === 'ONE_YEAR' ? 12 : plan.billingPeriod === 'TWO_YEAR' ? 24 : 6)
+      months: months || (plan.billingPeriod === 'ONE_YEAR' ? 12 : plan.billingPeriod === 'TWO_YEAR' ? 24 : plan.billingPeriod === 'MONTHLY' ? 1 : 6)
     });
     await prisma.tenant.update({ where: { id: tenantId }, data: { status: 'PUBLISHED', planTier: plan.billingPeriod } });
     return res.json({ success: true, message: `Plan ${plan.name} activated and store published.` });
