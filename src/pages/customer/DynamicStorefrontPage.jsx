@@ -140,7 +140,14 @@ export const DynamicStorefrontPage = () => {
     if (!matchedStore?.name) return undefined;
     const previousTitle = document.title;
     document.title = matchedStore.name;
-    return () => { document.title = previousTitle; };
+    const faviconLink = document.querySelector("link[rel='icon']");
+    const previousFavicon = faviconLink?.getAttribute('href') || null;
+    // Merchants get their own brand in the browser tab (store logo when set).
+    if (faviconLink && matchedStore.logoUrl) faviconLink.setAttribute('href', matchedStore.logoUrl);
+    return () => {
+      document.title = previousTitle;
+      if (faviconLink && previousFavicon) faviconLink.setAttribute('href', previousFavicon);
+    };
   }, [matchedStore?.name]);
 
   // Strict Multi-Tenant Cart Isolation: Only items belonging to THIS store
