@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSuperAdmin } from '../../context/SuperAdminContext';
+import { initialsAvatar, paletteFor } from '../../utils/avatar';
 import {
   Users,
   Search,
@@ -160,11 +161,11 @@ export const MerchantsPage = () => {
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-2.5">
                       <img
-                        src={merchant.avatar || merchant.avatarUrl || merchant.ownerAvatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(merchant.name || 'Merchant')}&background=FAD4C0&color=9F1239&bold=true`}
+                        src={merchant.avatar || merchant.avatarUrl || merchant.ownerAvatar || initialsAvatar(merchant.name || 'Merchant', paletteFor(merchant.id || merchant.name))}
                         alt={merchant.name}
                         onError={(e) => {
                           e.target.onerror = null;
-                          e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(merchant.name || 'Merchant')}&background=FAD4C0&color=9F1239&bold=true`;
+                          e.target.src = initialsAvatar(merchant.name || 'Merchant', paletteFor(merchant.id || merchant.name));
                         }}
                         className="w-8 h-8 rounded-xl object-cover border border-[#E7D9B5] shrink-0 bg-slate-100"
                       />

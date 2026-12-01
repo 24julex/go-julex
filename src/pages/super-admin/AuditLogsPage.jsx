@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useSuperAdmin } from '../../context/SuperAdminContext';
+import { initialsAvatar } from '../../utils/avatar';
 import {
   ShieldCheck,
   Search,
@@ -146,10 +147,18 @@ export const AuditLogsPage = () => {
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-2.5">
                       <img
-                        src={log.adminAvatar}
+                        src={log.adminAvatar || initialsAvatar(log.adminName || log.adminEmail)}
                         alt={log.adminName}
                         className="w-7 h-7 rounded-full object-cover shrink-0"
                         style={{ border: '1px solid var(--border-card)' }}
+                        onError={(e) => {
+                          // Stored avatar URLs can be stale or blocked (old
+                          // unsplash/ui-avatars hotlinks) — fall back to a
+                          // local initials avatar so the row never shows a
+                          // broken image.
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = initialsAvatar(log.adminName || log.adminEmail);
+                        }}
                       />
                       <div>
                         <div className="font-bold" style={{ color: 'var(--text-primary)' }}>{log.adminName}</div>

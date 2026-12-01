@@ -22,6 +22,12 @@ router.get('/status', requireMerchantAdmin, async (req, res) => {
       const tenant = await findTenantBySub(req.query.subdomain);
       if (tenant) tenantId = tenant.id;
     }
+    // A SUPER_ADMIN without impersonation has no tenant — that is a normal
+    // state (master "Merchant" tab, console previews), not an error. Callers
+    // treat success with null data as "no store scope".
+    if (!tenantId && req.user?.role === 'SUPER_ADMIN') {
+      return res.json({ success: true, data: null, platform: true, message: 'Platform administrator — no tenant store.' });
+    }
     if (!tenantId) return res.status(400).json({ success: false, message: 'No store linked to your account yet. Please sign out and sign in again.' });
     const tenant = await prisma.tenant.findUnique({ where: { id: tenantId } });
     if (!tenant) return res.status(404).json({ success: false, message: 'Store not found.' });

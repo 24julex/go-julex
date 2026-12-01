@@ -1,5 +1,6 @@
 import { api } from '../services/api';
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { initialsAvatar } from '../utils/avatar';
 
 const SuperAdminContext = createContext(null);
 
@@ -109,7 +110,7 @@ export const SuperAdminProvider = ({ children }) => {
             : (u.role === 'MERCHANT_OWNER' || u.role === 'ADMIN') ? 'Store Owner'
             : (u.role || 'Store Owner'),
           phone: u.phone || '',
-          avatar: u.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.name || u.email)}&background=0D1117&color=D4A017&size=200`,
+          avatar: u.avatarUrl || initialsAvatar(u.name || u.email),
           storeName: u.tenant?.name || 'No store linked',
           associatedStoreName: u.tenant?.name || 'No store linked',
           associatedStoreId: u.tenantId,
@@ -176,7 +177,7 @@ export const SuperAdminProvider = ({ children }) => {
               name: bt.ownerUser?.name || bt.name,
               email: bt.ownerUser?.email || 'No owner linked',
               phone: bt.ownerUser?.phone || '',
-              avatar: bt.ownerUser?.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(bt.ownerUser?.name || bt.name || 'Owner')}&background=0D1117&color=D4A017&size=200`
+              avatar: bt.ownerUser?.avatarUrl || initialsAvatar(bt.ownerUser?.name || bt.name || 'Owner')
             },
             planTier: bt.planTier || 'FREE',
             planName: bt.planTier === 'FREE' ? 'Free Trial (Not Paid)' : bt.planTier === 'ONE_YEAR' ? '1-Year Plan' : bt.planTier === 'SIX_MONTH' ? '6-Month Plan' : 'Free Trial',
@@ -483,7 +484,7 @@ export const SuperAdminProvider = ({ children }) => {
         email: tenantData.adminEmail,
         phone: tenantData.adminPhone || '',
         role: 'Store Owner',
-        avatarUrl: `https://ui-avatars.com/api/?name=${encodeURIComponent(tenantData.adminName || 'Owner')}&background=0D1117&color=D4A017&size=200`,
+        avatarUrl: initialsAvatar(tenantData.adminName || 'Owner'),
         lastLogin: new Date().toISOString()
       },
       features: {

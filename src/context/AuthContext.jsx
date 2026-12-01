@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { initialsAvatar } from '../utils/avatar';
 
 const AuthContext = createContext();
 
@@ -12,9 +13,10 @@ export const SUPER_ADMIN_CREDENTIALS = {
   role: 'SUPER_ADMIN'
 };
 
-// Neutral generated avatar (initials) — never a stock photo of a random person.
-const fallbackAvatar = (name, email) =>
-  `https://ui-avatars.com/api/?name=${encodeURIComponent(name || email || 'User')}&background=0D1117&color=D4A017&size=200`;
+// Neutral generated avatar (initials) — local SVG data-URI, never a stock
+// photo or an external service (ui-avatars/unsplash fail on many Indian
+// ISPs/adblockers).
+const fallbackAvatar = (name, email) => initialsAvatar(name || email || 'User');
 
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(() => {
