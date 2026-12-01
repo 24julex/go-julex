@@ -1478,7 +1478,7 @@ export const DynamicStorefrontPage = () => {
         // consultation panel, gazette footer) with store data bound in.
         // ============================================================
         if (layoutStyle === 'botanical_atelier') {
-          const botanItems = (storeProducts && storeProducts.length > 0) ? storeProducts : (activeThemeMeta?.products || []);
+          const botanItems = (storeProducts && storeProducts.length > 0) ? storeProducts : ((isPreviewMode && activeThemeMeta?.products) || []);
           const botanCats = ['all', ...Array.from(new Set(botanItems.map(p => p.category).filter(Boolean)))];
 
           // ---- 1. Announcement strip ----
