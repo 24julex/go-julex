@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { useSuperAdmin } from '../../context/SuperAdminContext';
 import { SuperAdminCommandPalette } from './SuperAdminCommandPalette';
 import { TwoFactorSetupModal } from '../common/TwoFactorSetupModal';
@@ -45,6 +46,7 @@ export const SuperAdminLayout = () => {
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [isEditProfileOpen, setEditProfileOpen] = useState(false);
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const navItems = [
     { label: 'Overview', path: '/super-admin/overview', icon: LayoutDashboard, badge: null },
@@ -340,14 +342,19 @@ export const SuperAdminLayout = () => {
                     </NavLink>
 
                     <div className="border-t pt-1" style={{ borderColor: 'var(--border-subtle)' }}>
-                      <NavLink
-                        to="/admin/login"
-                        onClick={() => setProfileDropdownOpen(false)}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-rose-500 hover:bg-rose-500/10 text-left transition font-semibold"
+                      <button
+                        onClick={() => {
+                          setProfileDropdownOpen(false);
+                          // Clear the session, then a full navigation loads the
+                          // real home page (landing on the platform host).
+                          logout();
+                          window.location.href = '/';
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-rose-500 hover:bg-rose-500/10 text-left transition font-semibold cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>Sign Out Master Portal</span>
-                      </NavLink>
+                      </button>
                     </div>
                   </div>
                 </>
