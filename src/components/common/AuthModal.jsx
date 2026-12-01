@@ -13,7 +13,10 @@ import { Lock, Mail, ArrowRight, AlertCircle, Loader2, Store, User, ShieldCheck,
 // ============================================================================
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
-const homeFor = (user) => (user?.role === 'SUPER_ADMIN' ? '/super-admin' : '/admin');
+// Landing console per role — customers (USER) go to the storefront home,
+// never the merchant console.
+const homeFor = (user) =>
+  user?.role === 'SUPER_ADMIN' ? '/super-admin' : user?.role === 'USER' ? '/' : '/admin';
 
 const FIELD = 'lp-field w-full pl-10 pr-3.5 py-2.5 bg-white border border-brand-gold/30 rounded-xl text-slate-900 text-sm font-medium placeholder:text-slate-400 focus:outline-none focus:border-brand-gold focus:ring-4 focus:ring-brand-gold/15 transition';
 const LABEL = 'text-xs font-extrabold uppercase tracking-wider text-[#735A36] block mb-1.5';
@@ -204,7 +207,7 @@ export const AuthModal = ({ open, mode = 'signin', initialStoreName = '', onClos
       }
       localStorage.setItem('gojulex_jwt_token', backend.token);
       adoptBackendSession(backend);
-      navigate('/admin');
+      navigate(homeFor(backend.user));
     } catch (err) {
       setError('Store creation connection error.');
       setLoading(false);

@@ -57,11 +57,15 @@ const RouteFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center text-sm font-semibold" style={{ color: 'var(--text-muted)' }}>Loading…</div>
 );
 
-// Protected Admin Route (Merchant Console)
+// Protected Admin Route (Merchant Console) — customers (role USER) never
+// enter the console; they go back to the storefront.
 const ProtectedAdminRoute = ({ children }) => {
   const { currentUser } = useAuth();
   if (!currentUser) {
     return <Navigate to="/admin/login" replace />;
+  }
+  if (currentUser.role === 'USER') {
+    return <Navigate to="/" replace />;
   }
   return children;
 };
