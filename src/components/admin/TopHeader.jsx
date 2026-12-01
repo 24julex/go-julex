@@ -312,7 +312,7 @@ export const TopHeader = ({ onToggleMobileNav, sidebarHidden, onToggleSidebar, s
                   onClick={() => {
                     setProfileDropdownOpen(false);
                     logout();
-                    navigate('/admin/login');
+                    navigate('/'); // home: landing on the platform, storefront on a subdomain
                   }}
                   className="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl text-rose-500 hover:bg-rose-500/10 transition"
                 >

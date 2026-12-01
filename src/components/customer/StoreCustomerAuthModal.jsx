@@ -29,7 +29,7 @@ export const StoreCustomerAuthModal = ({
   accentColor = '#8A6200',
   buttonRadius = 'rounded-2xl'
 }) => {
-  const { currentUser, login, loginUser } = useAuth();
+  const { currentUser, login, loginUser, logout } = useAuth();
   const [authMode, setAuthMode] = useState('signin'); // 'signin' | 'signup' | 'orders'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -225,6 +225,10 @@ export const StoreCustomerAuthModal = ({
     localStorage.removeItem('gojulex_store_customer_active');
     setCustomerUser(null);
     setAuthMode('signin');
+    // Store sign-in calls AuthContext.login (creating a platform session);
+    // sign-out must tear that session down too, or the user still appears
+    // signed in everywhere else.
+    logout();
   };
 
   return (
