@@ -362,27 +362,7 @@ export const CheckoutPage = () => {
       } catch (e) {}
     }
 
-    // 2. Check DEMO_STORES by subdomain or id
-    if (resolvedSubdomain) {
-      const found = DEMO_STORES.find(
-        (s) =>
-          s.id?.toLowerCase().replace(/^store_/, '') === resolvedSubdomain ||
-          s.subdomain?.toLowerCase().replace(/\.gojulex\.com$/, '') === resolvedSubdomain ||
-          s.name?.toLowerCase().replace(/[^a-z0-9]/g, '').includes(resolvedSubdomain.replace(/[^a-z0-9]/g, ''))
-      );
-      if (found) return found;
-    }
-
-    // 3. Check DEMO_STORES by Brand name
-    if (resolvedItemBrand) {
-      const foundByBrand = DEMO_STORES.find(
-        (s) =>
-          s.name?.toLowerCase() === resolvedItemBrand ||
-          resolvedItemBrand.includes(s.name?.toLowerCase()) ||
-          s.name?.toLowerCase().replace(/[^a-z0-9]/g, '').includes(resolvedItemBrand.replace(/[^a-z0-9]/g, ''))
-      );
-      if (foundByBrand) return foundByBrand;
-    }
+    // Production: no demo-store profiles — real store profile or neutral defaults only.
 
     // 4. Default fallback if subdomain exists
     if (resolvedSubdomain) {
@@ -403,10 +383,20 @@ export const CheckoutPage = () => {
       if (rawActive) return JSON.parse(rawActive);
     } catch (e) {}
 
-    return DEMO_STORES.find(s => s.id === 'store_ramstshirt') || DEMO_STORES[0];
+    // Production: no demo store profiles. Downstream code handles null
+    // (currentSubdomain falls back to resolvedSubdomain; names to cart item).
   })();
 
-  const currentSubdomain = resolvedSubdomain || matchedStore.subdomain?.replace(/\.gojulex\.com$/, '').replace(/^store_/, '') || 'ramstshirt';
+  const currentSubdomain = resolvedSubdomain || matchedStore?.subdomain?.replace(/\.gojulex\.com$/, '').replace(/^store_/, '') || '';
+  if (!currentSubdomain) {
+    // Nothing to check out against — render an empty state, never a demo store.
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 text-center px-6">
+        <h2 className="text-xl font-black text-slate-900">Your bag is empty</h2>
+        <p className="text-sm text-slate-500">Add products from a store to continue to checkout.</p>
+      </div>
+    );
+  }
 
   // Mark <html> as a merchant storefront while mounted: the global light/dark
   // overrides are scoped away from .jx-storefront so the published theme's

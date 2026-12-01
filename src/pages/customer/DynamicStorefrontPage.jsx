@@ -100,12 +100,7 @@ export const DynamicStorefrontPage = () => {
     return null;
   })();
 
-  const matchedStore = savedProfile || DEMO_STORES.find(
-    (s) =>
-      s.subdomain?.toLowerCase().includes(cleanSubdomain) ||
-      s.id?.toLowerCase().includes(cleanSubdomain) ||
-      s.name?.toLowerCase().replace(/[^a-z0-9]/g, '').includes(cleanSubdomain.replace(/[^a-z0-9]/g, ''))
-  ) || {
+  const matchedStore = savedProfile || {
     id: 'store_' + cleanSubdomain,
     name: liveStoreName || (cleanSubdomain.charAt(0).toUpperCase() + cleanSubdomain.slice(1) + ' Store'),
     subdomain: cleanSubdomain + '.gojulex.com',
@@ -934,7 +929,9 @@ export const DynamicStorefrontPage = () => {
         const VARIANTS = ['split_editorial', 'gallery_wall', 'art_deco', 'sunbaked', 'tropical_pop', 'farmhouse', 'botanical_journal', 'brutalist', 'minimalgrid', 'scandilight'];
         if (VARIANTS.includes(layoutStyle)) {
           const V = layoutStyle;
-          const vItems = (storeProducts && storeProducts.length > 0) ? storeProducts : (activeThemeMeta?.products || []);
+          const vItems = (storeProducts && storeProducts.length > 0)
+            ? storeProducts
+            : ((isPreviewMode && activeThemeMeta?.products) || []); // live published stores show only real products
           const vFont = styles?.headingFont || 'Playfair Display';
           const vBg = styles?.backgroundColor || '#FFFFFF';
           const vSurface = styles?.surfaceColor || '#FFFFFF';

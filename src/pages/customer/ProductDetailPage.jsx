@@ -31,7 +31,7 @@ export const ProductDetailPage = () => {
   const { addToCart, toggleWishlist, isInWishlist, showToast, coupons, applyCoupon, activeCoupon } = useCart();
 
   const cleanSubdomain = (subdomain || '').toLowerCase().replace(/\.gojulex\.com$/, '');
-  const matchedStore = cleanSubdomain ? DEMO_STORES.find(s => s.subdomain?.includes(cleanSubdomain) || s.id?.includes(cleanSubdomain)) || { name: cleanSubdomain.toUpperCase() + ' STORE' } : null;
+  const matchedStore = cleanSubdomain ? { name: cleanSubdomain.toUpperCase() + ' STORE' } : null;
 
   // Search store-specific products first if in a subdomain, or look across all stores in localStorage
   const localProduct = useMemo(() => {
@@ -61,11 +61,6 @@ export const ProductDetailPage = () => {
             const found = list.find(p => String(p.id) === String(id));
             if (found) return found;
           }
-        }
-        const initialFromData = INITIAL_PRODUCTS_BY_STORE[cleanSubdomain] || INITIAL_PRODUCTS_BY_STORE[`store_${cleanSubdomain}`] || (matchedStore?.id && INITIAL_PRODUCTS_BY_STORE[matchedStore.id]);
-        if (Array.isArray(initialFromData)) {
-          const found = initialFromData.find(p => String(p.id) === String(id));
-          if (found) return found;
         }
       } catch (e) {}
     }

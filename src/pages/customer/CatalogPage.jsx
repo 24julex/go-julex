@@ -33,7 +33,7 @@ export const CatalogPage = () => {
   })();
 
   const cleanSubdomain = (subdomain || hostSubdomain || '').toLowerCase().replace(/\.gojulex\.com$/, '');
-  const matchedStore = cleanSubdomain ? DEMO_STORES.find(s => s.subdomain?.includes(cleanSubdomain) || s.id?.includes(cleanSubdomain)) || { name: cleanSubdomain.toUpperCase() + ' STORE' } : null;
+  const matchedStore = cleanSubdomain ? { name: cleanSubdomain.toUpperCase() + ' STORE' } : null;
 
   // A merchant's catalog is the merchant's page — the browser tab must carry
   // the store's name, never the platform's.
@@ -137,8 +137,6 @@ export const CatalogPage = () => {
         const directList = allByStore[cleanSubdomain] || allByStore[`store_${cleanSubdomain}`] || (matchedStore?.id && allByStore[matchedStore.id]);
         if (Array.isArray(directList) && directList.length > 0) return directList;
       }
-      const initialFromData = INITIAL_PRODUCTS_BY_STORE[cleanSubdomain] || INITIAL_PRODUCTS_BY_STORE[`store_${cleanSubdomain}`] || (matchedStore?.id && INITIAL_PRODUCTS_BY_STORE[matchedStore.id]);
-      if (Array.isArray(initialFromData) && initialFromData.length > 0) return initialFromData;
     } catch (e) {}
     return [];
   }, [cleanSubdomain, globalProducts, matchedStore]);
@@ -160,7 +158,7 @@ export const CatalogPage = () => {
     return () => { cancelled = true; };
   }, [cleanSubdomain, matchedStore && matchedStore.id]);
 
-  const products = cleanSubdomain && liveProducts.length > 0 ? liveProducts : localProducts;
+  const products = cleanSubdomain ? liveProducts : localProducts;
 
   // Filter States initialized from URL params if available
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || searchParams.get('q') || '');

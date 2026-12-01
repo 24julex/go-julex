@@ -21,7 +21,7 @@ export const InvoiceTemplate = ({ order, isOpen, onClose, storeContext, previewC
   const orderStore = (order?.storeName || order?.tenant?.name || null);
   const matchedStore = {
     id: storeId,
-    name: orderStore || (DEMO_STORES.find(s => s.id === storeId)?.name) || storeContext?.name || savedActiveStore?.name || 'Go Julex Store',
+    name: orderStore || storeContext?.name || savedActiveStore?.name || 'Go Julex Store',
     address: order?.storeAddress || '',
     gstin: order?.storeGstin || null,
     ownerEmail: order?.storeEmail || '',

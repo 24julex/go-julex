@@ -14,7 +14,9 @@ export const ProductProvider = ({ children }) => {
         return [];
       }
     }
-    return INITIAL_PRODUCTS;
+    // Production: stores start with zero products — the merchant adds real
+    // ones from the console. No fabricated catalogue.
+    return [];
   });
 
   const [orders, setOrders] = useState(() => {
@@ -36,10 +38,10 @@ export const ProductProvider = ({ children }) => {
       try {
         return JSON.parse(saved);
       } catch (e) {
-        return LUXURY_BRANDS;
+        return [];
       }
     }
-    return LUXURY_BRANDS;
+    return [];
   });
 
   const [categories] = useState(WATCH_CATEGORIES);
@@ -411,12 +413,12 @@ export const ProductProvider = ({ children }) => {
   // Reset to initial catalogue
   const resetToFactoryCatalog = async () => {
     api.admin.reset().catch((e) => console.error(e));
-    setProducts(INITIAL_PRODUCTS);
+    setProducts([]);
     setOrders([]);
-    setBrands(LUXURY_BRANDS);
-    localStorage.setItem('chronos_products', JSON.stringify(INITIAL_PRODUCTS));
+    setBrands([]);
+    localStorage.setItem('chronos_products', JSON.stringify([]));
     localStorage.setItem('chronos_orders', JSON.stringify([]));
-    localStorage.setItem('chronos_brands', JSON.stringify(LUXURY_BRANDS));
+    localStorage.setItem('chronos_brands', JSON.stringify([]));
   };
 
   // Computed KPIs for Admin Dashboard
