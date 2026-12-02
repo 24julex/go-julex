@@ -9,7 +9,6 @@ import {
   BarChart3,
   Globe,
   Settings,
-  Plus,
   Zap,
   ChevronDown,
   ChevronRight,
@@ -23,7 +22,7 @@ import {
 import { useMerchantAdmin } from '../../context/MerchantAdminContext';
 import { useAuth } from '../../context/AuthContext';
 
-export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
+export const SidebarNav = ({ onCloseMobile }) => {
   const { currentStore, kpis } = useMerchantAdmin();
   const { isSuperAdmin } = useAuth();
   const location = useLocation();
@@ -40,166 +39,178 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
       name: 'Orders',
       path: '/admin/orders',
       icon: ShoppingBag,
-      badge: kpis.unfulfilledOrdersCount > 0 ? `${kpis.unfulfilledOrdersCount} New` : null,
+      badge: kpis.unfulfilledOrdersCount > 0 ? kpis.unfulfilledOrdersCount : null,
     },
     {
       name: 'Products',
       path: '/admin/products',
       icon: Layers,
-      badge: kpis.lowStockItemsCount > 0 ? `${kpis.lowStockItemsCount} Low` : null,
+      badge: kpis.lowStockItemsCount > 0 ? `${kpis.lowStockItemsCount} low` : null,
     },
     { name: 'Customers', path: '/admin/customers', icon: Users },
-    { name: 'Billing', path: '/admin/billing', icon: CreditCard },
     { name: 'Discounts', path: '/admin/discounts', icon: Tag },
-    { name: 'Analytics', path: '/admin/analytics', icon: BarChart3 }
+    { name: 'Analytics', path: '/admin/analytics', icon: BarChart3 },
+    { name: 'Billing', path: '/admin/billing', icon: CreditCard }
   ];
 
+  const liveSlug = (currentStore?.subdomain || '')
+    .toLowerCase()
+    .replace(/\.gojulex\.com$/, '')
+    .replace(/\.go\.julex\.shop$/, '');
+
   return (
-    <aside className="w-full h-full flex flex-col justify-between select-none overflow-hidden" style={{ backgroundColor: 'var(--bg-sidebar)', color: 'var(--text-primary)' }}>
-      {/* Brand Logo */}
-      <div className="p-4 shrink-0 space-y-3.5" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-        <div className="flex items-center justify-between">
-          <Link to="/admin" onClick={onCloseMobile} className="flex items-center gap-2.5 group">
-            <div>
-              <img src="/images/go-julex-logo.png" alt="Go Julex" className="h-11 w-auto" />
-              <span className="text-[9px] uppercase tracking-widest font-extrabold block leading-none mt-0.5" style={{ color: 'var(--accent)' }}>
-                Merchant Admin
-              </span>
-            </div>
-          </Link>
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.30)' }}>
-            0% FEE
-          </span>
-        </div>
-
-        {/* Quick Add Product Button */}
-        <Link
-          to="/admin/products/new"
-          onClick={onCloseMobile}
-          className="lp-gold-btn w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-extrabold text-xs text-white"
-
-        >
-          <Plus className="w-4 h-4 stroke-[3]" /> Add New Product
+    <aside className="w-full h-full flex flex-col justify-between select-none overflow-hidden bg-transparent">
+      {/* Brand Header */}
+      <div
+        className="h-14 px-4 shrink-0 flex items-center justify-between border-b"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        <Link to="/admin" onClick={onCloseMobile} className="flex items-center gap-2 group">
+          <img
+            src="/images/go-julex-logo.png"
+            alt="Go Julex"
+            className="h-7 w-auto object-contain transition-opacity group-hover:opacity-85"
+          />
         </Link>
+        <span
+          className="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide"
+          style={{ backgroundColor: 'rgba(196, 136, 20, 0.10)', color: 'var(--accent)' }}
+        >
+          0% fee
+        </span>
       </div>
 
-      {/* Navigation Links */}
-      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1 scrollbar-thin">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              onClick={onCloseMobile}
-              className={({ isActive }) =>
-                `flex items-center justify-between px-3 py-2.5 rounded-2xl font-semibold text-xs transition ${isActive ? 'font-bold' : ''}`
-              }
-              style={({ isActive }) => isActive ? {
-                backgroundColor: 'rgba(216,137,20,0.15)',
-                color: 'var(--accent)',
-                border: '1px solid rgba(216,137,20,0.30)',
-              } : {
-                color: 'var(--text-secondary)',
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <Icon className="w-4 h-4 shrink-0" />
-                <span>{item.name}</span>
-              </div>
-              {item.badge && (
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.15)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
-                  {item.badge}
-                </span>
-              )}
-            </NavLink>
-          );
-        })}
+      {/* Navigation */}
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5 scrollbar-thin">
+        <div className="space-y-0.5">
+          <div className="sb-label px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]">
+            Workspace
+          </div>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isHomeAlias = item.path === '/admin/dashboard' && location.pathname === '/admin';
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={onCloseMobile}
+                className={({ isActive }) =>
+                  `flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] transition ${
+                    isActive || isHomeAlias ? 'sb-item-active font-medium' : 'sb-item font-normal'
+                  }`
+                }
+              >
+                <div className="flex items-center gap-2.5">
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{item.name}</span>
+                </div>
+                {item.badge && (
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#D4A017]/15 text-[#E8BE4B]">
+                    {item.badge}
+                  </span>
+                )}
+              </NavLink>
+            );
+          })}
+        </div>
 
-        {/* Online Store */}
-        <div className="pt-2">
-          <div
-            onClick={() => setOnlineStoreExpanded(!onlineStoreExpanded)}
-            className="flex items-center justify-between px-3 py-2.5 rounded-2xl cursor-pointer text-xs transition"
-            style={isOnlineStoreActive ? { color: 'var(--accent)', fontWeight: 700, backgroundColor: 'rgba(216,137,20,0.12)', border: '1px solid rgba(216,137,20,0.25)' } : { color: 'var(--text-secondary)' }}
-          >
-            <div className="flex items-center gap-3">
-              <Globe className="w-4 h-4" style={{ color: 'var(--accent)' }} />
-              <span>Online Store</span>
-            </div>
-            {onlineStoreExpanded ? (
-              <ChevronDown className="w-3.5 h-3.5" style={{ color: 'var(--text-muted)' }} />
-            ) : (
-              <ChevronRight className="w-3.5 h-3.5" style={{ color: 'var(--text-muted)' }} />
+        <div className="space-y-0.5">
+          <div className="sb-label px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]">
+            Storefront
+          </div>
+
+          <div>
+            <button
+              type="button"
+              onClick={() => setOnlineStoreExpanded(!onlineStoreExpanded)}
+              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg cursor-pointer text-[13px] transition ${
+                isOnlineStoreActive ? 'sb-item-active font-medium' : 'sb-item font-normal'
+              }`}
+            >
+              <div className="flex items-center gap-2.5">
+                <Globe className="w-4 h-4 shrink-0" />
+                <span>Online Store</span>
+              </div>
+              {onlineStoreExpanded ? (
+                <ChevronDown className="w-3.5 h-3.5 opacity-60" />
+              ) : (
+                <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+              )}
+            </button>
+
+            {onlineStoreExpanded && (
+              <div
+                className="pl-3 mt-0.5 space-y-0.5 ml-3.5 border-l"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <NavLink
+                  to="/admin/channels/online-store/themes"
+                  onClick={onCloseMobile}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs transition ${
+                      isActive ? 'sb-item-active font-medium' : 'sb-item font-normal'
+                    }`
+                  }
+                >
+                  <Palette className="w-3.5 h-3.5 shrink-0" />
+                  <span>Themes</span>
+                </NavLink>
+
+                <NavLink
+                  to="/admin/channels/online-store/domains"
+                  onClick={onCloseMobile}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs transition ${
+                      isActive ? 'sb-item-active font-medium' : 'sb-item font-normal'
+                    }`
+                  }
+                >
+                  <LinkIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>Domains</span>
+                </NavLink>
+
+                <a
+                  href={`/store/${liveSlug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sb-item flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition"
+                >
+                  <div className="flex items-center gap-2">
+                    <Eye className="w-3.5 h-3.5 shrink-0" />
+                    <span>View Store</span>
+                  </div>
+                  <ExternalLink className="w-3 h-3 opacity-50" />
+                </a>
+              </div>
             )}
           </div>
 
-          {onlineStoreExpanded && (
-            <div className="pl-4 pr-1 mt-1 space-y-1 ml-5 text-xs animate-fade-in" style={{ borderLeft: '1px solid rgba(216,137,20,0.25)' }}>
-              <NavLink
-                to="/admin/channels/online-store/themes"
-                onClick={onCloseMobile}
-                className={({ isActive }) => `flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-[11px] transition ${isActive ? 'font-bold' : ''}`}
-                style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(216,137,20,0.12)' } : { color: 'var(--text-secondary)' }}
-              >
-                <Palette className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-                <span>Themes & Customizer</span>
-              </NavLink>
-
-              <NavLink
-                to="/admin/channels/online-store/domains"
-                onClick={onCloseMobile}
-                className={({ isActive }) => `flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-[11px] transition ${isActive ? 'font-bold' : ''}`}
-                style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(216,137,20,0.12)' } : { color: 'var(--text-secondary)' }}
-              >
-                <LinkIcon className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Domains</span>
-              </NavLink>
-
-              <a
-                href={`/store/${(currentStore?.subdomain || '').toLowerCase().replace(/\.gojulex\.com$/, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition"
-                style={{ color: 'var(--accent)' }}
-              >
-                <div className="flex items-center gap-2">
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>View Live Store</span>
-                </div>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-          )}
-        </div>
-
-        {/* Invoices */}
-        <div className="pt-1">
           <NavLink
             to="/admin/settings/invoices"
             onClick={onCloseMobile}
-            className={({ isActive }) => `flex items-center justify-between px-3 py-2.5 rounded-2xl font-semibold text-xs transition ${isActive ? 'font-bold' : ''}`}
-            style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(216,137,20,0.15)', border: '1px solid rgba(216,137,20,0.30)' } : { color: 'var(--text-secondary)' }}
+            className={({ isActive }) =>
+              `flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] transition ${
+                isActive ? 'sb-item-active font-medium' : 'sb-item font-normal'
+              }`
+            }
           >
-            <div className="flex items-center gap-3">
-              <FileText className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
-              <span>Invoices & Receipts</span>
+            <div className="flex items-center gap-2.5">
+              <FileText className="w-4 h-4 shrink-0" />
+              <span>Invoices</span>
             </div>
-            <span className="px-1.5 py-0.5 rounded-md font-mono text-[9px] font-bold" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
-              GST
-            </span>
+            <span className="text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>GST</span>
           </NavLink>
-        </div>
 
-        {/* Settings */}
-        <div className="pt-1">
           <NavLink
             to="/admin/settings"
             onClick={onCloseMobile}
-            className={({ isActive }) => `flex items-center justify-between px-3 py-2.5 rounded-2xl font-semibold text-xs transition ${isActive ? 'font-bold' : ''}`}
-            style={({ isActive }) => isActive ? { color: 'var(--accent)', backgroundColor: 'rgba(216,137,20,0.15)', border: '1px solid rgba(216,137,20,0.30)' } : { color: 'var(--text-secondary)' }}
+            className={({ isActive }) =>
+              `flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] transition ${
+                isActive ? 'sb-item-active font-medium' : 'sb-item font-normal'
+              }`
+            }
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <Settings className="w-4 h-4 shrink-0" />
               <span>Settings</span>
             </div>
@@ -207,24 +218,22 @@ export const SidebarNav = ({ onOpenAddProduct, onCloseMobile }) => {
         </div>
       </nav>
 
-      {/* Bottom Area */}
-      <div className="p-3 mt-auto shrink-0 space-y-2.5 text-xs" style={{ borderTop: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-sidebar)' }}>
-        {/* Super Admin Link */}
-        {isSuperAdmin && (
+      {/* Super Admin Switch */}
+      {isSuperAdmin && (
+        <div className="p-3 mt-auto shrink-0 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
           <Link
             to="/super-admin/overview"
             onClick={onCloseMobile}
-            className="lp-gold-btn flex items-center justify-between p-2 rounded-2xl font-bold text-white"
-
+            className="sb-item flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium"
           >
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4" />
-              <span>Master Super Admin</span>
-            </div>
-            <span className="text-[9px] uppercase tracking-wider font-mono">⚡ 10 Modules</span>
+            <span className="flex items-center gap-2">
+              <Zap className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+              <span>Super Admin</span>
+            </span>
+            <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Portal</span>
           </Link>
-        )}
-      </div>
+        </div>
+      )}
     </aside>
   );
 };

@@ -24,6 +24,7 @@ const MerchantPlansPage = lazy(() => import('./pages/customer/MerchantPlansPage'
 const DynamicStorefrontPage = lazy(() => import('./pages/customer/DynamicStorefrontPage').then((m) => ({ default: m.DynamicStorefrontPage })));
 const StoreOnboardingPage = lazy(() => import('./pages/customer/StoreOnboardingPage').then((m) => ({ default: m.StoreOnboardingPage })));
 const AdminBilling = lazy(() => import('./pages/admin/AdminBilling').then((m) => ({ default: m.AdminBilling })));
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 const AdminLayout = lazy(() => import('./components/admin/AdminLayout').then((m) => ({ default: m.AdminLayout })));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
@@ -71,13 +72,13 @@ const ProtectedAdminRoute = ({ children }) => {
 };
 
 // /admin/login for someone who is already signed in (e.g. they clicked the
-// landing CTA again): skip the login modal and go straight to their console.
+// landing CTA again): skip the login page and go straight to their console.
 const AdminLoginRoute = () => {
   const { currentUser } = useAuth();
   if (currentUser) {
     return <Navigate to={currentUser.role === 'SUPER_ADMIN' ? '/super-admin' : '/admin'} replace />;
   }
-  return <PlatformLandingPage initialAuth="signin" />;
+  return <AdminLoginPage />;
 };
 
 // The product catalog exists ONLY inside a store (its subdomain or the

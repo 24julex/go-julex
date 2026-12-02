@@ -922,3 +922,211 @@ html:not(.jx-storefront) input[type="range"] {
   padding: 0 !important;
   accent-color: #D88914;
 }
+
+/* ------------------------------------------------------------------
+   Dedicated /admin/login isolation: keeps the merchant sign-in portal
+   on crisp neutral slate surfaces without global amber/dark overrides.
+   ------------------------------------------------------------------ */
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell header,
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell footer {
+  background-color: transparent !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+  box-shadow: none !important;
+  color: #64748B !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell h1,
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell h2,
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell h3 {
+  color: #0F172A !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .text-slate-900 {
+  color: #0F172A !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .text-slate-700 {
+  color: #334155 !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .text-slate-600 {
+  color: #475569 !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .text-slate-500 {
+  color: #64748B !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .text-slate-400 {
+  color: #94A3B8 !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .bg-white {
+  background-color: #FFFFFF !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .bg-slate-50 {
+  background-color: #F8FAFC !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .bg-slate-100 {
+  background-color: #F1F5F9 !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .auth-card {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 18px 40px -16px rgba(15, 23, 42, 0.10) !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell input.auth-input {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell input.auth-input:hover {
+  border-color: #94A3B8 !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell input.auth-input::placeholder {
+  color: #94A3B8 !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell input.auth-input:focus {
+  border-color: #0F172A !important;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08) !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .auth-primary-btn {
+  background-color: #0F172A !important;
+  border: 1px solid #0F172A !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12) !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .auth-primary-btn:hover:not(:disabled) {
+  background-color: #1E293B !important;
+  border-color: #1E293B !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .auth-primary-btn,
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .auth-primary-btn * {
+  color: #FFFFFF !important;
+}
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .auth-secondary-btn,
+html:not(.jx-storefront) .admin-auth-shell.admin-auth-shell .auth-secondary-btn * {
+  color: #FFFFFF !important;
+}
+
+/* ------------------------------------------------------------------
+   Merchant Admin Console (/admin/*): Minimalist White/Slate Canvas,
+   Light Sidebar, and Warm Metallic Gold (#B57C0E / #D49B24) from logo.
+   ------------------------------------------------------------------ */
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell {
+  --bg-page: #F9FAFB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F4F5;
+  --bg-input: #FFFFFF;
+  --bg-nav: rgba(255, 255, 255, 0.96);
+  --bg-sidebar: #FFFFFF;
+  --bg-dropdown: #FFFFFF;
+  --border-subtle: #E4E4E7;
+  --border-card: #E4E4E7;
+  --border-input: #D4D4D8;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --accent: #A66E0A;
+  --accent-light: #D49B24;
+  --accent-dark: #855605;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-nav: 0 1px 0 #E4E4E7;
+  background-color: #F9FAFB !important;
+}
+html.dark:not(.jx-storefront) .admin-console-shell.admin-console-shell {
+  --bg-page: #0B0B0C;
+  --bg-surface: #141416;
+  --bg-subtle: #1C1C1F;
+  --bg-input: #18181B;
+  --bg-nav: rgba(17, 17, 19, 0.96);
+  --bg-sidebar: #111113;
+  --bg-dropdown: #18181B;
+  --border-subtle: #27272A;
+  --border-card: #27272A;
+  --border-input: #3F3F46;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --accent: #E0AD38;
+  --accent-light: #ECC25A;
+  --accent-dark: #B57C0E;
+  --shadow-card: none;
+  --shadow-nav: 0 1px 0 #27272A;
+  background-color: #0B0B0C !important;
+}
+html.dark:not(.jx-storefront) .admin-console-shell.admin-console-shell h1,
+html.dark:not(.jx-storefront) .admin-console-shell.admin-console-shell h2,
+html.dark:not(.jx-storefront) .admin-console-shell.admin-console-shell h3 {
+  color: #FAFAFA !important;
+}
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell header {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #E4E4E7 !important;
+}
+html.dark:not(.jx-storefront) .admin-console-shell.admin-console-shell header {
+  background-color: rgba(17, 17, 19, 0.96) !important;
+  border-color: #27272A !important;
+}
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell .bg-white {
+  background-color: #FFFFFF !important;
+}
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell input,
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell select,
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell textarea {
+  border-color: #E4E4E7 !important;
+  color: #18181B !important;
+}
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell input:focus,
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell select:focus,
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell textarea:focus {
+  border-color: #B57C0E !important;
+  box-shadow: 0 0 0 2px rgba(212, 155, 36, 0.16) !important;
+}
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-sidebar {
+  background-color: #FFFFFF !important;
+  border-right: 1px solid #E4E4E7 !important;
+  color: #18181B !important;
+}
+html.dark:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-sidebar {
+  background-color: #111113 !important;
+  border-right: 1px solid #27272A !important;
+  color: #FAFAFA !important;
+}
+html:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-sidebar aside {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: transparent !important;
+  color: inherit !important;
+}
+html:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-sidebar .sb-label {
+  color: var(--text-muted) !important;
+}
+html:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-sidebar .sb-item {
+  color: var(--text-secondary) !important;
+}
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-sidebar .sb-item:hover {
+  background-color: #F4F4F5 !important;
+  color: #18181B !important;
+}
+html.dark:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-sidebar .sb-item:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #FAFAFA !important;
+}
+html.light:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-sidebar .sb-item-active {
+  background-color: rgba(196, 136, 20, 0.10) !important;
+  color: #9A6408 !important;
+}
+html.dark:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-sidebar .sb-item-active {
+  background-color: rgba(224, 173, 56, 0.12) !important;
+  color: #E5B84B !important;
+}
+html:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-gold-btn {
+  background: linear-gradient(135deg, #B57C0E 0%, #D49B24 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 1px 2px rgba(181, 124, 14, 0.22);
+  transition: filter 0.15s ease;
+}
+html:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-gold-btn:hover {
+  filter: brightness(1.06);
+}
+html:not(.jx-storefront) .admin-console-shell.admin-console-shell .admin-gold-btn * {
+  color: #FFFFFF !important;
+}

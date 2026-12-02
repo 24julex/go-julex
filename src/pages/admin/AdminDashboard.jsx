@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  TrendingUp,
   ShoppingBag,
   Globe,
   MessageSquare,
@@ -9,9 +8,10 @@ import {
   Send,
   ExternalLink,
   ArrowRight,
-  Sliders
+  ArrowUpRight,
+  Plus
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useMerchantAdmin } from '../../context/MerchantAdminContext';
 import { api } from '@/services/api';
 import { PlansGateModal } from '@/components/common/PlansGateModal';
@@ -24,22 +24,34 @@ import { EditSalesChannelModal } from '../../components/admin/channels/EditSales
 export const AdminDashboard = () => {
   const [storeAuth, setStoreAuth] = useState(null);
   const [plansOpen, setPlansOpen] = useState(false);
+  const navigate = useNavigate();
+
   // Welcome card shows ONLY for a merchant's first login — never for
   // super admins or impersonation sessions.
   const { currentUser, impersonatedTenant, refreshSession } = useAuth();
   const isImpersonating = Boolean(impersonatedTenant);
-  const isMerchantOwner = currentUser?.role === 'MERCHANT_OWNER' || currentUser?.role === 'MERCHANT_STAFF' || currentUser?.role === 'ADMIN';
+  const isMerchantOwner =
+    currentUser?.role === 'MERCHANT_OWNER' ||
+    currentUser?.role === 'MERCHANT_STAFF' ||
+    currentUser?.role === 'ADMIN';
   const [showWelcomeCard, setShowWelcomeCard] = useState(() => {
     if (isImpersonating || !isMerchantOwner) return false;
-    try { return !localStorage.getItem('gojulex_welcome_card_done'); } catch (e) { return false; }
+    try {
+      return !localStorage.getItem('gojulex_welcome_card_done');
+    } catch {
+      return false;
+    }
   });
+
   useEffect(() => {
-    api.storeStatus.get()
-      .then((res) => { if (res?.success) setStoreAuth(res.data); })
+    api.storeStatus
+      .get()
+      .then((res) => {
+        if (res?.success) setStoreAuth(res.data);
+      })
       .catch(() => {});
   }, []);
 
-  // Hide the welcome card when a super admin impersonates a store
   useEffect(() => {
     if (isImpersonating) setShowWelcomeCard(false);
   }, [isImpersonating]);
@@ -49,32 +61,54 @@ export const AdminDashboard = () => {
   const [invoiceOrder, setInvoiceOrder] = useState(null);
   const [isChannelModalOpen, setChannelModalOpen] = useState(false);
 
-  const cleanSubdomain = (currentStore?.subdomain || '').toLowerCase().replace(/\.go\.julex\.shop$/, '').replace(/\.gojulex\.com$/, '');
+  const cleanSubdomain = (currentStore?.subdomain || '')
+    .toLowerCase()
+    .replace(/\.go\.julex\.shop$/, '')
+    .replace(/\.gojulex\.com$/, '');
   const liveStoreUrl = `/store/${cleanSubdomain}`;
-  // Real store identity from the database (updated by the Welcome Card)
+
   const displayStoreName = storeAuth?.name || currentStore?.name || 'My Store';
-  const displayStoreLogo = storeAuth?.logoUrl || null;
-  const displayProfilePic = storeAuth?.profileImageUrl || null;
-  const displayPhone = storeAuth?.whatsappNumber || null;
-  const displayOwnerPhone = storeAuth?.ownerPhone || null;
-  const displayCategory = storeAuth?.category || currentStore?.categoryLabel || '';
   const ownerName = (() => {
-    let raw = currentUser?.role === 'SUPER_ADMIN' ? (currentUser?.name || 'Super Admin') : (currentStore?.ownerName || 'Store Owner');
+    const raw =
+      currentUser?.role === 'SUPER_ADMIN'
+        ? currentUser?.name || 'Super Admin'
+        : currentUser?.name || currentStore?.ownerName || 'Store Owner';
     if (raw.includes('Eleanor') || raw.includes('Aditya') || raw.includes('Rajesh')) return 'Super Admin';
     return raw;
   })();
 
-  const displayWhatsApp = storeAuth?.whatsappNumber || currentStore?.whatsappNumber || null;
-  const displayInstagram = storeAuth?.instagramHandle || currentStore?.instagramHandle || null;
+  const displayWhatsApp = storeAuth?.whatsappNumber || currentStore?.whatsappNumber || '';
+  const displayInstagram = storeAuth?.instagramHandle || currentStore?.instagramHandle || '';
+  const domainSlug = String(storeAuth?.subdomain || currentStore?.subdomain || '')
+    .replace(/\.gojulex\.com$/, '')
+    .replace(/\.go\.julex\.shop$/, '')
+    .replace(/^store_/, '');
+  const primaryDomain = domainSlug ? `${domainSlug}.go.julex.shop` : currentStore?.customDomain || 'Not configured';
 
   const recentOrders = orders.slice(0, 5);
 
   const checklistSteps = [
-    { title: 'Store instance provisioned', completed: true },
-    { title: 'Connect custom domain SSL', completed: false },
-    { title: 'Add catalog products & variants', completed: products.length > 0 },
-    { title: 'Connect online payment gateway', completed: false },
-    { title: 'Enable WhatsApp order integration', completed: false }
+    { title: 'Storefront provisioned', completed: true, onClick: null },
+    {
+      title: 'Connect custom domain',
+      completed: Boolean(storeAuth?.customDomainVerifiedAt || currentStore?.customDomainStatus === 'VERIFIED'),
+      onClick: () => navigate('/admin/channels/online-store/domains')
+    },
+    {
+      title: 'Add catalog products',
+      completed: products.length > 0,
+      onClick: () => navigate('/admin/products/new')
+    },
+    {
+      title: 'Connect WhatsApp orders',
+      completed: Boolean(displayWhatsApp),
+      onClick: () => setChannelModalOpen(true)
+    },
+    {
+      title: 'Configure GST invoicing',
+      completed: Boolean(storeAuth?.legalName || storeAuth?.gstin),
+      onClick: () => navigate('/admin/settings/invoices')
+    }
   ];
 
   const completedCount = checklistSteps.filter((s) => s.completed).length;
@@ -82,325 +116,238 @@ export const AdminDashboard = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. Welcome Banner & Store Quick Overview */}
-      <div
-        className="p-6 rounded-3xl border flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-sm"
-        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}
-      >
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style={{ backgroundColor: 'rgba(216,137,20,0.12)', color: 'var(--accent)', border: '1px solid rgba(216,137,20,0.25)' }}>
-              0% PLATFORM FEE SAAS
-            </span>
-            <span className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>• {currentStore?.categoryLabel || 'Retail Store'}</span>
-          </div>
-          <h1 className="text-2xl font-black font-serif tracking-tight" style={{ color: 'var(--text-primary)' }}>
-            {storeAuth && !storeAuth.canPublish && (
-              <div className="p-4 rounded-2xl border border-amber-300 bg-amber-50 space-y-2 mb-2">
-                <p className="text-sm font-black text-amber-900">Your store is not live yet.</p>
-                <p className="text-xs text-amber-800">Complete your Go Julex plan purchase to publish your store. Payment processing is currently being configured — you can keep building meanwhile.</p>
-                <div className="flex gap-2">
-                  <button onClick={() => setPlansOpen(true)} className="px-3 py-1.5 rounded-xl bg-[#B87309] hover:bg-[#8C5202] text-white text-[11px] font-bold transition cursor-pointer">View Plans</button>
-                  <span className="px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-amber-900 text-[11px] font-bold">Status: {storeAuth.storeStatus || 'DRAFT'}</span>
-                </div>
-              </div>
-            )}
-            {storeAuth && storeAuth.canPublish && (
-              <div className="px-3 py-2 mb-2 rounded-2xl border border-emerald-200 bg-emerald-50 inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs font-black text-emerald-800">Your store is LIVE</span>
-              </div>
-            )}
-            <div className="flex items-center gap-3 mb-1">
-              {displayStoreLogo && (
-                <img src={displayStoreLogo} alt={displayStoreName} className="h-12 w-12 rounded-2xl object-cover border" style={{ borderColor: 'var(--border-card)' }} />
-              )}
-              {displayProfilePic && (
-                <img src={displayProfilePic} alt="Owner" className="h-10 w-10 rounded-full object-cover border" style={{ borderColor: 'var(--border-card)' }} />
-              )}
-              <div>
-                <p className="text-sm font-black" style={{ color: 'var(--text-primary)' }}>{displayStoreName}</p>
-                {displayCategory && <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{displayCategory}</p>}
-                {displayPhone && <p className="text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>📞 {displayPhone}</p>}
-              </div>
-            </div>
-            Welcome back, {ownerName} 👋
-          </h1>
+      {/* 1. Unpublished Draft Notice (only when store cannot publish yet) */}
+      {storeAuth && !storeAuth.canPublish && (
+        <div
+          className="px-4 py-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          style={{
+            backgroundColor: 'rgba(212, 160, 23, 0.07)',
+            borderColor: 'rgba(212, 160, 23, 0.25)'
+          }}
+        >
           <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-            Managing <span className="font-bold" style={{ color: 'var(--text-primary)' }}>{displayStoreName}</span> on Go Julex Merchant Cloud.
+            <strong style={{ color: 'var(--text-primary)' }}>Preview mode ({storeAuth.storeStatus || 'DRAFT'}):</strong>{' '}
+            Activate a 0% commission plan to publish your storefront live.
+          </p>
+          <button
+            onClick={() => setPlansOpen(true)}
+            className="admin-gold-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold shrink-0 cursor-pointer"
+          >
+            View Plans
+          </button>
+        </div>
+      )}
+
+      {/* 2. Minimalist Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight truncate" style={{ color: 'var(--text-primary)' }}>
+              {displayStoreName}
+            </h1>
+            {storeAuth && storeAuth.canPublish && (
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Live
+              </span>
+            )}
+          </div>
+          <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
+            Welcome back, {ownerName} · <span className="font-mono">{primaryDomain}</span> · 0% platform fee
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Link
-            to="/admin/orders"
-            className="flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold transition cursor-pointer"
-            style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-card)', color: 'var(--text-primary)' }}
-          >
-            <ShoppingBag className="w-4 h-4" style={{ color: 'var(--accent)' }} /> View All Orders
-          </Link>
+        <div className="flex items-center gap-2.5 shrink-0">
           <Link
             to={liveStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold shadow-xs transition text-black cursor-pointer"
-            style={{ background: 'linear-gradient(135deg, #D88914, #F5A623)' }}
+            className="h-9 px-3.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              border: '1px solid var(--border-card)',
+              color: 'var(--text-primary)'
+            }}
           >
-            <span>Live Storefront</span>
-            <ExternalLink className="w-3.5 h-3.5" />
+            <span>Open Storefront</span>
+            <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+          </Link>
+          <Link
+            to="/admin/products/new"
+            className="admin-gold-btn h-9 px-3.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Add Product</span>
           </Link>
         </div>
       </div>
 
-      {/* 2. KPI Summary Cards Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Today's Sales */}
-        <div className="p-5 rounded-3xl border space-y-2 shadow-sm" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}>
-          <div className="flex items-center justify-between text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-            <span>Today's Sales</span>
-            <span className="text-emerald-500 font-bold">Paid orders</span>
-          </div>
-          <div className="text-2xl font-black font-mono text-emerald-500">
-            ₹{(kpis?.todaySalesINR ?? 0).toLocaleString("en-IN")}
-          </div>
-          <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Paid orders placed today</p>
-        </div>
-
-        {/* Total Orders */}
-        <div className="p-5 rounded-3xl border space-y-2 shadow-sm" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}>
-          <div className="flex items-center justify-between text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-            <span>Total Orders</span>
-            {kpis.unfulfilledOrdersCount > 0 ? (
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-500 border border-amber-500/30">
-                {kpis.unfulfilledOrdersCount} unfulfilled
-              </span>
-            ) : (
-              <span className="text-emerald-500 font-bold">All clear</span>
-            )}
-          </div>
-          <div className="text-2xl font-black font-mono" style={{ color: 'var(--text-primary)' }}>
-            {(kpis?.totalOrdersCount ?? 0)}
-          </div>
-          <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Orders recorded for this store</p>
-        </div>
-
-        {/* Low Stock Alerts */}
-        <div className="p-5 rounded-3xl border space-y-2 shadow-sm" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}>
-          <div className="flex items-center justify-between text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-            <span>Low Stock Items</span>
-            {(kpis?.lowStockItemsCount ?? 0) > 0 ? (
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-500 border border-rose-500/30">
-                Action needed
-              </span>
-            ) : (
-              <span className="text-emerald-500 font-bold">Stocked</span>
-            )}
-          </div>
-          <div className="text-2xl font-black font-mono text-rose-500">
-            {(kpis?.lowStockItemsCount ?? 0)}
-          </div>
-          <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Products with stock ≤ 2 units</p>
-        </div>
-
-        {/* Active Customers */}
-        <div className="p-5 rounded-3xl border space-y-2 shadow-sm" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}>
-          <div className="flex items-center justify-between text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-            <span>Active Customers</span>
-            <span className="font-bold" style={{ color: 'var(--accent)' }}>Directory</span>
-          </div>
-          <div className="text-2xl font-black font-mono" style={{ color: 'var(--accent)' }}>
-            {kpis.activeCustomersCount}
-          </div>
-          <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Purchasers & repeat buyers</p>
-        </div>
-      </div>
-
-      {/* 3. Sales Channel Health Cards */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[11px] flex items-center gap-2 font-serif" style={{ color: 'var(--text-primary)' }}>
-            <Globe className="w-4 h-4" style={{ color: 'var(--accent)' }} /> Sales Channel Status & Sync Health
-          </h2>
-          <button
-            onClick={() => setChannelModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-2xs cursor-pointer"
-            style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-card)', color: 'var(--text-primary)' }}
-          >
-            <Sliders className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} /> Configure Channels & IDs
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Online Storefront */}
-          <div
-            onClick={() => setChannelModalOpen(true)}
-            className="p-5 rounded-3xl border space-y-3 shadow-sm transition cursor-pointer group"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Globe className="w-5 h-5" style={{ color: 'var(--accent)' }} />
-                <span className="font-bold text-sm" style={{ color: 'var(--text-primary)' }}>Online Storefront</span>
-              </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
-                Store configured
-              </span>
-            </div>
-            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Domain: <span className="font-mono font-semibold" style={{ color: 'var(--text-primary)' }}>{(() => {
-                const slug = String(storeAuth?.subdomain || currentStore?.subdomain || '')
-                  .replace(/\.gojulex\.com$/, '')
-                  .replace(/\.go\.julex\.shop$/, '')
-                  .replace(/^store_/, '');
-                if (slug) return `${slug}.go.julex.shop`;
-                return currentStore?.customDomain || 'Not set';
-              })()}</span>
-            </p>
-            <div className="pt-2 border-t text-[11px] flex items-center justify-between" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
-              <span>Custom-domain TLS is not configured</span>
-              <span className="font-bold group-hover:underline flex items-center gap-1" style={{ color: 'var(--accent)' }}>
-                Edit Domain ✏️
-              </span>
-            </div>
-          </div>
-
-          {/* WhatsApp Business */}
-          <div
-            onClick={() => setChannelModalOpen(true)}
-            className="p-5 rounded-3xl border space-y-3 shadow-sm transition cursor-pointer group"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-emerald-500" />
-                <span className="font-bold text-sm" style={{ color: 'var(--text-primary)' }}>WhatsApp Business</span>
-              </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
-                Contact saved
-              </span>
-            </div>
-            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Catalog Sync: <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>{displayWhatsApp}</span>
-            </p>
-            <div className="pt-2 border-t text-[11px] flex items-center justify-between" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
-              <span>Manual customer contact</span>
-              <span className="text-emerald-500 font-bold group-hover:underline flex items-center gap-1">
-                Edit Number ✏️
-              </span>
-            </div>
-          </div>
-
-          {/* Instagram & FB Shop */}
-          <div
-            onClick={() => setChannelModalOpen(true)}
-            className="p-5 rounded-3xl border space-y-3 shadow-sm transition cursor-pointer group"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Instagram className="w-5 h-5 text-pink-500" />
-                <span className="font-bold text-sm" style={{ color: 'var(--text-primary)' }}>Instagram / FB Shop</span>
-              </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
-                Handle saved
-              </span>
-            </div>
-            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Handle: <span className="font-semibold font-mono" style={{ color: 'var(--text-primary)' }}>{displayInstagram}</span>
-            </p>
-            <div className="pt-2 border-t text-[11px] flex items-center justify-between" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
-              <span>Social shop sync is not configured</span>
-              <span className="text-pink-500 font-bold group-hover:underline flex items-center gap-1">
-                Edit Handle ✏️
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Edit Sales Channel Modal */}
-      <EditSalesChannelModal
-        isOpen={isChannelModalOpen}
-        onClose={() => {
-          setChannelModalOpen(false);
-          // Re-read the store from the database so the card shows saved values
-          api.storeStatus.get().then((r) => { if (r?.success) setStoreAuth(r.data); });
+      {/* 3. Unified 4-Stat Metric Strip */}
+      <div
+        className="rounded-xl border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x"
+        style={{
+          backgroundColor: 'var(--bg-surface)',
+          borderColor: 'var(--border-card)',
+          boxShadow: 'var(--shadow-card)'
         }}
-      />
+      >
+        <div className="p-5 space-y-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+          <span className="text-xs font-medium block" style={{ color: 'var(--text-muted)' }}>
+            Today&apos;s Sales
+          </span>
+          <div className="text-2xl font-semibold tracking-tight tabular-nums" style={{ color: 'var(--text-primary)' }}>
+            ₹{(kpis?.todaySalesINR ?? 0).toLocaleString('en-IN')}
+          </div>
+          <span className="text-[11px] block" style={{ color: 'var(--text-muted)' }}>
+            Paid orders today
+          </span>
+        </div>
 
-      {/* 4. Main Two Column Row: Recent Orders & Onboarding Checklist */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Cols: Recent Transactions */}
-        <div className="lg:col-span-2 p-6 rounded-3xl border space-y-4 shadow-sm" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}>
-          <div className="flex items-center justify-between">
+        <div className="p-5 space-y-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+          <span className="text-xs font-medium block" style={{ color: 'var(--text-muted)' }}>
+            Total Orders
+          </span>
+          <div className="flex items-baseline gap-2">
+            <span className="text-2xl font-semibold tracking-tight tabular-nums" style={{ color: 'var(--text-primary)' }}>
+              {kpis?.totalOrdersCount ?? 0}
+            </span>
+            {kpis.unfulfilledOrdersCount > 0 && (
+              <span className="text-[11px] font-medium text-amber-700">
+                {kpis.unfulfilledOrdersCount} pending
+              </span>
+            )}
+          </div>
+          <span className="text-[11px] block" style={{ color: 'var(--text-muted)' }}>
+            {kpis.unfulfilledOrdersCount > 0 ? 'Requires fulfillment' : 'All orders fulfilled'}
+          </span>
+        </div>
+
+        <div className="p-5 space-y-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+          <span className="text-xs font-medium block" style={{ color: 'var(--text-muted)' }}>
+            Low Stock Items
+          </span>
+          <div className="flex items-baseline gap-2">
+            <span className="text-2xl font-semibold tracking-tight tabular-nums" style={{ color: 'var(--text-primary)' }}>
+              {kpis?.lowStockItemsCount ?? 0}
+            </span>
+            {(kpis?.lowStockItemsCount ?? 0) > 0 && (
+              <span className="text-[11px] font-medium text-rose-600">Restock</span>
+            )}
+          </div>
+          <span className="text-[11px] block" style={{ color: 'var(--text-muted)' }}>
+            ≤ 2 units remaining
+          </span>
+        </div>
+
+        <Link
+          to="/admin/customers"
+          className="p-5 space-y-1.5 block group transition hover:opacity-85"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
+          <span className="text-xs font-medium block" style={{ color: 'var(--text-muted)' }}>
+            Active Customers
+          </span>
+          <div className="text-2xl font-semibold tracking-tight tabular-nums" style={{ color: 'var(--text-primary)' }}>
+            {kpis?.activeCustomersCount ?? 0}
+          </div>
+          <span className="text-[11px] font-medium inline-flex items-center gap-1 group-hover:underline" style={{ color: 'var(--accent)' }}>
+            View directory <ArrowUpRight className="w-3 h-3" />
+          </span>
+        </Link>
+      </div>
+
+      {/* 4. Main Workspace: Recent Orders + Setup & Channels */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left 8 Cols: Recent Orders */}
+        <div
+          className="lg:col-span-8 rounded-xl border overflow-hidden"
+          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', boxShadow: 'var(--shadow-card)' }}
+        >
+          <div
+            className="px-5 py-4 border-b flex items-center justify-between"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
             <div>
-              <h3 className="font-bold text-sm font-serif" style={{ color: 'var(--text-primary)' }}>Recent Store Transactions</h3>
-              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Latest orders recorded for this store</p>
+              <h2 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+                Recent Orders
+              </h2>
+              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                Latest customer transactions for this store
+              </p>
             </div>
             <Link
               to="/admin/orders"
-              className="text-xs font-bold flex items-center gap-1"
+              className="text-xs font-medium inline-flex items-center gap-1 hover:underline"
               style={{ color: 'var(--accent)' }}
             >
-              View All <ArrowRight className="w-3.5 h-3.5" />
+              View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {recentOrders.length === 0 ? (
-            <div className="py-10 text-center space-y-2">
-              <ShoppingBag className="w-8 h-8 mx-auto opacity-40" style={{ color: 'var(--accent)' }} />
-              <p className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>No customer transactions yet</p>
-              <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Live orders placed through your storefront, WhatsApp, or Instagram will appear here.</p>
+            <div className="py-14 px-6 text-center space-y-2">
+              <ShoppingBag className="w-6 h-6 mx-auto opacity-40" style={{ color: 'var(--text-muted)' }} />
+              <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+                No orders yet
+              </p>
+              <p className="text-xs max-w-xs mx-auto" style={{ color: 'var(--text-muted)' }}>
+                Orders placed through your storefront or WhatsApp checkout will appear here.
+              </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto px-5 py-2">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b uppercase tracking-wider text-[10px] font-bold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
-                    <th className="py-2.5">Order</th>
-                    <th className="py-2.5">Customer</th>
-                    <th className="py-2.5">Channel</th>
-                    <th className="py-2.5">Status</th>
-                    <th className="py-2.5 text-right">Amount</th>
-                    <th className="py-2.5 text-right">Action</th>
+                  <tr
+                    className="border-b uppercase tracking-wider text-[10px] font-semibold"
+                    style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+                  >
+                    <th className="py-3">Order</th>
+                    <th className="py-3">Customer</th>
+                    <th className="py-3">Channel</th>
+                    <th className="py-3">Status</th>
+                    <th className="py-3 text-right">Amount</th>
+                    <th className="py-3 text-right">Invoice</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}>
                   {recentOrders.map((order) => (
-                    <tr key={order.id} className="hover:bg-amber-500/5 transition">
-                      <td className="py-3 font-mono font-bold" style={{ color: 'var(--accent)' }}>
+                    <tr key={order.id} className="transition hover:opacity-90">
+                      <td className="py-3 font-mono font-medium">
                         <button
                           onClick={() => setSelectedOrder(order)}
-                          className="hover:underline"
+                          className="hover:underline cursor-pointer"
                           style={{ color: 'var(--text-primary)' }}
                         >
                           {order.orderNumber}
                         </button>
                       </td>
-                      <td className="py-3" style={{ color: 'var(--text-primary)' }}>{order.customerName}</td>
-                      <td className="py-3 uppercase text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                      <td className="py-3" style={{ color: 'var(--text-primary)' }}>
+                        {order.customerName}
+                      </td>
+                      <td className="py-3 uppercase text-[10px] font-medium" style={{ color: 'var(--text-muted)' }}>
                         {order.channel}
                       </td>
                       <td className="py-3">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-medium uppercase ${
                             String(order.paymentStatus).toUpperCase() === 'PAID'
-                              ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/30'
-                              : 'bg-amber-500/10 text-amber-500 border border-amber-500/30'
+                              ? 'bg-emerald-500/10 text-emerald-700'
+                              : 'bg-amber-500/10 text-amber-700'
                           }`}
                         >
                           {order.paymentStatus}
                         </span>
                       </td>
-                      <td className="py-3 text-right font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
+                      <td className="py-3 text-right font-mono font-medium tabular-nums" style={{ color: 'var(--text-primary)' }}>
                         ₹{(order.totalAmountINR ?? order.totalAmount ?? 0).toLocaleString('en-IN')}
                       </td>
                       <td className="py-3 text-right">
                         <button
                           onClick={() => sendInvoiceEmail(order)}
                           title="Send Tax Invoice Email"
-                          className="p-1.5 rounded-xl transition cursor-pointer"
-                          style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-card)', color: 'var(--text-primary)' }}
+                          className="p-1.5 rounded-lg transition cursor-pointer hover:opacity-80"
+                          style={{ color: 'var(--text-secondary)' }}
                         >
                           <Send className="w-3.5 h-3.5" />
                         </button>
@@ -413,47 +360,168 @@ export const AdminDashboard = () => {
           )}
         </div>
 
-        {/* Right 1 Col: Setup Checklist Widget */}
-        <div className="p-6 rounded-3xl border space-y-4 shadow-sm" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)' }}>
-          <div className="flex items-center justify-between">
-            <h3 className="font-bold text-sm font-serif" style={{ color: 'var(--text-primary)' }}>Setup Checklist</h3>
-            <span className="text-xs font-bold text-emerald-500 font-mono">{progressPercent}%</span>
-          </div>
-
-          {/* Progress Bar */}
-          <div className="w-full h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
-            <div
-              className="h-full rounded-full transition-all duration-500"
-              style={{ width: `${progressPercent}%`, background: 'linear-gradient(90deg, #D88914 0%, #F5A623 100%)' }}
-            />
-          </div>
-
-          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-            Complete your onboarding checklist to maximize store conversion.
-          </p>
-
-          <div className="space-y-2.5 text-xs">
-            {checklistSteps.map((step, idx) => (
-              <div
-                key={idx}
-                className="p-3 rounded-2xl border flex items-center justify-between transition"
-                style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-card)', color: 'var(--text-primary)' }}
-              >
-                <div className="flex items-center gap-2.5">
-                  {step.completed ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  ) : (
-                    <div className="w-4 h-4 rounded-full border-2 shrink-0" style={{ borderColor: 'var(--accent)' }} />
-                  )}
-                  <span>{step.title}</span>
-                </div>
+        {/* Right 4 Cols: Setup Checklist + Sales Channels */}
+        <div className="lg:col-span-4 space-y-5">
+          {/* Setup Progress */}
+          <div
+            className="rounded-xl border overflow-hidden"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', boxShadow: 'var(--shadow-card)' }}
+          >
+            <div className="px-5 py-4 space-y-2.5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+                  Setup
+                </h2>
+                <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+                  {completedCount}/{checklistSteps.length}
+                </span>
               </div>
-            ))}
+              <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{
+                    width: `${progressPercent}%`,
+                    background: 'linear-gradient(90deg, #B57C0E 0%, #D49B24 100%)'
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+              {checklistSteps.map((step) => {
+                const interactive = Boolean(step.onClick);
+                return (
+                  <button
+                    key={step.title}
+                    type="button"
+                    disabled={!interactive}
+                    onClick={step.onClick || undefined}
+                    className={`w-full px-5 py-2.5 flex items-center justify-between gap-2 text-left text-xs transition ${
+                      interactive ? 'cursor-pointer hover:opacity-80' : 'cursor-default'
+                    }`}
+                    style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {step.completed ? (
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      ) : (
+                        <span className="w-3.5 h-3.5 rounded-full border shrink-0" style={{ borderColor: 'var(--border-input)' }} />
+                      )}
+                      <span
+                        className="truncate"
+                        style={{ color: step.completed ? 'var(--text-muted)' : 'var(--text-primary)' }}
+                      >
+                        {step.title}
+                      </span>
+                    </div>
+                    {interactive && !step.completed && (
+                      <ArrowRight className="w-3 h-3 shrink-0" style={{ color: 'var(--text-muted)' }} />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Compact Sales Channels */}
+          <div
+            className="rounded-xl border overflow-hidden"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-card)', boxShadow: 'var(--shadow-card)' }}
+          >
+            <div
+              className="px-5 py-3.5 border-b flex items-center justify-between"
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
+              <h2 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+                Channels
+              </h2>
+              <button
+                onClick={() => setChannelModalOpen(true)}
+                className="text-xs font-medium cursor-pointer hover:underline"
+                style={{ color: 'var(--accent)' }}
+              >
+                Configure
+              </button>
+            </div>
+
+            <div className="divide-y text-xs" style={{ borderColor: 'var(--border-subtle)' }}>
+              <button
+                type="button"
+                onClick={() => setChannelModalOpen(true)}
+                className="w-full px-5 py-3 flex items-center justify-between gap-3 text-left cursor-pointer hover:opacity-80 transition"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Globe className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                  <div className="min-w-0">
+                    <div className="font-medium" style={{ color: 'var(--text-primary)' }}>Online Store</div>
+                    <div className="text-[11px] font-mono truncate" style={{ color: 'var(--text-muted)' }}>{primaryDomain}</div>
+                  </div>
+                </div>
+                <span className="text-[11px] font-medium text-emerald-600 shrink-0">Active</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setChannelModalOpen(true)}
+                className="w-full px-5 py-3 flex items-center justify-between gap-3 text-left cursor-pointer hover:opacity-80 transition"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <MessageSquare className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-medium" style={{ color: 'var(--text-primary)' }}>WhatsApp</div>
+                    <div className="text-[11px] font-mono truncate" style={{ color: 'var(--text-muted)' }}>
+                      {displayWhatsApp || 'Not connected'}
+                    </div>
+                  </div>
+                </div>
+                <span
+                  className="text-[11px] font-medium shrink-0"
+                  style={{ color: displayWhatsApp ? '#059669' : 'var(--text-muted)' }}
+                >
+                  {displayWhatsApp ? 'Active' : 'Set up'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setChannelModalOpen(true)}
+                className="w-full px-5 py-3 flex items-center justify-between gap-3 text-left cursor-pointer hover:opacity-80 transition"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Instagram className="w-3.5 h-3.5 text-pink-600 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-medium" style={{ color: 'var(--text-primary)' }}>Instagram</div>
+                    <div className="text-[11px] font-mono truncate" style={{ color: 'var(--text-muted)' }}>
+                      {displayInstagram || 'Not connected'}
+                    </div>
+                  </div>
+                </div>
+                <span
+                  className="text-[11px] font-medium shrink-0"
+                  style={{ color: displayInstagram ? '#059669' : 'var(--text-muted)' }}
+                >
+                  {displayInstagram ? 'Active' : 'Set up'}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Slide-Over Order Detail Drawer */}
+      {/* Modals & Drawers */}
+      <EditSalesChannelModal
+        isOpen={isChannelModalOpen}
+        onClose={() => {
+          setChannelModalOpen(false);
+          api.storeStatus.get().then((r) => {
+            if (r?.success) setStoreAuth(r.data);
+          });
+        }}
+      />
+
       <OrderDetailModal
         order={selectedOrder}
         isOpen={Boolean(selectedOrder)}
@@ -464,7 +532,6 @@ export const AdminDashboard = () => {
         }}
       />
 
-      {/* Printable Invoice Template */}
       <InvoiceTemplate
         order={invoiceOrder}
         isOpen={Boolean(invoiceOrder)}
@@ -476,9 +543,9 @@ export const AdminDashboard = () => {
           storeData={storeAuth}
           onDone={() => {
             setShowWelcomeCard(false);
-            api.storeStatus.get().then((r) => { if (r?.success) setStoreAuth(r.data); });
-            // Re-sync the session so the header store name, logo and avatar
-            // (which read the auth snapshot) update immediately too.
+            api.storeStatus.get().then((r) => {
+              if (r?.success) setStoreAuth(r.data);
+            });
             refreshSession();
           }}
         />
@@ -486,10 +553,14 @@ export const AdminDashboard = () => {
 
       <PlansGateModal
         open={plansOpen}
-        onClose={() => { setPlansOpen(false); api.storeStatus.get().then((r) => { if (r?.success) setStoreAuth(r.data); }); }}
+        onClose={() => {
+          setPlansOpen(false);
+          api.storeStatus.get().then((r) => {
+            if (r?.success) setStoreAuth(r.data);
+          });
+        }}
         storeStatusApi={api.storeStatus.get}
       />
     </div>
   );
-
 };

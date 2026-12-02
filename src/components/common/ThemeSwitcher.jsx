@@ -13,7 +13,7 @@ export const ThemeSwitcher = ({ className = '' }) => {
       className={`relative w-9 h-9 flex items-center justify-center rounded-xl transition-all duration-200 group cursor-pointer ${
         isDarkMode
           ? 'bg-white/10 hover:bg-white/20 text-yellow-400'
-          : 'bg-black/05 hover:bg-black/10 text-gray-700'
+          : 'bg-black/5 hover:bg-black/10 text-gray-700'
       } ${className}`}
     >
       {isDarkMode ? (
